@@ -71,6 +71,101 @@
       <div class="outer">
         <section id="main">
   
+    <article id="post-python-study1" class="h-entry article article-type-post" itemprop="blogPost" itemscope itemtype="https://schema.org/BlogPosting">
+  <div class="article-meta">
+    <a href="/2026/12/01/python-study1/" class="article-date">
+  <time class="dt-published" datetime="2026-12-01T01:58:17.000Z" itemprop="datePublished">2026-12-01</time>
+</a>
+    
+  </div>
+  <div class="article-inner">
+    
+    
+      <header class="article-header">
+        
+  
+    <h1 itemprop="name">
+      <a class="p-name article-title" href="/2026/12/01/python-study1/">python_study1</a>
+    </h1>
+  
+
+      </header>
+    
+    <div class="e-content article-entry" itemprop="articleBody">
+      
+        <p>Os</p>
+<p>首先要 import os</p>
+<p>os.getcwd（）   查看当前工作目录</p>
+<p>os.chdir(path)  把当前在的这个文件切换到你想要去的工作目录</p>
+<p>os.listdir()   查看当前工作目录的文件  以list的形式输出</p>
+<p>os.mkdir()  建一个新的文件夹 如果这个文件夹已经存在 那么就会报错</p>
+<p>os.rmdir()  删除我自己建的文件夹 这个文件夹必须要是空的  如果不是就会报错</p>
+<p>os.remove()   删除文件  如果文件不存在 那么会报错</p>
+<p>os.rename(‘旧名字’，’旧名字’)   改名字</p>
+<p>os.getenv()    这是干嘛的</p>
+<p>os.syetem(command)  我的pycharm无法用</p>
+<p>os.access(path,os.F_OK | os.R_OK | os.W_OK | os.X_OK )</p>
+<p>os.access() 判断的是运行这个 Python 进程的用户权限，不是文件所有者权限</p>
+<p>F_OK 这个文件是不是存在 W_OK 这个文件是不是可写 R_OK 这个文件是不是可读</p>
+<p>X_OK 这个文件是不是可运行</p>
+<p>返回值是True or False</p>
+<p>import os</p>
+<p>import stat</p>
+<p>os.chmod(“hello.txt”,stat.S_IREAD)</p>
+<p>只能读 不能修改</p>
+<p>Windows系统没有os.chchflags()函数</p>
+<p>os.chmod(path,stat.S_IWRITE)</p>
+<p>恢复可修改状态</p>
+<p>我要运行上面两个代码的时候 确保我上面的代码没有说要打开这个文件</p>
+<p>练习</p>
+<ol>
+<li><p>[[1,2]]   [1,2]</p>
+</li>
+<li><p>0,1,2,3   [] 因为g 是一个生成器 list.append(list(g)) 已经把生成器里面的元素全部取走了 到后面就没有元素了</p>
+</li>
+<li><p>mat &#x3D; [[10,20],[30,40],[50,60]]</p>
+<p>mat1 &#x3D;[[row[i] for row in mat]for i in range(2)]</p>
+</li>
+</ol>
+<p>  print(mat1)</p>
+<ol start="4">
+<li>d &#x3D; {“苹果”：12，“香蕉”：8，“葡萄”：15}</li>
+</ol>
+<p>for fruit,price in d.items():</p>
+<p>   print(repr(fruit).ljust(6),repr(price).rjust(4))</p>
+<p>   print(f”{fruit:&lt;6s} {price:4d}”</p>
+<p>   print(“{:&lt;6s} {:4d}”.format(fruit,price)</p>
+<p>   print(repr().ljust() %(苹果.12,香蕉.8,葡萄.15))</p>
+<ol start="5">
+<li><p>info &#x3D;{“name”: “小红”,”age”:17}</p>
+<p>print(“我叫{name:},今年{age:}”.format(**info))</p>
+</li>
+</ol>
+<p>6.hi</p>
+<p>  abc</p>
+<p>  hi\nabc</p>
+<p>7.a,b,c &#x3D;map(int,input(“请输入三个数字：”).split())</p>
+<p>   print(a,b,c)</p>
+<p>8.n&#x3D;66</p>
+<p>print(repr(n).rjust(5))</p>
+<p>print(f”{n:5d}”)</p>
+<p>print(“{:5d}”.format(n))</p>
+
+      
+    </div>
+    <footer class="article-footer">
+      <a data-url="https://yy-cfvgbhijnmkj.github.io/2026/12/01/python-study1/" data-id="cmx41vvrc0004jos61q14aq73" data-title="python_study1" class="article-share-link"><span class="fa fa-share">分享</span></a>
+      
+      
+      
+    </footer>
+  </div>
+  
+</article>
+
+
+
+  
     <article id="post-python-study-1" class="h-entry article article-type-post" itemprop="blogPost" itemscope itemtype="https://schema.org/BlogPosting">
   <div class="article-meta">
     <a href="/2026/11/30/python-study-1/" class="article-date">
@@ -310,7 +405,7 @@ print(&quot;name &#123;:&lt;6s&#125;,score &#123;:4d&#125;&quot;.format(name,sco
       
     </div>
     <footer class="article-footer">
-      <a data-url="https://yy-cfvgbhijnmkj.github.io/2026/11/30/python-study-1/" data-id="cmx41p5m50003dms68hur4rb8" data-title="python_study" class="article-share-link"><span class="fa fa-share">分享</span></a>
+      <a data-url="https://yy-cfvgbhijnmkj.github.io/2026/11/30/python-study-1/" data-id="cmx41vvrf0006jos69bfs7vkj" data-title="python_study" class="article-share-link"><span class="fa fa-share">分享</span></a>
       
       
       
@@ -553,7 +648,7 @@ return wrapper
       
     </div>
     <footer class="article-footer">
-      <a data-url="https://yy-cfvgbhijnmkj.github.io/2026/11/28/Python%E5%AD%A6%E4%B9%A0/" data-id="cmx41p5lt0000dms60sit6zoz" data-title="Python学习" class="article-share-link"><span class="fa fa-share">分享</span></a>
+      <a data-url="https://yy-cfvgbhijnmkj.github.io/2026/11/28/Python%E5%AD%A6%E4%B9%A0/" data-id="cmx41vvqw0000jos6a7mrejhq" data-title="Python学习" class="article-share-link"><span class="fa fa-share">分享</span></a>
       
       
       
@@ -668,7 +763,7 @@ return wrapper
       
     </div>
     <footer class="article-footer">
-      <a data-url="https://yy-cfvgbhijnmkj.github.io/2026/11/28/linux%E5%91%BD%E4%BB%A4%E6%8C%87%E4%BB%A4%E5%AD%A6%E4%B9%A0/" data-id="cmx41p5m30002dms6evvlc2ng" data-title="linux命令指令学习" class="article-share-link"><span class="fa fa-share">分享</span></a>
+      <a data-url="https://yy-cfvgbhijnmkj.github.io/2026/11/28/linux%E5%91%BD%E4%BB%A4%E6%8C%87%E4%BB%A4%E5%AD%A6%E4%B9%A0/" data-id="cmx41vvra0002jos6dk4e6urz" data-title="linux命令指令学习" class="article-share-link"><span class="fa fa-share">分享</span></a>
       
       
       
@@ -1115,7 +1210,7 @@ def __next__(self):
       
     </div>
     <footer class="article-footer">
-      <a data-url="https://yy-cfvgbhijnmkj.github.io/2026/11/28/%E6%88%91%E7%9A%84python%E5%AD%A6%E4%B9%A0/" data-id="cmx41p5m80005dms61w4a4n0q" data-title="我的python学习" class="article-share-link"><span class="fa fa-share">分享</span></a>
+      <a data-url="https://yy-cfvgbhijnmkj.github.io/2026/11/28/%E6%88%91%E7%9A%84python%E5%AD%A6%E4%B9%A0/" data-id="cmx41vvre0005jos636ducgem" data-title="我的python学习" class="article-share-link"><span class="fa fa-share">分享</span></a>
       
       
       
@@ -1757,7 +1852,7 @@ def __next__(self):
       
     </div>
     <footer class="article-footer">
-      <a data-url="https://yy-cfvgbhijnmkj.github.io/2026/11/25/python-study/" data-id="cmx41p5m60004dms6ffii5ywq" data-title="python study" class="article-share-link"><span class="fa fa-share">分享</span></a>
+      <a data-url="https://yy-cfvgbhijnmkj.github.io/2026/11/25/python-study/" data-id="cmx41vvrb0003jos6cqa437fp" data-title="python study" class="article-share-link"><span class="fa fa-share">分享</span></a>
       
       
       
@@ -1808,7 +1903,7 @@ def __next__(self):
       
     </div>
     <footer class="article-footer">
-      <a data-url="https://yy-cfvgbhijnmkj.github.io/2026/11/25/hello-world/" data-id="cmx41p5m00001dms697w51gpi" data-title="Hello World" class="article-share-link"><span class="fa fa-share">分享</span></a>
+      <a data-url="https://yy-cfvgbhijnmkj.github.io/2026/11/25/hello-world/" data-id="cmx41vvr30001jos63jplfjry" data-title="Hello World" class="article-share-link"><span class="fa fa-share">分享</span></a>
       
       
       
@@ -1838,7 +1933,7 @@ def __next__(self):
   <div class="widget-wrap">
     <h3 class="widget-title">归档</h3>
     <div class="widget">
-      <ul class="archive-list"><li class="archive-list-item"><a class="archive-list-link" href="/archives/2026/11/">十一月 2026</a></li></ul>
+      <ul class="archive-list"><li class="archive-list-item"><a class="archive-list-link" href="/archives/2026/12/">十二月 2026</a></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2026/11/">十一月 2026</a></li></ul>
     </div>
   </div>
 
@@ -1849,6 +1944,10 @@ def __next__(self):
     <h3 class="widget-title">最新文章</h3>
     <div class="widget">
       <ul>
+        
+          <li>
+            <a href="/2026/12/01/python-study1/">python_study1</a>
+          </li>
         
           <li>
             <a href="/2026/11/30/python-study-1/">python_study</a>
@@ -1864,10 +1963,6 @@ def __next__(self):
         
           <li>
             <a href="/2026/11/28/%E6%88%91%E7%9A%84python%E5%AD%A6%E4%B9%A0/">我的python学习</a>
-          </li>
-        
-          <li>
-            <a href="/2026/11/25/python-study/">python study</a>
           </li>
         
       </ul>
