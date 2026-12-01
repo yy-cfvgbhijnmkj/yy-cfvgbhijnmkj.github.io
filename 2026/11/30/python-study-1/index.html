@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  
+  
+  <title>python_study | 我的学习博客</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <meta name="description" content="lst &#x3D; []  lst.append(list(i for i in range(10)))  print(lst)  [[0, 1, 2, 3, 4, 5, 6, 7, 8, 9]]列表推导式 定义一个列表 然后[[函数   两个以上的话就加[]  一个不加]   for循环  if条件语句] del 字面量[] 索引 [ 2:6 ]切片  del 字面量[ : ]    所以元素">
+<meta property="og:type" content="article">
+<meta property="og:title" content="python_study">
+<meta property="og:url" content="https://yy-cfvgbhijnmkj.github.io/2026/11/30/python-study-1/index.html">
+<meta property="og:site_name" content="我的学习博客">
+<meta property="og:description" content="lst &#x3D; []  lst.append(list(i for i in range(10)))  print(lst)  [[0, 1, 2, 3, 4, 5, 6, 7, 8, 9]]列表推导式 定义一个列表 然后[[函数   两个以上的话就加[]  一个不加]   for循环  if条件语句] del 字面量[] 索引 [ 2:6 ]切片  del 字面量[ : ]    所以元素">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:published_time" content="2026-11-30T14:48:27.000Z">
+<meta property="article:modified_time" content="2026-12-01T01:52:43.736Z">
+<meta property="article:author" content="yy-cfvgbhijnmkj">
+<meta name="twitter:card" content="summary">
+  
+    <link rel="alternate" href="/atom.xml" title="我的学习博客" type="application/atom+xml">
+  
+  
+    <link rel="shortcut icon" href="/favicon.png">
+  
+  
+  
+<link rel="stylesheet" href="/css/style.css">
+
+  
+    
+<link rel="stylesheet" href="/fancybox/jquery.fancybox.min.css">
+
+  
+  
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/fork-awesome@1.2.0/css/fork-awesome.min.css">
+
+<meta name="generator" content="Hexo 7.3.0"></head>
+
+<body>
+  <div id="container">
+    <div id="wrap">
+      <header id="header">
+  <div id="banner"></div>
+  <div id="header-outer" class="outer">
+    <div id="header-title" class="inner">
+      <h1 id="logo-wrap">
+        <a href="/" id="logo">我的学习博客</a>
+      </h1>
+      
+    </div>
+    <div id="header-inner" class="inner">
+      <nav id="main-nav">
+        <a id="main-nav-toggle" class="nav-icon"><span class="fa fa-bars"></span></a>
+        
+          <a class="main-nav-link" href="/">Home</a>
+        
+          <a class="main-nav-link" href="/archives">Archives</a>
+        
+      </nav>
+      <nav id="sub-nav">
+        
+        
+          <a class="nav-icon" href="/atom.xml" title="RSS 订阅"><span class="fa fa-rss"></span></a>
+        
+        <a class="nav-icon nav-search-btn" title="搜索"><span class="fa fa-search"></span></a>
+      </nav>
+      <div id="search-form-wrap">
+        <form action="//google.com/search" method="get" accept-charset="UTF-8" class="search-form"><input type="search" name="q" class="search-form-input" placeholder="搜索"><button type="submit" class="search-form-submit">&#xF002;</button><input type="hidden" name="sitesearch" value="https://yy-cfvgbhijnmkj.github.io"></form>
+      </div>
+    </div>
+  </div>
+</header>
+
+      <div class="outer">
+        <section id="main"><article id="post-python-study-1" class="h-entry article article-type-post" itemprop="blogPost" itemscope itemtype="https://schema.org/BlogPosting">
+  <div class="article-meta">
+    <a href="/2026/11/30/python-study-1/" class="article-date">
+  <time class="dt-published" datetime="2026-11-30T14:48:27.000Z" itemprop="datePublished">2026-11-30</time>
+</a>
+    
+  </div>
+  <div class="article-inner">
+    
+    
+      <header class="article-header">
+        
+  
+    <h1 class="p-name article-title" itemprop="headline name">
+      python_study
+    </h1>
+  
+
+      </header>
+    
+    <div class="e-content article-entry" itemprop="articleBody">
+      
+        <p>lst &#x3D; [] </p>
+<p>lst.append(list(i for i in range(10))) </p>
+<p>print(lst) </p>
+<h1 id="0-1-2-3-4-5-6-7-8-9"><a href="#0-1-2-3-4-5-6-7-8-9" class="headerlink" title="[[0, 1, 2, 3, 4, 5, 6, 7, 8, 9]]"></a>[[0, 1, 2, 3, 4, 5, 6, 7, 8, 9]]</h1><p>列表推导式</p>
+<p>定义一个列表</p>
+<p>然后[[函数   两个以上的话就加[]  一个不加]   for循环  if条件语句]</p>
+<p>del 字面量[] 索引 [ 2:6 ]切片 </p>
+<p>del 字面量[ : ]    所以元素都被删了</p>
+<p>元组由若干逗号分隔的值组成 输入元素的时候 元组可以不加括号 但是输出的结果一定是加括号的  最好加括号 在输入元素的时候</p>
+<p>字典以关键字为索引</p>
+<p>只有字典能调用 .items()，列表、字符串、数字都没有这个方法！</p>
+<p>字符串”.rjust(width) 👉 右对齐，总长度占 n 个字符，左边补空格</p>
+<p>输出对齐的代码可以采用下面方法</p>
+<p>rjust：右对齐（右边靠齐，左边填空）✅这里用的</p>
+<p>ljust：左对齐</p>
+<p>center：居中</p>
+<p>for x in range(1,11):</p>
+<pre><code>print(repr(x).rjust(2),repr(x*x).rjust(3),repr(x*x*x).rjust(4))
+</code></pre>
+<p>for x in range(1,11):</p>
+<pre><code>print(f&#39;&#123;x:2d&#125; &#123;x*x:3d&#125; &#123;x*x*x:4d&#125;&#39;)
+</code></pre>
+<p> 1   1    1</p>
+<p> 2   4    8</p>
+<p> 3   9   27</p>
+<p> 4  16   64</p>
+<p> 5  25  125</p>
+<p> 6  36  216</p>
+<p> 7  49  343</p>
+<p> 8  64  512</p>
+<p> 9  81  729</p>
+<p>10 100  1000       整整齐齐的对齐</p>
+<p>for x,y in zip(scores, names):</p>
+<h1 id="1-r"><a href="#1-r" class="headerlink" title="1. r"></a>1. r</h1><p>just 老写法（刚才看的） print(repr(x).rjust(2), repr(x<em>x).rjust(3), repr(x</em>x*x).rjust(4)) </p>
+<h1 id="2-format-写法（这行）-print-‘-2d-3d-4d-’-format-x-xx-xx-x"><a href="#2-format-写法（这行）-print-‘-2d-3d-4d-’-format-x-xx-xx-x" class="headerlink" title="2. format 写法（这行） print(‘{:2d} {:3d} {:4d}’.format(x, xx, xx*x))"></a>2. format 写法（这行） print(‘{:2d} {:3d} {:4d}’.format(x, x<em>x, x</em>x*x))</h1><h1 id="3-f-string（Python3-6-，现在最推荐）-print-f’-x-2d-xx-3d-xx-x-4d-’"><a href="#3-f-string（Python3-6-，现在最推荐）-print-f’-x-2d-xx-3d-xx-x-4d-’" class="headerlink" title="3. f-string（Python3.6+，现在最推荐） print(f’{x:2d} {xx:3d} {xx*x:4d}’)"></a>3. f-string（Python3.6+，现在最推荐） print(f’{x:2d} {x<em>x:3d} {x</em>x*x:4d}’)</h1><p>改成左对齐，加 &lt;：{:2d} → {:&lt;2d}</p>
+<p>居中对齐，加 ^：{:^2d}</p>
+<p>Print(“%2d %3d %4d”%(i,i<strong>2,i</strong>3)</p>
+<p>mat &#x3D; [[1,2,3],[4,5,6],[7,8,9]]  矩阵</p>
+<p>mat2 &#x3D; [[row[i] for row in mat] for i in range(3)]      </p>
+<p>print(mat2)</p>
+<p>for row in mat：row 是每一行，一行一行过</p>
+<p>row[i]：不管现在是哪一行，我只要这一行里面第 i 个位置的值 👉 效果：把原来竖着的一列，抽出来变成横着的一行</p>
+<p>append 和extend的区别</p>
+<p>append (元素)：把传入的东西当成一个整体，加到列表末尾</p>
+<p>extend (可迭代对象)：把里面每一个元素拆开，逐个加进去</p>
+<p>g &#x3D; (i for i in range(5))</p>
+<p>lst1 &#x3D; []</p>
+<p>lst1.append(list(g)) list(g) 把生成器全部遍历，取出0,1,2,3,4，g直接耗尽！</p>
+<p>lst2 &#x3D; []</p>
+<p>lst2.extend(g)</p>
+<p>print(lst1)</p>
+<p>print(lst2)   生成空的列表</p>
+<p>生成器表达式：(i for i in range(5)) （圆括号，你刚才一直在用）</p>
+<p>方式1：转list，一次性全部拿出来（拿完就空）</p>
+<p>方式2: next()，一个一个取</p>
+<p>a &#x3D; ‘23.4’.zfill(9)</p>
+<p>print(a)</p>
+<p>一共要有九位，不够的话前面补0   小数点也算1位  比如你括号里面输入的数字比位数小 输出的结果是原来的样子</p>
+<p>str.format() </p>
+<p>print(‘{}网址: “{}!”‘.format(‘菜鸟教程’,’<a target="_blank" rel="noopener" href="http://www.runoob.com/">www.runoob.com</a>‘))</p>
+<p>.format 写在“”后面 然后括号里面一个元素和一个元素之间用，隔开</p>
+<p>后面的替换前面括号里面的</p>
+<p>print(‘今天是{}’.format(‘2026年11月29日’))</p>
+<p>我认为这个有点像 print（f“今天是{“2026年11月29日”}”）</p>
+<p>f’xxx {变量}’：f 字符串，大括号里面直接写变量</p>
+<p>’xxx%s’ % 值：% 格式，模板里用 % s、% d</p>
+<p>’xxx{}’.format(值)：format，模板用 {}</p>
+<p>score &#x3D; 95</p>
+<p>print(repr(score).ljust(6))  笔记 ljust rjust center</p>
+<p>print(f”{score:&lt;6d}”)   笔记{：nd}右对齐  {：&lt;nd}左对齐 {：^nd}d 中间对齐</p>
+<p>print(“{:&lt;6d}”.format(score))</p>
+<p>95    </p>
+<p>95    </p>
+<p>95      </p>
+<p>Print(“{1}和{2}”.format(name,age))   按位置填放进去 1，2    序号从 0 开始，不是从 1 开始</p>
+<p>print(“{name1}and{name2}”.format(name1&#x3D;”gsy”,name2&#x3D;”xsh”))    按关键字填入</p>
+<p>一个print可以按位置填入 也可以按关键字填入</p>
+<p>{值!s} → str() </p>
+<p>{值!r} → repr() </p>
+<p>{值!a} → ascii()</p>
+<p>{ 表达式 !转换标记 :格式说明 }</p>
+<h1 id="原来写法"><a href="#原来写法" class="headerlink" title="原来写法"></a>原来写法</h1><p>repr(score).rjust(6)</p>
+<h1 id="用-r-等价写法"><a href="#用-r-等价写法" class="headerlink" title="用 !r 等价写法"></a>用 !r 等价写法</h1><p>print(f”{score!r:&gt;6s}”)   就是把这个数输出右对齐  6个字符</p>
+<p>for name, number in table.items():   黄色的部分是自己定义的</p>
+<p>table.items() 专门用来同时取出键、值，然后用 name, number 两个变量接收（解包）     这个是#。items给字典用的</p>
+<p>注意 注意 rjust() 括号里面放数字  不放d</p>
+<p>stu_info &#x3D; {“张三”:90,”李四”:82,”王五”:77}</p>
+<p>for name,score in stu_info.items():</p>
+<pre><code>print(f&quot;name &#123;name:&lt;6s&#125;,score &#123;score:4d&#125;&quot;)
+
+print(repr(name).ljust(6),repr(score).rjust(4))
+
+print(&quot;name &#123;:&lt;6s&#125;,score &#123;:4d&#125;&quot;.format(name,score)））
+</code></pre>
+<p>黄色部分是模板 我认为</p>
+<blockquote>
+<blockquote>
+<blockquote>
+<p>table &#x3D; {‘Google’: 1, ‘Runoob’: 2, ‘Taobao’: 3}</p>
+</blockquote>
+</blockquote>
+</blockquote>
+<blockquote>
+<blockquote>
+<blockquote>
+<p>print(‘Runoob: {Runoob:d}; Google: {Google:d}; Taobao: {Taobao:d}’.format(**table))</p>
+</blockquote>
+</blockquote>
+</blockquote>
+<p>Runoob: 2; Google: 1; Taobao: 3</p>
+<p>{Runoob:d} 就是.format(**table) 在table里面找到Runoob里面找到对应的值 然后按整数的格式输入</p>
+<p>字面量.plit() 字符串分割</p>
+<p>作用：把一个字符串，按分隔符切开，变成列表</p>
+<p>字符串.split(分隔符, 最大分割次数)</p>
+<p>input 只能拿到一整条字符串； </p>
+<p>split 负责把这一条切成好几份，方便取出多个数据</p>
+<p>不传参数（最常用！）</p>
+<p>默认：按任意空白分割（空格、多个空格、tab、换行），自动忽略两头空白</p>
+<p>s &#x3D; “hello python  123”</p>
+<p>res &#x3D; s.split()</p>
+<p>print(res)</p>
+<h1 id="‘hello’-‘python’-‘123’"><a href="#‘hello’-‘python’-‘123’" class="headerlink" title="[‘hello’, ‘python’, ‘123’]"></a>[‘hello’, ‘python’, ‘123’]</h1><p>Int() 函数只能一个一个的转化整数 括号里面只能放一个数字</p>
+<p>常见用法总结</p>
+<p>input(“提示”)：带提示输入</p>
+<p>input()：不带提示输入</p>
+<p>int(input())：获取整数</p>
+<p>float(input())：获取浮点数</p>
+<p>input().split()：获取多个字符串</p>
+<p>a ，b ，c &#x3D; map(int, input().split())：获取多个整数（推荐）这样的话 就可以运算了</p>
+<p>f &#x3D; open(“text.txt”,”w”,encoding&#x3D;”utf-8”)    如果不写encoding&#x3D;“utf-8” 生成的文件就是乱码</p>
+<p>f.write(“你好”)</p>
+<p>f.close()</p>
+<p>print(“%-6s%4d” % (fruit, price))</p>
+<p>拆解：</p>
+<p>%-6s </p>
+<p>%s → 字符串</p>
+<p>- → 左对齐</p>
+<p>6 → 占 6 个字符宽度</p>
+<p>%4d </p>
+<p>%d → 整数</p>
+<p>没有 - → 右对齐</p>
+<p>4 → 占 4 个字符宽度</p>
+<p>(fruit, price)：按顺序传给前面的占位符</p>
+<p>1.中文引号 “ ” 会直接报错，Python 只用英文 “ “</p>
+<p>2.字典：items()，不是 item ()；循环解包必须逗号 fruit, price</p>
+<p>3.字符串格式化：字符串用 s，数字才用 d</p>
+<p>4.右对齐：rjust()；左对齐：ljust()</p>
+<p>5..format() 是方法，写在字符串外面：”xxx”.format()</p>
+<p>f &#x3D; open(“python_study.txt”,’w’)</p>
+<p>f.write(“python 是一个非常非常好的语言。\n是的，非常的好的！！！！\n”)</p>
+<p>f.close()     我创了一个文件</p>
+<p>f &#x3D; open(“python_study.txt”,”w”)</p>
+<p>value &#x3D;(“<a target="_blank" rel="noopener" href="http://www.runoob.com",14/">www.runoob.com&quot;,14</a>)</p>
+<p>s&#x3D;str(value)</p>
+<p>f.write(s)</p>
+<p>f.close()    这个我也创了一个文件，文件里面一般都需要全是字符串 输入新建的文本.txt的内容里面有不是字符串的内容 所以我需要转换一下 用str（）函数</p>
+<p>f &#x3D; open(“python_study.txt”,”r”)</p>
+<p>str &#x3D; f.read()</p>
+<p>print(str)</p>
+<p>f.close() 我打开了这个文件</p>
+<p>f &#x3D; open(“python_study.txt”,”r”)</p>
+<p>str &#x3D; f.readline()</p>
+<p>print(str)</p>
+<p>f.close()   只读or输出这个文件的第一个\n之前的内容</p>
+<p>就比如说 你往文件里面写的时候用了encoding &#x3D;“utf-8”那么 你读的时候也必须用encoding&#x3D;“utf-8”读</p>
+<p>f &#x3D; open(“python_study.txt”,”r”)</p>
+<p>str &#x3D; f.readlines()</p>
+<p>print(str)</p>
+<p>f.close()   读or输出这个文件的所有行，连\n 也可以输出出来</p>
+<p>f &#x3D;open(“python_study.txt”,”w”)</p>
+<p>num &#x3D; f.write(“python 是一个非常非常好的语言。\n是的，非常的好的！！！！\n”)</p>
+<p>print(num)</p>
+<p>f.close()</p>
+<p>输出33     &#x2F;n也算一个字符，空格也算  </p>
+<p>Readline  读内容的第一行 就是读第一个&#x2F;n前面的内容</p>
+<p>Readlines 读取全部内容 输出的结果连&#x2F;n都可以显示出来</p>
+<p>write() 是写文件、返回字符数</p>
+<p>f &#x3D;open(“python.txt”,”rb+”)</p>
+<p>num &#x3D; f.write(b”0123456789abcdef”)</p>
+<p>print(num)</p>
+<p>a &#x3D; f.seek(5)  是把指针给定位到第6个字节 </p>
+<p>print(a)   这个是为了显示指针的位置</p>
+<p>b &#x3D; f.read(1)   这个是读第六个字节的内容 然后输出 输出完之后指针往右边跑一格</p>
+<p>print(b)</p>
+<p>c &#x3D; f.seek(-3,2)   这个的意思是第二个参数 以文件结尾开始 然后把指针定位到-3这个位置</p>
+<p>print(c)   输出指针的位置</p>
+<p>d &#x3D; f.read(1)</p>
+<p>print(d)  输出内容 然后指针往前面跑一个</p>
+<p>本模式的 seek 并不稳定，utf-8 一个汉字占 3 字节，一旦 seek 定位到字节中间，就劈开一个汉字，utf8 无法识别 → UnicodeDecodeError</p>
+<p>当你处理完一个文件后, 调用 f.close() 来关闭文件并释放系统的资源，如果尝试再调用该文件，则会抛出异常</p>
+<p>pickle 模块</p>
+<p>Pickle 就是用来打包的 比如说字典 列表 元组 集合等等</p>
+<p>把你 Python 里随便一个东西（列表、字典、自己写的对象）打包成一包二进制数据放进文件。以后打开这个文件，直接原样拿出这个东西。</p>
+<p>你有一个盒子【{“名字”:”小红”, “成绩”:[80,90]}】（字典）</p>
+<p>1.pickle.dump(盒子, 文件) → 把盒子打包封好，放进文件里存起来</p>
+<p>2.pickle.load(文件) → 打开文件，把盒子原封不动拿出来，拿出来依旧是字典，不用自己转换</p>
+<p>这两个函数都会把指针跑到结尾   我要把字典 什么的东西翻到文件里面  我要用pickle.dump()  指针跑到后面了 然后我要打开文件拿东西的时候就什么都拿不到，因为指针在后面  所以我在要打开文件之前 去移动我的指针 然后再打开</p>
+<p>pickle.dump(tinydict,a) 把字典 tinydict 打包，写入文件 a 里面 ✅ 写完之后，文件指针跑到文件末尾</p>
+<p>模式	描述</p>
+<p>r	只读方式打开文件（默认模式），文件必须存在，文件指针位于开头。</p>
+<p>rb	以二进制格式只读打开文件（如图片、视频等），文件指针位于开头。</p>
+<p>r+	以读写方式打开文件，文件必须存在，文件指针位于开头。</p>
+<p>rb+	以二进制格式读写打开文件，文件指针位于开头。</p>
+<p>w	只写方式打开文件。如果文件存在会被清空；不存在则创建新文件。</p>
+<p>wb	以二进制格式只写打开文件。如果文件存在会被清空；不存在则创建新文件。</p>
+<p>w+	读写方式打开文件。如果文件存在会被清空；不存在则创建新文件。</p>
+<p>wb+	以二进制格式读写打开文件。如果文件存在会被清空；不存在则创建新文件。</p>
+<p>a	追加方式打开文件。如果文件存在，写入内容会追加到末尾；不存在则创建新文件。</p>
+<p>ab	以二进制格式追加写入文件，写入内容会追加到末尾；不存在则创建新文件。</p>
+<p>a+	读写方式打开文件，文件指针默认在末尾（追加模式）；不存在则创建新文件。</p>
+<p>ab+	以二进制格式读写打开文件，文件指针默认在末尾；不存在则创建新文件。</p>
+<p>pickle：用来拆包</p>
+<p>pprint：漂亮打印（print 打出来挤在一起，pprint 排版整齐，适合字典、列表）</p>
+
+      
+    </div>
+    <footer class="article-footer">
+      <a data-url="https://yy-cfvgbhijnmkj.github.io/2026/11/30/python-study-1/" data-id="cmx41p5m50003dms68hur4rb8" data-title="python_study" class="article-share-link"><span class="fa fa-share">分享</span></a>
+      
+      
+      
+    </footer>
+  </div>
+  
+    
+<nav id="article-nav">
+  
+  
+    <a href="/2026/11/28/Python%E5%AD%A6%E4%B9%A0/" id="article-nav-older" class="article-nav-link-wrap">
+      <strong class="article-nav-caption">后一篇</strong>
+      <div class="article-nav-title">Python学习</div>
+    </a>
+  
+</nav>
+
+  
+</article>
+
+
+</section>
+        
+          <aside id="sidebar">
+  
+    
+
+  
+    
+
+  
+    
+  
+    
+  <div class="widget-wrap">
+    <h3 class="widget-title">归档</h3>
+    <div class="widget">
+      <ul class="archive-list"><li class="archive-list-item"><a class="archive-list-link" href="/archives/2026/11/">十一月 2026</a></li></ul>
+    </div>
+  </div>
+
+
+  
+    
+  <div class="widget-wrap">
+    <h3 class="widget-title">最新文章</h3>
+    <div class="widget">
+      <ul>
+        
+          <li>
+            <a href="/2026/11/30/python-study-1/">python_study</a>
+          </li>
+        
+          <li>
+            <a href="/2026/11/28/Python%E5%AD%A6%E4%B9%A0/">Python学习</a>
+          </li>
+        
+          <li>
+            <a href="/2026/11/28/linux%E5%91%BD%E4%BB%A4%E6%8C%87%E4%BB%A4%E5%AD%A6%E4%B9%A0/">linux命令指令学习</a>
+          </li>
+        
+          <li>
+            <a href="/2026/11/28/%E6%88%91%E7%9A%84python%E5%AD%A6%E4%B9%A0/">我的python学习</a>
+          </li>
+        
+          <li>
+            <a href="/2026/11/25/python-study/">python study</a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+
+  
+</aside>
+        
+      </div>
+      <footer id="footer">
+  
+  <div class="outer">
+    <div id="footer-info" class="inner">
+      
+      &copy; 2026 yy-cfvgbhijnmkj<br>
+      Powered by <a href="https://hexo.io/" target="_blank">Hexo</a>
+    </div>
+  </div>
+</footer>
+
+    </div>
+    <nav id="mobile-nav">
+  
+    <a href="/" class="mobile-nav-link">Home</a>
+  
+    <a href="/archives" class="mobile-nav-link">Archives</a>
+  
+</nav>
+    
+
+
+<script src="/js/jquery-3.6.4.min.js"></script>
+
+
+
+  
+<script src="/fancybox/jquery.fancybox.min.js"></script>
+
+
+
+
+<script src="/js/script.js"></script>
+
+
+
+
+
+  </div>
+</body>
+</html>
