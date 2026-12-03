@@ -71,6 +71,245 @@
       <div class="outer">
         <section id="main">
   
+    <article id="post-python-study-2-1" class="h-entry article article-type-post" itemprop="blogPost" itemscope itemtype="https://schema.org/BlogPosting">
+  <div class="article-meta">
+    <a href="/2026/12/03/python-study-2-1/" class="article-date">
+  <time class="dt-published" datetime="2026-12-03T14:40:16.000Z" itemprop="datePublished">2026-12-03</time>
+</a>
+    
+  </div>
+  <div class="article-inner">
+    
+    
+      <header class="article-header">
+        
+  
+    <h1 itemprop="name">
+      <a class="p-name article-title" href="/2026/12/03/python-study-2-1/">python_study_2</a>
+    </h1>
+  
+
+      </header>
+    
+    <div class="e-content article-entry" itemprop="articleBody">
+      
+        <p>面向对象</p>
+<p>class ClassName:   class 用来定义一个类  这里的类的名字叫做classname 类就是一个模板</p>
+<pre><code>&quot;&quot;&quot;一个简单的类实例&quot;&quot;&quot;
+
+i = 12345类属性  所有用这个类造出来的对象 都会拿到这个数据
+
+def f(self):定义了一个功能  如果实行这个功能 那么就return
+
+    return &#39;hello world&#39;
+</code></pre>
+<p>x &#x3D;ClassName()   x 就是根据类创建出来的实例对象。</p>
+<p>print(x.i)</p>
+<p>print(x.f())当你写 x.f()的时候 Python 自动把 x 传给 self，此时 self &#x3D; x</p>
+<p>类 ClassName 是图纸 </p>
+<p>i 是图纸上写好的一个数字 </p>
+<p>f 是图纸自带的一个功能 </p>
+<p>x &#x3D; ClassName () 就是按照图纸造出一个实物 x</p>
+<p> x.i 查看实物上的数字 </p>
+<p>x.f () 启动实物的这个功能</p>
+<p>类里面定义功能（就是 def f(self): 这种方法</p>
+<p>x.i → 属性，拿数据，不加 ()</p>
+<p>x.f → 只是这个方法本身，不会执行</p>
+<p>x.f() → 调用方法，运行函数里面代码</p>
+<p>类有一个名为 <strong>init</strong>() 的特殊方法（构造方法），该方法在类实例化时会自动调用，像下面这样</p>
+<p><strong>init</strong> 不能写 return 返回普通数据！ 它只负责初始化，强行 return 别的东西会报错。</p>
+<p><strong>init</strong> 会自动触发方法 然后再触发类属性   所以自动触发方法就会先输出 然后触发类属性再输出</p>
+<p><strong>init</strong>(self, 参数1, 参数2, 参数3…) </p>
+<p>第一个永远是 self，后面可以随便加很多自己需要的参数，用来接收外面给的数据。</p>
+<p>后面有几个参数，实例化的时候就要对应给几个值。</p>
+<p>self.属性名 &#x3D; 数据 </p>
+<p>就是把数据存到这个对象身上，以后外面可以用 对象。属性名 拿出来</p>
+<p>class Complex:</p>
+<pre><code>def __init__(self,realpart,imagpart):  self：必须放第一个，代表新建出来的对象自己（固定规则）   realpart、imagpart：是额外参数，用来接收你传进来的数据
+
+    self.r = realpart
+
+    self.i = imagpart
+</code></pre>
+<p>x &#x3D; Complex(1,2)</p>
+<p>print(x.r)    #self.r&#x3D;x.r&#x3D;1</p>
+<p>print(x.i)    #self.i&#x3D;x.i&#x3D;2</p>
+<p>1.装数据的空列表，要放在 __init__，不要写在 add 方法里（不然每次都会清空）</p>
+<p>2.add_tag 只是往列表添加内容，不返回标签列表，打印的时候用 对象.标签属性（x.tag）</p>
+<p>add_tag 这个方法，功能只是往列表添加内容，没有写 return，所以调用之后返回 None</p>
+<p>lass ShoppingCart:</p>
+<pre><code>def __init__(self,owner):
+
+    self.goods = [ ]
+
+    self.owner = owner
+
+def add_goods(self,name):
+
+    self.goods.append(name)
+
+    return self.goods
+</code></pre>
+<p>x &#x3D; ShoppingCart(‘郭思雨’)</p>
+<p>x.goods.append(‘milk’)  #也可以这么写 x.add_goods(“milk”)</p>
+<p>x.goods.append(‘bread’) #同上 也可以这么写 x.add_goods(“bread”)</p>
+<p>print(‘主人：{}，购物车商品：{}’.format(x.owner,x.goods))</p>
+<p>self 代表类的实例，而非类</p>
+<p>类的方法与普通的函数只有一个特别的区别——它们必须有一个额外的第一个参数名称, 按照惯例它的名称是 self</p>
+<p>name &#x3D; ‘’</p>
+<p>age &#x3D; 0 # 定义私有属性，私有属性在类外部无法直接访问</p>
+<p>继承</p>
+<p>就是我写了一个class  已经完全是是完整的一个代码了  定义了几个基本属性了 但是我后面还想定义基本属性  那么 我就写一个新的class  调用上面的构造的函数  然后覆写父类的方法</p>
+<p>1.class 子类(父类)：子类继承父类，拥有父类的属性和方法</p>
+<p>2.子类自己写了 __init__，必须调用父类的__init__，二选一： </p>
+<p>super().<strong>init</strong>(参数) （不用写 self，推荐）</p>
+<p>父类名.<strong>init</strong>(self, 参数) （要手动加 self）</p>
+<p>3.子类写和父类同名方法 → 方法重写，优先跑子类的</p>
+<p>class Person:</p>
+<pre><code>name = &#39;&#39;
+
+age = 0
+
+def __init__(self,n,a):
+
+    self.name = n
+
+    self.age = a
+
+def say(self):
+
+    print(&quot;我是%s，今年%d岁&quot;%(self.name,self.age))
+</code></pre>
+<p>class Teacher(Person):</p>
+<pre><code>subject =&#39;&#39;
+
+def __init__(self,n,a,s):
+
+    Person.__init__(self,n,a)
+
+    self.subject = s
+
+def say(self):
+
+    print(&quot;我是老师%s，今年%d岁，教%s&quot;%(self.name,self.age,self.subject))
+</code></pre>
+<p>x &#x3D; Teacher(“李华”,28,”python”)</p>
+<p>x.say()</p>
+<p>参考代码为上   这是单继承</p>
+<p>还可能有多继承</p>
+<p>多继承必须有两个或两个以上定义的类</p>
+<p>__weight  这是私有属性,私有属性在类外部无法直接进行访问</p>
+<p>准备另外一个类时，尽管前面已经定义了name 等等</p>
+<p>但是在一个新类的时候 还是得重新定义一个name  因为是一个新的类</p>
+<p>Super（）</p>
+<p>super () 用来调用父类里面的方法，最常用就是调用父类的 init 构造函数</p>
+<p>之前你这么写（指定父类名字）：</p>
+<p>student.<strong>init</strong>(self, n,a,w)</p>
+<p>用 super () 写成：</p>
+<p>super().<strong>init</strong>(n,a,w)</p>
+<p>✅ 好处：不用写 self，也不用写父类名字</p>
+<p>类的私有属性 在变量名前面写__</p>
+<p>__secretCount &#x3D; 0 # 私有变量 </p>
+<p>publicCount &#x3D; 0 # 公开变量</p>
+<p>每次写def  xxx（self，x，x，x）</p>
+<p>实例不能访问私有变量</p>
+<p>class Site():</p>
+<pre><code>def __init__(self,name,url):
+
+    self.name=name
+
+    self.url=url
+
+def who(self):
+
+    print(&#39;name : %s&#39;%self.name)
+
+    print(&#39;url  : %s&#39;%self.url)
+
+def __foo(self):
+
+    print(&#39;这是私有方法。&#39;)
+
+def foo(self):
+
+    print(&#39;这是公有方法。&#39;)
+
+    self.__foo()  看 我在下面输出的时候调用了x.foo()  然后打印出来了“这是公有方法” 然后下面有一句 self.__foo()  这个虽然说是私有变量 但是但是他在def下面 就可以运行 私有变量不可以在外面输出，可以在内部，这个就是内部。所以通过self.__foo()这句话，我就可以输出“这是私有方法”
+</code></pre>
+<p>x &#x3D; Site(‘菜鸟教程’,’<a target="_blank" rel="noopener" href="http://www.runoob.com/">www.runoob.com</a>‘)</p>
+<p>x.who()  打印两句话</p>
+<p>x.foo()  这个打印两句话</p>
+<p>最后打印出四句话</p>
+<p>正则表达式</p>
+<p>re 模块使 Python 语言拥有完整的正则表达式功能。</p>
+<p>作用：查找 替换 验证 提取</p>
+<p>span() 是 Python 正则匹配对象（re.Match）的方法。</p>
+<p>当 re.search()、re.match() 匹配成功，会返回一个匹配对象，调用 .span()： 返回一个元组 (起始下标, 结束下标)，代表匹配到的内容在原字符串里的位置。</p>
+<p>.group() → 获取匹配到的文字（’123’）</p>
+<p>.start() → 起始位置（3）</p>
+<p>.end() → 结束位置（6）</p>
+<p>.span() → (start, end)</p>
+<p>\d+ &#x3D; 匹配一串连续的数字，比如 123、8。</p>
+<p>r”\d”：只找单个数字</p>
+<p>r”\d+”：找连续一串数字</p>
+<p>re.match函数</p>
+<p>re.match 尝试从字符串的起始位置匹配一个模式，如果不是起始位置匹配成功的话，match() 就返回 None。</p>
+<p>我认为就是能查看起始位置是不是我想要的字符串</p>
+<p>re.match(pattern, string, flags&#x3D;0)</p>
+
+      
+    </div>
+    <footer class="article-footer">
+      <a data-url="https://yy-cfvgbhijnmkj.github.io/2026/12/03/python-study-2-1/" data-id="cmx7nzfy90005h3s68853coh3" data-title="python_study_2" class="article-share-link"><span class="fa fa-share">分享</span></a>
+      
+      
+      
+    </footer>
+  </div>
+  
+</article>
+
+
+
+  
+    <article id="post-python-study-2" class="h-entry article article-type-post" itemprop="blogPost" itemscope itemtype="https://schema.org/BlogPosting">
+  <div class="article-meta">
+    <a href="/2026/12/03/python-study-2/" class="article-date">
+  <time class="dt-published" datetime="2026-12-03T14:36:35.000Z" itemprop="datePublished">2026-12-03</time>
+</a>
+    
+  </div>
+  <div class="article-inner">
+    
+    
+      <header class="article-header">
+        
+  
+    <h1 itemprop="name">
+      <a class="p-name article-title" href="/2026/12/03/python-study-2/">python_study</a>
+    </h1>
+  
+
+      </header>
+    
+    <div class="e-content article-entry" itemprop="articleBody">
+      
+        
+      
+    </div>
+    <footer class="article-footer">
+      <a data-url="https://yy-cfvgbhijnmkj.github.io/2026/12/03/python-study-2/" data-id="cmx7nzfya0006h3s671n6gd5i" data-title="python_study" class="article-share-link"><span class="fa fa-share">分享</span></a>
+      
+      
+      
+    </footer>
+  </div>
+  
+</article>
+
+
+
+  
     <article id="post-python-study-12-1" class="h-entry article article-type-post" itemprop="blogPost" itemscope itemtype="https://schema.org/BlogPosting">
   <div class="article-meta">
     <a href="/2026/12/02/python-study-12-1/" class="article-date">
@@ -228,7 +467,7 @@ else:
       
     </div>
     <footer class="article-footer">
-      <a data-url="https://yy-cfvgbhijnmkj.github.io/2026/12/02/python-study-12-1/" data-id="cmx5ggvbr000892s6d9qua1is" data-title="python_study_12_1" class="article-share-link"><span class="fa fa-share">分享</span></a>
+      <a data-url="https://yy-cfvgbhijnmkj.github.io/2026/12/02/python-study-12-1/" data-id="cmx7nzfy80004h3s60vmde7p7" data-title="python_study_12_1" class="article-share-link"><span class="fa fa-share">分享</span></a>
       
       
       
@@ -362,7 +601,7 @@ else:
       
     </div>
     <footer class="article-footer">
-      <a data-url="https://yy-cfvgbhijnmkj.github.io/2026/12/01/linux-study/" data-id="cmx5ggvbk000292s62x4h08bv" data-title="linux_study" class="article-share-link"><span class="fa fa-share">分享</span></a>
+      <a data-url="https://yy-cfvgbhijnmkj.github.io/2026/12/01/linux-study/" data-id="cmx7nzfy50002h3s6algwcepm" data-title="linux_study" class="article-share-link"><span class="fa fa-share">分享</span></a>
       
       
       
@@ -457,7 +696,7 @@ else:
       
     </div>
     <footer class="article-footer">
-      <a data-url="https://yy-cfvgbhijnmkj.github.io/2026/12/01/python-study1/" data-id="cmx5ggvbo000592s6akvzab11" data-title="python_study1" class="article-share-link"><span class="fa fa-share">分享</span></a>
+      <a data-url="https://yy-cfvgbhijnmkj.github.io/2026/12/01/python-study1/" data-id="cmx7nzfyc0008h3s6bl2724ty" data-title="python_study1" class="article-share-link"><span class="fa fa-share">分享</span></a>
       
       
       
@@ -708,7 +947,7 @@ print(&quot;name &#123;:&lt;6s&#125;,score &#123;:4d&#125;&quot;.format(name,sco
       
     </div>
     <footer class="article-footer">
-      <a data-url="https://yy-cfvgbhijnmkj.github.io/2026/11/30/python-study-1/" data-id="cmx5ggvbn000492s61ds54vkc" data-title="python_study" class="article-share-link"><span class="fa fa-share">分享</span></a>
+      <a data-url="https://yy-cfvgbhijnmkj.github.io/2026/11/30/python-study-1/" data-id="cmx7nzfy70003h3s6eghve8ee" data-title="python_study" class="article-share-link"><span class="fa fa-share">分享</span></a>
       
       
       
@@ -951,7 +1190,7 @@ return wrapper
       
     </div>
     <footer class="article-footer">
-      <a data-url="https://yy-cfvgbhijnmkj.github.io/2026/11/28/Python%E5%AD%A6%E4%B9%A0/" data-id="cmx5ggvbi000192s67wg66ou8" data-title="Python学习" class="article-share-link"><span class="fa fa-share">分享</span></a>
+      <a data-url="https://yy-cfvgbhijnmkj.github.io/2026/11/28/Python%E5%AD%A6%E4%B9%A0/" data-id="cmx7nzfxt0000h3s6bu9k8irq" data-title="Python学习" class="article-share-link"><span class="fa fa-share">分享</span></a>
       
       
       
@@ -1066,7 +1305,7 @@ return wrapper
       
     </div>
     <footer class="article-footer">
-      <a data-url="https://yy-cfvgbhijnmkj.github.io/2026/11/28/linux%E5%91%BD%E4%BB%A4%E6%8C%87%E4%BB%A4%E5%AD%A6%E4%B9%A0/" data-id="cmx5ggvbl000392s60eq58xd9" data-title="linux命令指令学习" class="article-share-link"><span class="fa fa-share">分享</span></a>
+      <a data-url="https://yy-cfvgbhijnmkj.github.io/2026/11/28/linux%E5%91%BD%E4%BB%A4%E6%8C%87%E4%BB%A4%E5%AD%A6%E4%B9%A0/" data-id="cmx7nzfyi000ah3s62s727uy2" data-title="linux命令指令学习" class="article-share-link"><span class="fa fa-share">分享</span></a>
       
       
       
@@ -1513,7 +1752,7 @@ def __next__(self):
       
     </div>
     <footer class="article-footer">
-      <a data-url="https://yy-cfvgbhijnmkj.github.io/2026/11/28/%E6%88%91%E7%9A%84python%E5%AD%A6%E4%B9%A0/" data-id="cmx5ggvbp000692s64ypgf9af" data-title="我的python学习" class="article-share-link"><span class="fa fa-share">分享</span></a>
+      <a data-url="https://yy-cfvgbhijnmkj.github.io/2026/11/28/%E6%88%91%E7%9A%84python%E5%AD%A6%E4%B9%A0/" data-id="cmx7nzfyd0009h3s6gunq3lc0" data-title="我的python学习" class="article-share-link"><span class="fa fa-share">分享</span></a>
       
       
       
@@ -2155,58 +2394,7 @@ def __next__(self):
       
     </div>
     <footer class="article-footer">
-      <a data-url="https://yy-cfvgbhijnmkj.github.io/2026/11/25/python-study/" data-id="cmx5ggvbq000792s6cs291kdh" data-title="python study" class="article-share-link"><span class="fa fa-share">分享</span></a>
-      
-      
-      
-    </footer>
-  </div>
-  
-</article>
-
-
-
-  
-    <article id="post-hello-world" class="h-entry article article-type-post" itemprop="blogPost" itemscope itemtype="https://schema.org/BlogPosting">
-  <div class="article-meta">
-    <a href="/2026/11/25/hello-world/" class="article-date">
-  <time class="dt-published" datetime="2026-11-25T08:33:53.004Z" itemprop="datePublished">2026-11-25</time>
-</a>
-    
-  </div>
-  <div class="article-inner">
-    
-    
-      <header class="article-header">
-        
-  
-    <h1 itemprop="name">
-      <a class="p-name article-title" href="/2026/11/25/hello-world/">Hello World</a>
-    </h1>
-  
-
-      </header>
-    
-    <div class="e-content article-entry" itemprop="articleBody">
-      
-        <p>Welcome to <a target="_blank" rel="noopener" href="https://hexo.io/">Hexo</a>! This is your very first post. Check <a target="_blank" rel="noopener" href="https://hexo.io/docs/">documentation</a> for more info. If you get any problems when using Hexo, you can find the answer in <a target="_blank" rel="noopener" href="https://hexo.io/docs/troubleshooting.html">troubleshooting</a> or you can ask me on <a target="_blank" rel="noopener" href="https://github.com/hexojs/hexo/issues">GitHub</a>.</p>
-<h2 id="Quick-Start"><a href="#Quick-Start" class="headerlink" title="Quick Start"></a>Quick Start</h2><h3 id="Create-a-new-post"><a href="#Create-a-new-post" class="headerlink" title="Create a new post"></a>Create a new post</h3><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">$ hexo new <span class="string">&quot;My New Post&quot;</span></span><br></pre></td></tr></table></figure>
-
-<p>More info: <a target="_blank" rel="noopener" href="https://hexo.io/docs/writing.html">Writing</a></p>
-<h3 id="Run-server"><a href="#Run-server" class="headerlink" title="Run server"></a>Run server</h3><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">$ hexo server</span><br></pre></td></tr></table></figure>
-
-<p>More info: <a target="_blank" rel="noopener" href="https://hexo.io/docs/server.html">Server</a></p>
-<h3 id="Generate-static-files"><a href="#Generate-static-files" class="headerlink" title="Generate static files"></a>Generate static files</h3><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">$ hexo generate</span><br></pre></td></tr></table></figure>
-
-<p>More info: <a target="_blank" rel="noopener" href="https://hexo.io/docs/generating.html">Generating</a></p>
-<h3 id="Deploy-to-remote-sites"><a href="#Deploy-to-remote-sites" class="headerlink" title="Deploy to remote sites"></a>Deploy to remote sites</h3><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">$ hexo deploy</span><br></pre></td></tr></table></figure>
-
-<p>More info: <a target="_blank" rel="noopener" href="https://hexo.io/docs/one-command-deployment.html">Deployment</a></p>
-
-      
-    </div>
-    <footer class="article-footer">
-      <a data-url="https://yy-cfvgbhijnmkj.github.io/2026/11/25/hello-world/" data-id="cmx5ggvax000092s6ckcse830" data-title="Hello World" class="article-share-link"><span class="fa fa-share">分享</span></a>
+      <a data-url="https://yy-cfvgbhijnmkj.github.io/2026/11/25/python-study/" data-id="cmx7nzfyb0007h3s67i8a0u79" data-title="python study" class="article-share-link"><span class="fa fa-share">分享</span></a>
       
       
       
@@ -2219,6 +2407,11 @@ def __next__(self):
 
   
 
+
+  <nav id="page-nav">
+    
+    <span class="page-number current">1</span><a class="page-number" href="/page/2/">2</a><a class="extend next" rel="next" href="/page/2/">下一页 &raquo;</a>
+  </nav>
 
 </section>
         
@@ -2249,6 +2442,14 @@ def __next__(self):
       <ul>
         
           <li>
+            <a href="/2026/12/03/python-study-2-1/">python_study_2</a>
+          </li>
+        
+          <li>
+            <a href="/2026/12/03/python-study-2/">python_study</a>
+          </li>
+        
+          <li>
             <a href="/2026/12/02/python-study-12-1/">python_study_12_1</a>
           </li>
         
@@ -2258,14 +2459,6 @@ def __next__(self):
         
           <li>
             <a href="/2026/12/01/python-study1/">python_study1</a>
-          </li>
-        
-          <li>
-            <a href="/2026/11/30/python-study-1/">python_study</a>
-          </li>
-        
-          <li>
-            <a href="/2026/11/28/Python%E5%AD%A6%E4%B9%A0/">Python学习</a>
           </li>
         
       </ul>
