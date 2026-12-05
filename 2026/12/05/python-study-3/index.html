@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  
+  
+  <title>python_study_3 | 我的学习博客</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <meta name="description" content="正则化 表达式 Re.match（匹配的正则式表达式，要匹配的字符串，标志位 例如re.M re.I） .* 贪婪，.*? 非贪婪：非贪婪一满足条件就停，不会一口气吞很多 *? 是非贪婪，遇到后面第一个空格就停下 (xxx) → 带括号：捕获，能用 group(n) 取出 xxx → 不带括号：只用来匹配、消耗字符，不单独提取 re.I（等价 re.IGNORECASE）：忽略大小写。 re.M（">
+<meta property="og:type" content="article">
+<meta property="og:title" content="python_study_3">
+<meta property="og:url" content="https://yy-cfvgbhijnmkj.github.io/2026/12/05/python-study-3/index.html">
+<meta property="og:site_name" content="我的学习博客">
+<meta property="og:description" content="正则化 表达式 Re.match（匹配的正则式表达式，要匹配的字符串，标志位 例如re.M re.I） .* 贪婪，.*? 非贪婪：非贪婪一满足条件就停，不会一口气吞很多 *? 是非贪婪，遇到后面第一个空格就停下 (xxx) → 带括号：捕获，能用 group(n) 取出 xxx → 不带括号：只用来匹配、消耗字符，不单独提取 re.I（等价 re.IGNORECASE）：忽略大小写。 re.M（">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:published_time" content="2026-12-05T01:13:15.000Z">
+<meta property="article:modified_time" content="2026-12-05T01:13:49.236Z">
+<meta property="article:author" content="yy-cfvgbhijnmkj">
+<meta name="twitter:card" content="summary">
+  
+    <link rel="alternate" href="/atom.xml" title="我的学习博客" type="application/atom+xml">
+  
+  
+    <link rel="shortcut icon" href="/favicon.png">
+  
+  
+  
+<link rel="stylesheet" href="/css/style.css">
+
+  
+    
+<link rel="stylesheet" href="/fancybox/jquery.fancybox.min.css">
+
+  
+  
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/fork-awesome@1.2.0/css/fork-awesome.min.css">
+
+<meta name="generator" content="Hexo 7.3.0"></head>
+
+<body>
+  <div id="container">
+    <div id="wrap">
+      <header id="header">
+  <div id="banner"></div>
+  <div id="header-outer" class="outer">
+    <div id="header-title" class="inner">
+      <h1 id="logo-wrap">
+        <a href="/" id="logo">我的学习博客</a>
+      </h1>
+      
+    </div>
+    <div id="header-inner" class="inner">
+      <nav id="main-nav">
+        <a id="main-nav-toggle" class="nav-icon"><span class="fa fa-bars"></span></a>
+        
+          <a class="main-nav-link" href="/">Home</a>
+        
+          <a class="main-nav-link" href="/archives">Archives</a>
+        
+      </nav>
+      <nav id="sub-nav">
+        
+        
+          <a class="nav-icon" href="/atom.xml" title="RSS 订阅"><span class="fa fa-rss"></span></a>
+        
+        <a class="nav-icon nav-search-btn" title="搜索"><span class="fa fa-search"></span></a>
+      </nav>
+      <div id="search-form-wrap">
+        <form action="//google.com/search" method="get" accept-charset="UTF-8" class="search-form"><input type="search" name="q" class="search-form-input" placeholder="搜索"><button type="submit" class="search-form-submit">&#xF002;</button><input type="hidden" name="sitesearch" value="https://yy-cfvgbhijnmkj.github.io"></form>
+      </div>
+    </div>
+  </div>
+</header>
+
+      <div class="outer">
+        <section id="main"><article id="post-python-study-3" class="h-entry article article-type-post" itemprop="blogPost" itemscope itemtype="https://schema.org/BlogPosting">
+  <div class="article-meta">
+    <a href="/2026/12/05/python-study-3/" class="article-date">
+  <time class="dt-published" datetime="2026-12-05T01:13:15.000Z" itemprop="datePublished">2026-12-05</time>
+</a>
+    
+  </div>
+  <div class="article-inner">
+    
+    
+      <header class="article-header">
+        
+  
+    <h1 class="p-name article-title" itemprop="headline name">
+      python_study_3
+    </h1>
+  
+
+      </header>
+    
+    <div class="e-content article-entry" itemprop="articleBody">
+      
+        <p>正则化 表达式</p>
+<p>Re.match（匹配的正则式表达式，要匹配的字符串，标志位 例如re.M re.I）</p>
+<p>.* 贪婪，.*? 非贪婪：非贪婪一满足条件就停，不会一口气吞很多</p>
+<p>*? 是非贪婪，遇到后面第一个空格就停下</p>
+<p>(xxx) → 带括号：捕获，能用 group(n) 取出</p>
+<p>xxx → 不带括号：只用来匹配、消耗字符，不单独提取</p>
+<p>re.I（等价 re.IGNORECASE）：忽略大小写。</p>
+<p>re.M（等价 re.MULTILINE）：多行模式。 它会改变 ^ 和 $ 的含义，让它们匹配每一行的开头、结尾</p>
+<p>re.M：改 ^、$ → 每行开头、每行结尾</p>
+<p>默认情况下，.* 遇到 \n 就卡住，不会跨换行； </p>
+<p>加上 re.S（DOTALL）之后 . 才可以匹配换行。</p>
+<p>Re.search（匹配的正则式表达式，要匹配的字符串，标志位 例如re.M re.I）</p>
+<p>.span()    结果返回的是一个切片 (0, 3)</p>
+<p>(11, 14)</p>
+<p>re.match 只匹配字符串的开始，如果字符串开始不符合正则表达式，则匹配失败，函数返回 None，而 re.search 匹配整个字符串，直到找到一个匹配。</p>
+<p>r””：raw 原始字符串，里面的反斜杠 \ 不会被当成转义符</p>
+<p>re.match  就是开头要匹配</p>
+<p>re.search  整句话里面有匹配的就行</p>
+<p>Python 的re模块提供了re.sub用于替换字符串中的匹配项。</p>
+<p>re.sub(pattern, repl, string, count&#x3D;0, flags&#x3D;0)</p>
+<p>参数：</p>
+<p>pattern : 正则中的模式字符串。</p>
+<p>repl : 替换的字符串，也可为一个函数。</p>
+<p>string : 要被查找替换的原始字符串。</p>
+<p>count : 模式匹配后替换的最大次数，默认 0 表示替换所有的匹配。</p>
+<p>flags : 编译时用的匹配模式，数字形式。</p>
+<p>前三个为必选参数，后两个为可选参数。</p>
+<p>\d &#x3D; 任意一个数字</p>
+<p>\D &#x3D; 反过来：任意一个不是数字的字符</p>
+<p>1.前面的 r 原始字符串：保证 \D 里面反斜杠不会被 Python 当成转义符号；正则里带 \ 一般都建议加 r。</p>
+<p>2.区分： </p>
+<p>\d：数字</p>
+<p>\D：非数字</p>
+<p>\s：空白（空格、制表符）</p>
+<p>\S：非空白</p>
+<p>\w：字母、数字、下划线</p>
+<p>\W：非上面这些</p>
+<p>[a-zA-Z] 代表所有英文字母</p>
+<p>#.*$</p>
+<p>删除注释  </p>
+<p>(?P&lt;名字&gt;正则内容)  Python 正则里命名分组的固定标记</p>
+<p>import re</p>
+<p>s &#x3D; ‘X5Y9Z12’</p>
+<p>def add(matched):</p>
+<pre><code>num = int(matched.group(&#39;num&#39;))
+
+return str(num+10)
+</code></pre>
+<p>print(re.sub(r’(?P<num>\d+)’,add,s))</p>
+<p>#re.sub会从头扫描  遇到5 发现匹配成功 调用了add功能 先把5变成了整数类型 然后return 把5+10输出为15然后返回替换</p>
+<p>matched：re.sub 每找到一段数字，就自动生成一个匹配对象，传给 add</p>
+<p>(?P<num>\d+) 给这个分组起名叫 num</p>
+<p>matched.group(‘num’)：取出这次抓到的数字文本，比如 “5”</p>
+<p>int(…)：文本 “5” → 数字 5</p>
+<p>num + 10：5 + 10 &#x3D; 15</p>
+<p>str(…)：数字 15 变回字符串 “15”，用来替换</p>
+<p>.group(‘num’)：取出这个名叫 num 的分组里面抓到的文本</p>
+<p>目的是取出文本</p>
+<p>.group()：拿到匹配到的文字内容</p>
+<p>.group() &#x2F; .group(0)：全部匹配内容</p>
+<p>.group(1)、.group(‘名字’)：分组捕获到的内容</p>
+<p>.span()：拿到匹配在原字符串上的下标范围，返回元组 (start, end)，左闭右开，只记录位置，不拿文字。</p>
+<p>compile函数</p>
+<p>re.compile()：提前把正则表达式编译成一个正则对象。</p>
+<p>就是每次写的时候 s&#x3D;re.sub(r”#.*$”,””,phone)   或者 s &#x3D;re.sub(r”&#x2F;d+”,double,txt)  </p>
+<p>就比如有好几句话 那么我写的时候 就要输入相同的话 好几遍 但是用compile()就可以节约时间 不用每次都写</p>
+<p>例如 s1 &#x3D; “a123” </p>
+<p>s2 &#x3D; “b456” </p>
+<p>print(re.search(r’\d+’, s1)) </p>
+<p>print(re.search(r’\d+’, s2))</p>
+<p>我就可以写成</p>
+<p>m&#x3D;re.compile(r‘\d+’)</p>
+<p>print(pat.search(“a123”)) </p>
+<p>print(pat.search(“b456”))</p>
+<p>编译后的对象支持：</p>
+<p>.search()</p>
+<p>.match()</p>
+<p>.findall()</p>
+<p>.finditer()</p>
+<p>.sub()</p>
+<p>m.start() 是匹配对象的方法，返回这次匹配内容的起始下标。</p>
+<p>m.end()：返回匹配结束下标（左闭右开，和 span() 一致）。</p>
+<p>import re</p>
+<p>pattern &#x3D; re.compile(r”([a-z]+) ([a-z]+)”,re.I)</p>
+<p>m &#x3D; pattern.match(“Hello World Wide Web”)</p>
+<p>print(m)</p>
+<p>print(m.group())</p>
+<p>print(m.group(0))</p>
+<p>print(m.group(1))</p>
+<p>print(m.group(2))</p>
+<p>print(m.span(1))</p>
+<p>print(m.span(2))</p>
+<p>print(m.span())</p>
+<p>Findall</p>
+<p>在字符串中找到正则表达式所匹配的所有子串，并返回一个列表，如果有多个匹配模式，则返回元组列表，如果没有找到匹配的，则返回空列表。</p>
+<p> match 和 search 是匹配一次 findall 匹配所有。</p>
+<p>re.findall(pattern, string, flags&#x3D;0)或</p>
+<p>pattern.findall(string[, pos[, endpos]])</p>
+<p>(\w+)&#x3D;(\d+)，一次匹配会同时抓到第一组、第二组。</p>
+<p>第 1 次匹配：width&#x3D;20 分组 1：width，分组 2：20 → 产生一个元组 (‘width’,’20’)</p>
+<p>第 2 次匹配：height&#x3D;10 分组 1：height，分组 2：10 → 产生一个元组 (‘height’,’10’)</p>
+<p>说说我对findall的理解  就是它可以把字符串中的找到的符合的内容全都写成一个列表 这个列表里面就是包含所有我找到的符合条件的数字或者字母 </p>
+<p>import re</p>
+<p>s &#x3D;”red&#x3D;3 blue&#x3D;7 green&#x3D;10”</p>
+<p>print(re.findall(r”[a-zA-Z]+”,s,re.I))</p>
+<p>print(re.findall(r”\d+”,s))</p>
+<p>print(re.findall(r”([a-zA&#x3D;Z]+)&#x3D;(\d+)”,s,re.I))</p>
+<p>输出[‘red’, ‘blue’, ‘green’]</p>
+<p>[‘3’, ‘7’, ‘10’]</p>
+<p>[(‘red’, ‘3’), (‘blue’, ‘7’), (‘green’, ‘10’)]</p>
+<p>re.finditer</p>
+<p>和 findall 类似，在字符串中找到正则表达式所匹配的所有子串，并把它们作为一个迭代器返回。</p>
+<p>re.finditer(pattern, string, flags&#x3D;0)</p>
+<p>迭代器（iterator）</p>
+<p>是一个可以一个一个取出数据的对象，用 next() 拿，拿完就没了</p>
+<p>生成器是迭代器里面一个小部分 生成器可以用next（）取  也可以用for循环</p>
+<p>yield a yield b yield c 迭代器里面放了abc 用next()取</p>
+<p>next(it).group()  先拿出再取出</p>
+<p>import re</p>
+<p>it &#x3D; re.finditer(r”\d+”,”12a32bc43jf3”)</p>
+<p>for match in it:</p>
+<pre><code>print(match.group())
+</code></pre>
+<p>也可以写成print（next（it）.group()）</p>
+<p>re.split</p>
+<p>split 方法按照能够匹配的子串将字符串分割后返回列表</p>
+<blockquote>
+<blockquote>
+<blockquote>
+<p>import re</p>
+</blockquote>
+</blockquote>
+</blockquote>
+<blockquote>
+<blockquote>
+<blockquote>
+<p>re.split(‘\W+’, ‘runoob, runoob, runoob.’)</p>
+</blockquote>
+</blockquote>
+</blockquote>
+<p>[‘runoob’, ‘runoob’, ‘runoob’, ‘’]</p>
+<p>解释：\W  非数字 字母 下划线</p>
+<p>就是碰到这些时就切  runoob, runoob, runoob.  首先遇到， 切 剩下字符串 然后遇到空格 切 逗号 切 最后遇到. 他后面没有东西了 但是还要切 切完就是空内容</p>
+<blockquote>
+<blockquote>
+<blockquote>
+<p>re.split(‘(\W+)’, ‘ runoob, runoob, runoob.’) </p>
+</blockquote>
+</blockquote>
+</blockquote>
+<p>[‘’, ‘ ‘, ‘runoob’, ‘, ‘, ‘runoob’, ‘, ‘, ‘runoob’, ‘.’, ‘’]</p>
+<blockquote>
+<blockquote>
+<blockquote>
+<p>re.split(‘\W+’, ‘ runoob, runoob, runoob.’, 1) </p>
+</blockquote>
+</blockquote>
+</blockquote>
+<p>[‘’, ‘runoob, runoob, runoob.’]</p>
+<p>分隔符加了小括号 ()，是特殊规则： 被括号捕获到的分隔符本身，也要放进列表里。</p>
+<blockquote>
+<blockquote>
+<blockquote>
+<p>re.split(‘a*’, ‘hello world’)   # 对于一个找不到匹配的字符串而言，split 不会对其作出分割</p>
+</blockquote>
+</blockquote>
+</blockquote>
+<p>[‘hello world’]</p>
+<p> re.I	使匹配对大小写不敏感</p>
+<p>re.M	多行匹配，影响 ^ 和 $，使它们匹配字符串的每一行的开头和结尾。</p>
+<p>不加 re.S：. 代表任意字符，但是不能匹配换行 \n</p>
+<p>加上 re.S：. 可以匹配包括换行在内的所有字符Python</p>
+<p>re.X	忽略空格和注释，可以更清晰地组织复杂的正则表达式。</p>
+
+      
+    </div>
+    <footer class="article-footer">
+      <a data-url="https://yy-cfvgbhijnmkj.github.io/2026/12/05/python-study-3/" data-id="cmx9q07a500088ys688pcdg4o" data-title="python_study_3" class="article-share-link"><span class="fa fa-share">分享</span></a>
+      
+      
+      
+    </footer>
+  </div>
+  
+    
+<nav id="article-nav">
+  
+  
+    <a href="/2026/12/03/python-study-2-1/" id="article-nav-older" class="article-nav-link-wrap">
+      <strong class="article-nav-caption">后一篇</strong>
+      <div class="article-nav-title">python_study_2</div>
+    </a>
+  
+</nav>
+
+  
+</article>
+
+
+</section>
+        
+          <aside id="sidebar">
+  
+    
+
+  
+    
+
+  
+    
+  
+    
+  <div class="widget-wrap">
+    <h3 class="widget-title">归档</h3>
+    <div class="widget">
+      <ul class="archive-list"><li class="archive-list-item"><a class="archive-list-link" href="/archives/2026/12/">十二月 2026</a></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2026/11/">十一月 2026</a></li></ul>
+    </div>
+  </div>
+
+
+  
+    
+  <div class="widget-wrap">
+    <h3 class="widget-title">最新文章</h3>
+    <div class="widget">
+      <ul>
+        
+          <li>
+            <a href="/2026/12/05/python-study-3/">python_study_3</a>
+          </li>
+        
+          <li>
+            <a href="/2026/12/03/python-study-2-1/">python_study_2</a>
+          </li>
+        
+          <li>
+            <a href="/2026/12/03/python-study-2/">python_study</a>
+          </li>
+        
+          <li>
+            <a href="/2026/12/02/python-study-12-1/">python_study_12_1</a>
+          </li>
+        
+          <li>
+            <a href="/2026/12/01/linux-study/">linux_study</a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+
+  
+</aside>
+        
+      </div>
+      <footer id="footer">
+  
+  <div class="outer">
+    <div id="footer-info" class="inner">
+      
+      &copy; 2026 yy-cfvgbhijnmkj<br>
+      Powered by <a href="https://hexo.io/" target="_blank">Hexo</a>
+    </div>
+  </div>
+</footer>
+
+    </div>
+    <nav id="mobile-nav">
+  
+    <a href="/" class="mobile-nav-link">Home</a>
+  
+    <a href="/archives" class="mobile-nav-link">Archives</a>
+  
+</nav>
+    
+
+
+<script src="/js/jquery-3.6.4.min.js"></script>
+
+
+
+  
+<script src="/fancybox/jquery.fancybox.min.js"></script>
+
+
+
+
+<script src="/js/script.js"></script>
+
+
+
+
+
+  </div>
+</body>
+</html>
