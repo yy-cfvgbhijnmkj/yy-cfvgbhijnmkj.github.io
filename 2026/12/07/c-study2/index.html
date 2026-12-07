@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=2">
+<meta name="theme-color" content="#222">
+<meta name="generator" content="Hexo 7.3.0">
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon-next.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32-next.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16-next.png">
+  <link rel="mask-icon" href="/images/logo.svg" color="#222">
+
+<link rel="stylesheet" href="/css/main.css">
+
+
+<link rel="stylesheet" href="/lib/font-awesome/css/all.min.css">
+
+<script id="hexo-configurations">
+    var NexT = window.NexT || {};
+    var CONFIG = {"hostname":"yy-cfvgbhijnmkj.github.io","root":"/","scheme":"Muse","version":"7.8.0","exturl":false,"sidebar":{"position":"left","display":"post","padding":18,"offset":12,"onmobile":false},"copycode":{"enable":false,"show_result":false,"style":null},"back2top":{"enable":true,"sidebar":false,"scrollpercent":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"fancybox":false,"mediumzoom":false,"lazyload":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"algolia":{"hits":{"per_page":10},"labels":{"input_placeholder":"Search for Posts","hits_empty":"We didn't find any results for the search: ${query}","hits_stats":"${hits} results found in ${time} ms"}},"localsearch":{"enable":false,"trigger":"auto","top_n_per_article":1,"unescape":false,"preload":false},"motion":{"enable":true,"async":false,"transition":{"post_block":"fadeIn","post_header":"slideDownIn","post_body":"slideDownIn","coll_header":"slideLeftIn","sidebar":"slideUpIn"}}};
+  </script>
+
+  <meta name="description" content="整数编码 Bit 位 小b 是计算机里面最小的单位 Byte 字节 大B  1 byte &#x3D; 8 bit 一个bit只能存储2个信息  0 1 一个byte 可以存储2的8次方个信息 有2 byte  4byte 8 byte 没有3 byte…… 数据存储的位置有 内存、磁盘、寄存器 一个char类型占1个字节 一个short类型占2个字节 一个int类型占4个字节 一个long类型占">
+<meta property="og:type" content="article">
+<meta property="og:title" content="c_study2">
+<meta property="og:url" content="https://yy-cfvgbhijnmkj.github.io/2026/12/07/c-study2/index.html">
+<meta property="og:site_name" content="我的学习博客">
+<meta property="og:description" content="整数编码 Bit 位 小b 是计算机里面最小的单位 Byte 字节 大B  1 byte &#x3D; 8 bit 一个bit只能存储2个信息  0 1 一个byte 可以存储2的8次方个信息 有2 byte  4byte 8 byte 没有3 byte…… 数据存储的位置有 内存、磁盘、寄存器 一个char类型占1个字节 一个short类型占2个字节 一个int类型占4个字节 一个long类型占">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:published_time" content="2026-12-07T14:21:04.000Z">
+<meta property="article:modified_time" content="2026-12-07T14:21:58.704Z">
+<meta property="article:author" content="yy-cfvgbhijnmkj">
+<meta name="twitter:card" content="summary">
+
+<link rel="canonical" href="https://yy-cfvgbhijnmkj.github.io/2026/12/07/c-study2/">
+
+
+<script id="page-configurations">
+  // https://hexo.io/docs/variables.html
+  CONFIG.page = {
+    sidebar: "",
+    isHome : false,
+    isPost : true,
+    lang   : 'zh-CN'
+  };
+</script>
+
+  <title>c_study2 | 我的学习博客</title>
+  
+
+
+
+
+
+
+  <noscript>
+  <style>
+  .use-motion .brand,
+  .use-motion .menu-item,
+  .sidebar-inner,
+  .use-motion .post-block,
+  .use-motion .pagination,
+  .use-motion .comments,
+  .use-motion .post-header,
+  .use-motion .post-body,
+  .use-motion .collection-header { opacity: initial; }
+
+  .use-motion .site-title,
+  .use-motion .site-subtitle {
+    opacity: initial;
+    top: initial;
+  }
+
+  .use-motion .logo-line-before i { left: initial; }
+  .use-motion .logo-line-after i { right: initial; }
+  </style>
+</noscript>
+
+</head>
+
+<body itemscope itemtype="http://schema.org/WebPage">
+  <div class="container use-motion">
+    <div class="headband"></div>
+
+    <header class="header" itemscope itemtype="http://schema.org/WPHeader">
+      <div class="header-inner"><div class="site-brand-container">
+  <div class="site-nav-toggle">
+    <div class="toggle" aria-label="切换导航栏">
+      <span class="toggle-line toggle-line-first"></span>
+      <span class="toggle-line toggle-line-middle"></span>
+      <span class="toggle-line toggle-line-last"></span>
+    </div>
+  </div>
+
+  <div class="site-meta">
+
+    <a href="/" class="brand" rel="start">
+      <span class="logo-line-before"><i></i></span>
+      <h1 class="site-title">我的学习博客</h1>
+      <span class="logo-line-after"><i></i></span>
+    </a>
+  </div>
+
+  <div class="site-nav-right">
+    <div class="toggle popup-trigger">
+    </div>
+  </div>
+</div>
+
+
+
+
+<nav class="site-nav">
+  <ul id="menu" class="main-menu menu">
+        <li class="menu-item menu-item-home">
+
+    <a href="/" rel="section"><i class="fa fa-home fa-fw"></i>首页</a>
+
+  </li>
+        <li class="menu-item menu-item-archives">
+
+    <a href="/archives/" rel="section"><i class="fa fa-archive fa-fw"></i>归档</a>
+
+  </li>
+  </ul>
+</nav>
+
+
+
+
+</div>
+    </header>
+
+    
+  <div class="back-to-top">
+    <i class="fa fa-arrow-up"></i>
+    <span>0%</span>
+  </div>
+
+
+    <main class="main">
+      <div class="main-inner">
+        <div class="content-wrap">
+          
+
+          <div class="content post posts-expand">
+            
+
+    
+  
+  
+  <article itemscope itemtype="http://schema.org/Article" class="post-block" lang="zh-CN">
+    <link itemprop="mainEntityOfPage" href="https://yy-cfvgbhijnmkj.github.io/2026/12/07/c-study2/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/avatar.gif">
+      <meta itemprop="name" content="yy-cfvgbhijnmkj">
+      <meta itemprop="description" content="">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="我的学习博客">
+    </span>
+      <header class="post-header">
+        <h1 class="post-title" itemprop="name headline">
+          c_study2
+        </h1>
+
+        <div class="post-meta">
+            <span class="post-meta-item">
+              <span class="post-meta-item-icon">
+                <i class="far fa-calendar"></i>
+              </span>
+              <span class="post-meta-item-text">发表于</span>
+              
+
+              <time title="创建时间：2026-12-07 22:21:04 / 修改时间：22:21:58" itemprop="dateCreated datePublished" datetime="2026-12-07T22:21:04+08:00">2026-12-07</time>
+            </span>
+
+          
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody">
+
+      
+        <p>整数编码</p>
+<p>Bit 位 小b 是计算机里面最小的单位</p>
+<p>Byte 字节 大B  1 byte &#x3D; 8 bit</p>
+<p>一个bit只能存储2个信息  0 1</p>
+<p>一个byte 可以存储2的8次方个信息</p>
+<p>有2 byte  4byte 8 byte 没有3 byte……</p>
+<p>数据存储的位置有 内存、磁盘、寄存器</p>
+<p>一个char类型占1个字节 一个short类型占2个字节 一个int类型占4个字节 一个long类型占4个字节</p>
+<p>1kb&#x3D;1024byte  不是1000byte</p>
+<p>整数的正负表示</p>
+<p>有符号位</p>
+<p>一个二进制有八位，最高位是符号位，最高位0代表正数，1代表负数。</p>
+<p>这时，要进行二进制的转化成十进制，先看符号位上是正数还是负数，正数的话，正常计算；负数先取反，1变0，0变1，然后二进制转化成十进制，再把转化完的结果+1，+1的结果加符号。</p>
+<p>无符号位</p>
+<p>无负数，只有0和正整数，最高位无须考虑正负，正常计算。</p>
+<p>二进制本身是不分符号位，我们判断一个二进制的最高位是不是符号位要看程序，文档把二进制定为哪一种     unsigned  无符号位  signed 有符号位</p>
+<p>一个字节的整数 无符号[0,255] 有符号[-128,127]</p>
+<p>二进制加法</p>
+<p>0 + 0 &#x3D; 0，进位 0</p>
+<p>0 + 1 &#x3D; 1，进位 0</p>
+<p>1 + 0 &#x3D; 1，进位 0</p>
+<p>1 + 1 &#x3D; 0，进位 1</p>
+<p>整数编码</p>
+<p>原码</p>
+<p>有符号位  最高一位为符号位 1代表负数 0 代表正数</p>
+<p>计算出现问题 符号位不能计算</p>
+<p>反码</p>
+<p>正数的反码就是他自己，负数的反码是负数的绝对值取反，0的补码是0</p>
+<p>计算出来的结果有-0   +0  之分</p>
+<p>补码</p>
+<p>正数的补码就是它本身，负数的补码是负数的绝对值取反加一</p>
+<p>当我知道一个数的补码时，我也可以通过取反加一，来知道这个反码对应那个十进制</p>
+<p>最后 补码计算正确</p>
+<p>牢记规则：取反加1</p>
+<p>当我要从一个字节扩充到两个字节 四个字节的时候</p>
+<p>用符号位的数字来扩充  正数用0 负数用1</p>
+<p>整数的存储方式</p>
+<p>低位优先  and   高位优先</p>
+<p>低位优先就是将低位存储到低位置 高位存储到高位置</p>
+<p>高位优先就是讲低位存储到高位置 高位存储到低位置</p>
+<p>我们的内存的地址是从低位到高位的</p>
+<p>低位优先 高位优先 就是同一个事情不同的处理方案</p>
+<p>Windows用的是低位优先</p>
+<p>我要将一个数 从这台电脑传送到另外一台电脑  可能这两台电脑的数据存储方式不同（高位优先 低位优先） 那么我就需要做转化</p>
+<p>htons（） 从主机字节序转化成网络字节序 再运用另外一个函数 ntohs（）从网络字节序转化到主机字节序</p>
+<p>网络字节序 是高位优先</p>
+<p>Ip数据报头是高位优先</p>
+<p>浮点数的定义方法</p>
+<p>单精度浮点数 float 占四个字节</p>
+<p>双精度浮点数 double 占八个字节</p>
+<p>例如 float a&#x3D;1.234f    这就代表是一个单精度浮点数  数字后面有f</p>
+<p>double b&#x3D;3.1415926  这就代表是一个双精度浮点数 </p>
+<p>给出一个浮点数 计算出来它的二进制数（也就是应该浮点数再内存中的存储格式）</p>
+<p>题目会给我们一个十进制的浮点数，首先我们把它转化成二进制，再将二进制用二进制计数法来表示</p>
+<p>首先清楚概念   十进制的科学计数法   11111.234&#x3D;1.1111234*10^4</p>
+<p>二进制的科学计数法   11011.001&#x3D;1.1011001*2^4  尾数 1.1011001 4为指数 0为符号位</p>
+<p>-0.010101&#x3D;-1.0101*2^-2  尾数1.0101   -2为指数 1 为符号位</p>
+<p>在内存中的存储格式如下表</p>
+<p>S 符号域 正数为0 负数为1</p>
+<p>阶码域  E   表中的e是指数 计算时代入 算出来E 这是十进制的数 需要把这个十进制转化成二进制 不够8位或11位  就补0</p>
+<p>一个字节的范围是 0-255</p>
+<p>阶码里面要去掉两个特殊的值 00000000 11111111  范围就变成了1-254 这就是阶码的范围</p>
+<p>单精度浮点数 阶码-127  是指数的范围 </p>
+<p>双精度浮点数 阶码-1023 是指数的范围</p>
+<p>尾数域  M 不够23位和52位就补0</p>
+<p>把这三部分都写出来（用二进制），然后按四位一组进行分组，然后转化成十六进制，windows系统是低位优先，写出来，这就是浮点数在内存中的存储方式。</p>
+<p>这是浮点数在内存中的存储格式，与整数的存储格式完全不一样</p>
+<p>Double 双精度浮点数 比 float 浮点数 更加精确</p>
+<p>内建型别</p>
+<p>C语言中的数据类型</p>
+<p>字符类型 char (ASCII)一个字符占1个字节&#x2F;wchar_t(UNICOOD) 一个字符占4个字节 输入的字符 前面加L</p>
+<p>整数类型 short(2个字节)&#x2F;int（4个字节）&#x2F;long（4个字节）&#x2F;long long（8个字节）&#x2F;_int64（8个字节）</p>
+<p>实数单精度浮点数 float</p>
+<p>实数双精度浮点数 double</p>
+<p>有符号和无符号 signed unsigned  (signed)int(默认是有符号类型)  unsigned int</p>
+<p>布尔类型 bool（占一个字节） True（1） False（0）  头文件引入布尔类型 #include&lt;stdbool.h&gt;</p>
+<p>如果用int 定义一个bool 那么bool占四个字节（注意 C 语言不能直接 int bool）</p>
+<p>有了数据类型 还要定义变量</p>
+<p>变量 &#x3D; 常理</p>
+<p>数据以字节为单位存储在内存之中，不同的数据类型所占的内存空间不同，字节长度不同。</p>
+<p>char 变量 可能是signed 也可能是unsigned 都是由编译器确定的</p>
+<p>编码就是给字符一个唯一的ID 一个字符数可能占多个字节</p>
+<p>编码有两套编码方式 ASCII 和 UNICODE</p>
+<p>ASCII 可以编写有限个字符 可以编码的东西是有限的</p>
+<p>UNICODE  将世界所有的字符都可以编码   UTF-8的字符占用1-4个字节 UTF-16的字符占2个字节 UTF-32占4个字符</p>
+<p>UNICODE 编码 写的时候要在字符前面写个L  例如char &#x3D; L”3”  这就代表这是UNICODE编码 不是ASCII编码</p>
+<p>UNICODE对ASCII是兼容的 </p>
+<p>注意  ‘0’与0 ‘1’与1有区别</p>
+<p>‘0’‘1’代表的是字符 字符类型有对应的ASCII 或者UNICODE值  48 49</p>
+<p>0 1 代表的就是整数类型 值就是0 1</p>
+<p>在ASCII里面 字符字母大写 和字符字母小写 十进制差32</p>
+<p>我们可以将大小写   字符类型数字和整数类型数字也可以进行转化</p>
+<p>char c &#x3D; ‘5’</p>
+<p>int f &#x3D; 5</p>
+<p>字符转整数  int b &#x3D; c - ‘0’&#x3D;‘5’-‘0’</p>
+<p>整数转字符  char d &#x3D; f +‘0’&#x3D;5 +‘0’</p>
+<p>大小写的转化</p>
+<p>char b &#x3D;‘y’</p>
+<p>char e &#x3D; b +‘A’-‘a’</p>
+<p>char m &#x3D; ‘U’</p>
+<p>char n &#x3D; m +‘a’-‘A’</p>
+<p>整型</p>
+<p>char 也可以看成一种整型</p>
+<p>long a3&#x3D;1000L    数字后面要有L&#x2F;l  可大写可小写 这样才能代表长整型  后面也可以写UL 代表的是unsigned long a3&#x3D;10000UL</p>
+<p>整型 前面不加unsigned 或者 signed 那么就是默认是有符号的  有符号的话 就可以代表正数 负数 无符号就只能代表非负数</p>
+<p>长长整型 long long a&#x3D;10000000ll  数字后面写两个ll</p>
+<p>_int64 a&#x3D;1888i64</p>
+<p>long 类型的整型 32位系统 64位windows占 4个字节</p>
+<p>在linux系统macos系统  占8个字节</p>
+<p>单精度浮点数 数字后面加f  不加f默认是双精度浮点数</p>
+<p>自定义新的类型</p>
+<p>typedef 原本的类型 新的类型；</p>
+<p>优点 ： 简单；如果平台发生变化，不用改那么多</p>
+<p>类型长度与取值范围</p>
+<p>%zu 专门用来打印 sizeof 的结果（size_t 类型）</p>
+<p>第一个放带双引号的格式串，后面再放要输出的值</p>
+<p>sizeof() 计算类型和变量和常量的长度 字节为单位 是操作符 不是函数 结构体的长度</p>
+<p>如图 int 是类型 a是变量</p>
+<p>#include&lt;stdio.h&gt;</p>
+<p>#include&lt;wchar.h&gt;</p>
+<p>#include&lt;stdbool.h&gt;</p>
+<p>int main()</p>
+<p>{</p>
+<p>    int a &#x3D; 1.88;</p>
+<p>    printf(“%zu\n”,sizeof(a));</p>
+<p>    wchar_t b &#x3D;L’a’;</p>
+<p>    printf(“%zu\n”,sizeof(b));</p>
+<p>    return 0;</p>
+<p>}</p>
+<p>100*sizeof（int）  </p>
+<p>有时候我们这样写来申请一块能放下 100 个 int 的内存，而不是这样写 100*4</p>
+<p>是因为在未来我们的int类型所占的字节数变了，那么我们写4<em>100 来申请内存就会不行，但是100</em>sizeof（int），这样写可以使代码在如何系统都可以用。</p>
+<p>操作符和函数的区别</p>
+<p>操作符是在编译的过程中就可以拿到结果的</p>
+<p>函数是在运行的过程中拿到结果的</p>
+<p>各个类型表示的数的范围  计算公式</p>
+<p>整数有n位 不是有多少个字节 是字节数*8</p>
+<p>整数无符号表示的范围[0,2^n -1]</p>
+<p>整数有符号表示的范围[-2^(n-1),2^(n-1) -1]</p>
+<p>char类型向上溢出一个数 那么这个数立马变成char类型的最小值</p>
+<p>向下溢出 变成了最大值</p>
+<p>这是整数类型 溢出规律 向上溢出变成这个数的最小值 向下溢出变成这个数的最大值</p>
+<p>无符号数</p>
+<p>总结一下用到取反加一的场景</p>
+<p>1.负数的二进制存储是补码 所以要用到取反加一</p>
+<p>2.求一个正数的相反数</p>
+<p>3.二进制减法  可以看成一个正数 加一个负数  负数的二进制要用到取反加一</p>
+<p>4.汇编 neg  本质是取反加一</p>
+<p>C语言类型转化</p>
+<p>类型转化有两种方法</p>
+<p>1.强制转化 2.隐式转化</p>
+<p>强制转化：格式 （新类型）变量</p>
+<p>可以是从字节少的转化成字节多的 或者从字节多的转化成字节少的（但是会造成一部分数据丢失）</p>
+<p>类型转化的过程  不会对原来的数据，变量类型产生影响  转化了的类型会重新存入另外一个变量里面</p>
+<p>从浮点数转化成整数的时候   取整（注意：不是四舍五入）</p>
+<p>例如 1.875（浮点数） 转化成 1（整数）     67.33455（浮点数） 转化成 67（整数）</p>
+<p>从4个字节转化成两个字节的时候 会丢失数据（截断）  丢弃高位 示例如下：</p>
+<p>int x &#x3D; 0x12345678;</p>
+<p>short y &#x3D;(short)x;</p>
+<p>printf(“%d\n”,y);   </p>
+<p>最终的输出结果不是十六进制，而是十进制。</p>
+<p>从小到大的转化，会多出字节，多出来的位数，要拿符号位的数字来填充</p>
+<p>注意 比如我要写-18的十六进制 不行写成-0x12 要通过补码 取反加一 写成0xff ee</p>
+
+    </div>
+
+    
+    
+    
+
+      <footer class="post-footer">
+
+        
+
+
+        
+    <div class="post-nav">
+      <div class="post-nav-item">
+    <a href="/2026/12/05/c-study1/" rel="prev" title="c_study1">
+      <i class="fa fa-chevron-left"></i> c_study1
+    </a></div>
+      <div class="post-nav-item"></div>
+    </div>
+      </footer>
+    
+  </article>
+  
+  
+  
+
+
+
+          </div>
+          
+
+<script>
+  window.addEventListener('tabs:register', () => {
+    let { activeClass } = CONFIG.comments;
+    if (CONFIG.comments.storage) {
+      activeClass = localStorage.getItem('comments_active') || activeClass;
+    }
+    if (activeClass) {
+      let activeTab = document.querySelector(`a[href="#comment-${activeClass}"]`);
+      if (activeTab) {
+        activeTab.click();
+      }
+    }
+  });
+  if (CONFIG.comments.storage) {
+    window.addEventListener('tabs:click', event => {
+      if (!event.target.matches('.tabs-comment .tab-content .tab-pane')) return;
+      let commentClass = event.target.classList[1];
+      localStorage.setItem('comments_active', commentClass);
+    });
+  }
+</script>
+
+        </div>
+          
+  
+  <div class="toggle sidebar-toggle">
+    <span class="toggle-line toggle-line-first"></span>
+    <span class="toggle-line toggle-line-middle"></span>
+    <span class="toggle-line toggle-line-last"></span>
+  </div>
+
+  <aside class="sidebar">
+    <div class="sidebar-inner">
+
+      <ul class="sidebar-nav motion-element">
+        <li class="sidebar-nav-toc">
+          文章目录
+        </li>
+        <li class="sidebar-nav-overview">
+          站点概览
+        </li>
+      </ul>
+
+      <!--noindex-->
+      <div class="post-toc-wrap sidebar-panel">
+      </div>
+      <!--/noindex-->
+
+      <div class="site-overview-wrap sidebar-panel">
+        <div class="site-author motion-element" itemprop="author" itemscope itemtype="http://schema.org/Person">
+  <p class="site-author-name" itemprop="name">yy-cfvgbhijnmkj</p>
+  <div class="site-description" itemprop="description"></div>
+</div>
+<div class="site-state-wrap motion-element">
+  <nav class="site-state">
+      <div class="site-state-item site-state-posts">
+          <a href="/archives/">
+        
+          <span class="site-state-item-count">14</span>
+          <span class="site-state-item-name">日志</span>
+        </a>
+      </div>
+  </nav>
+</div>
+
+
+
+      </div>
+
+    </div>
+  </aside>
+  <div id="sidebar-dimmer"></div>
+
+
+      </div>
+    </main>
+
+    <footer class="footer">
+      <div class="footer-inner">
+        
+
+        
+
+<div class="copyright">
+  
+  &copy; 
+  <span itemprop="copyrightYear">2026</span>
+  <span class="with-love">
+    <i class="fa fa-heart"></i>
+  </span>
+  <span class="author" itemprop="copyrightHolder">yy-cfvgbhijnmkj</span>
+</div>
+  <div class="powered-by">由 <a href="https://hexo.io/" class="theme-link" rel="noopener" target="_blank">Hexo</a> & <a href="https://muse.theme-next.org/" class="theme-link" rel="noopener" target="_blank">NexT.Muse</a> 强力驱动
+  </div>
+
+        
+
+
+
+
+
+
+
+
+      </div>
+    </footer>
+  </div>
+
+  
+  <script src="/lib/anime.min.js"></script>
+  <script src="/lib/velocity/velocity.min.js"></script>
+  <script src="/lib/velocity/velocity.ui.min.js"></script>
+
+<script src="/js/utils.js"></script>
+
+<script src="/js/motion.js"></script>
+
+
+<script src="/js/schemes/muse.js"></script>
+
+
+<script src="/js/next-boot.js"></script>
+
+
+
+
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+
+  
+
+</body>
+</html>
