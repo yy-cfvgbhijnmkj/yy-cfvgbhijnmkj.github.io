@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=2">
+<meta name="theme-color" content="#222">
+<meta name="generator" content="Hexo 7.3.0">
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon-next.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32-next.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16-next.png">
+  <link rel="mask-icon" href="/images/logo.svg" color="#222">
+
+<link rel="stylesheet" href="/css/main.css">
+
+
+<link rel="stylesheet" href="/lib/font-awesome/css/all.min.css">
+
+<script id="hexo-configurations">
+    var NexT = window.NexT || {};
+    var CONFIG = {"hostname":"yy-cfvgbhijnmkj.github.io","root":"/","scheme":"Muse","version":"7.8.0","exturl":false,"sidebar":{"position":"left","display":"post","padding":18,"offset":12,"onmobile":false},"copycode":{"enable":false,"show_result":false,"style":null},"back2top":{"enable":true,"sidebar":false,"scrollpercent":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"fancybox":false,"mediumzoom":false,"lazyload":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"algolia":{"hits":{"per_page":10},"labels":{"input_placeholder":"Search for Posts","hits_empty":"We didn't find any results for the search: ${query}","hits_stats":"${hits} results found in ${time} ms"}},"localsearch":{"enable":false,"trigger":"auto","top_n_per_article":1,"unescape":false,"preload":false},"motion":{"enable":true,"async":false,"transition":{"post_block":"fadeIn","post_header":"slideDownIn","post_body":"slideDownIn","coll_header":"slideLeftIn","sidebar":"slideUpIn"}}};
+  </script>
+
+  <meta name="description" content="隐式转化 规则： 类型不同 转化成同一类型 往字节长度增加的类型转化，为的是保证精度不降低 两种类型的字节数不同，转化成字节高的类型 两种类型相同，都转化成无符号类型 所有的浮点数类型，都是以双精度类型进行计算的，即使含有float单精度运算的表达式，也是转化成双精度浮点数计算的 Char类型和short类型 都要转化成int类型计算 如果赋值号的左右两边类型不相同，那么就把赋值号右边的转化成赋值">
+<meta property="og:type" content="article">
+<meta property="og:title" content="c_study3">
+<meta property="og:url" content="https://yy-cfvgbhijnmkj.github.io/2026/12/09/c-study3/index.html">
+<meta property="og:site_name" content="我的学习博客">
+<meta property="og:description" content="隐式转化 规则： 类型不同 转化成同一类型 往字节长度增加的类型转化，为的是保证精度不降低 两种类型的字节数不同，转化成字节高的类型 两种类型相同，都转化成无符号类型 所有的浮点数类型，都是以双精度类型进行计算的，即使含有float单精度运算的表达式，也是转化成双精度浮点数计算的 Char类型和short类型 都要转化成int类型计算 如果赋值号的左右两边类型不相同，那么就把赋值号右边的转化成赋值">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:published_time" content="2026-12-09T14:31:57.000Z">
+<meta property="article:modified_time" content="2026-12-09T14:32:32.272Z">
+<meta property="article:author" content="yy-cfvgbhijnmkj">
+<meta name="twitter:card" content="summary">
+
+<link rel="canonical" href="https://yy-cfvgbhijnmkj.github.io/2026/12/09/c-study3/">
+
+
+<script id="page-configurations">
+  // https://hexo.io/docs/variables.html
+  CONFIG.page = {
+    sidebar: "",
+    isHome : false,
+    isPost : true,
+    lang   : 'zh-CN'
+  };
+</script>
+
+  <title>c_study3 | 我的学习博客</title>
+  
+
+
+
+
+
+
+  <noscript>
+  <style>
+  .use-motion .brand,
+  .use-motion .menu-item,
+  .sidebar-inner,
+  .use-motion .post-block,
+  .use-motion .pagination,
+  .use-motion .comments,
+  .use-motion .post-header,
+  .use-motion .post-body,
+  .use-motion .collection-header { opacity: initial; }
+
+  .use-motion .site-title,
+  .use-motion .site-subtitle {
+    opacity: initial;
+    top: initial;
+  }
+
+  .use-motion .logo-line-before i { left: initial; }
+  .use-motion .logo-line-after i { right: initial; }
+  </style>
+</noscript>
+
+</head>
+
+<body itemscope itemtype="http://schema.org/WebPage">
+  <div class="container use-motion">
+    <div class="headband"></div>
+
+    <header class="header" itemscope itemtype="http://schema.org/WPHeader">
+      <div class="header-inner"><div class="site-brand-container">
+  <div class="site-nav-toggle">
+    <div class="toggle" aria-label="切换导航栏">
+      <span class="toggle-line toggle-line-first"></span>
+      <span class="toggle-line toggle-line-middle"></span>
+      <span class="toggle-line toggle-line-last"></span>
+    </div>
+  </div>
+
+  <div class="site-meta">
+
+    <a href="/" class="brand" rel="start">
+      <span class="logo-line-before"><i></i></span>
+      <h1 class="site-title">我的学习博客</h1>
+      <span class="logo-line-after"><i></i></span>
+    </a>
+  </div>
+
+  <div class="site-nav-right">
+    <div class="toggle popup-trigger">
+    </div>
+  </div>
+</div>
+
+
+
+
+<nav class="site-nav">
+  <ul id="menu" class="main-menu menu">
+        <li class="menu-item menu-item-home">
+
+    <a href="/" rel="section"><i class="fa fa-home fa-fw"></i>首页</a>
+
+  </li>
+        <li class="menu-item menu-item-archives">
+
+    <a href="/archives/" rel="section"><i class="fa fa-archive fa-fw"></i>归档</a>
+
+  </li>
+  </ul>
+</nav>
+
+
+
+
+</div>
+    </header>
+
+    
+  <div class="back-to-top">
+    <i class="fa fa-arrow-up"></i>
+    <span>0%</span>
+  </div>
+
+
+    <main class="main">
+      <div class="main-inner">
+        <div class="content-wrap">
+          
+
+          <div class="content post posts-expand">
+            
+
+    
+  
+  
+  <article itemscope itemtype="http://schema.org/Article" class="post-block" lang="zh-CN">
+    <link itemprop="mainEntityOfPage" href="https://yy-cfvgbhijnmkj.github.io/2026/12/09/c-study3/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/avatar.gif">
+      <meta itemprop="name" content="yy-cfvgbhijnmkj">
+      <meta itemprop="description" content="">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="我的学习博客">
+    </span>
+      <header class="post-header">
+        <h1 class="post-title" itemprop="name headline">
+          c_study3
+        </h1>
+
+        <div class="post-meta">
+            <span class="post-meta-item">
+              <span class="post-meta-item-icon">
+                <i class="far fa-calendar"></i>
+              </span>
+              <span class="post-meta-item-text">发表于</span>
+              
+
+              <time title="创建时间：2026-12-09 22:31:57 / 修改时间：22:32:32" itemprop="dateCreated datePublished" datetime="2026-12-09T22:31:57+08:00">2026-12-09</time>
+            </span>
+
+          
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody">
+
+      
+        <p>隐式转化 规则：</p>
+<p>类型不同 转化成同一类型</p>
+<p>往字节长度增加的类型转化，为的是保证精度不降低</p>
+<p>两种类型的字节数不同，转化成字节高的类型</p>
+<p>两种类型相同，都转化成无符号类型</p>
+<p>所有的浮点数类型，都是以双精度类型进行计算的，即使含有float单精度运算的表达式，也是转化成双精度浮点数计算的</p>
+<p>Char类型和short类型 都要转化成int类型计算</p>
+<p>如果赋值号的左右两边类型不相同，那么就把赋值号右边的转化成赋值号左边的</p>
+<p>计算时，+-*% %%等等，不同的类型转化成同一类型,以表达式的最长类型为主</p>
+<p>函数调用中参数传递时，系统隐式的将实参转化为形参的类型，赋值给形参</p>
+<p>函数有返回值的时候，系统将隐式地将返回表达式类型转化成返回值类型，赋值给调用函数</p>
+<p>浮点数（双精度）转化成整数，舍弃浮点数小数部分，取整</p>
+<p>整数转化成浮点数，小数点后面带若干个0</p>
+<p>单精度浮点数转化成双精度浮点数，尾部加0</p>
+<p>双精度浮点数转化成单精度浮点数，先四舍五入，截尾数来实现</p>
+<p>int类型转化成char类型，高位舍弃</p>
+<p>char类型转化成int类型，char类型有范围，上溢变成最小值，下溢变成最大值</p>
+<p>long类型转化成int类型，高位截断</p>
+<p>int类型转化成long类型，外部看不出来变化，内部发生变化</p>
+<p>有符号整数转化成无符号整数，内部存储形势不变，外部有变化</p>
+<p>a &#x3D; 100；</p>
+<p>a是变量（可变）  100是常量（不可变）</p>
+<p>变量有地址内存 常量没有地址内存 </p>
+<p>%p是地址的占位符，打印出a的地址</p>
+<p>&amp;a意思是取a的地址  &amp;是取址符</p>
+<p>变量起名字注意 第一位一定要是字母，_（下划线）也是字母，变量有字母、数字、下划线组成。</p>
+<p>A 和 a 不同</p>
+<p>不能与特殊的关键字重名</p>
+<p>类型：char short int long long long float double _Bool  _Complex  _Imaginary  void  enum struct union</p>
+<p>类型修饰：signed unsigned const volatile restrict</p>
+<p>存储类别：auto static extern register typedef</p>
+<p>流程控制：if else for while do switch case default break continue goto return</p>
+<p>运算符 &#x2F; 其他：sizeof inline</p>
+<p>局部变量 在函数内部定义的变量  例如while循环里面定义的i 命名长度短</p>
+<p>全局变量 在函数外部定义的变量 命名长度长</p>
+<p>Linux系统不推荐用大小写混用，linux系统用小写字母，下划线，数字来命名（下划线命名法）</p>
+<p>变量要素：变量作用域 存储空间 生命周期</p>
+<p>系统内存布局</p>
+<p>一半是内核空间  一半是应用层空间  这两个空间是相等的</p>
+<p>应用层空间包括 64kb非法区域 进程空间 64kb NULL空间</p>
+<p>进程空间 从内存低地址到高地址可以分为 静态区(.rdata,.data,.bss) 代码区  堆 空闲区 栈（增长空间从内存高地址到内存低地址）</p>
+<p>注意栈是有限的 如果存放的数据太多，会造成栈溢出</p>
+<p>.test 存放代码的，从汇编来看，是存放数据的</p>
+<p>.rdata 存放数据的，存放只读数据 ，例如常量，字符常量，const常量</p>
+<p>.data 存放已经初始化好的全局变量和静态变量</p>
+<p>.bss 存放没有初始化好的全局变量和静态变量</p>
+<p>全局变量   int a&#x3D;8；放在所有函数前面</p>
+<p>就是多个原文件都可以调用这个变量，一个文件中的变量不可以冲突</p>
+<p>全局静态变量  statis h&#x3D;9； 放在所有函数前面</p>
+<p>这个当前这个文件可以使用</p>
+<p>例子在下一页</p>
+<p>局部变量 在函数内部定义的变量 只能在函数内部使用 当函数作用完 那么这个变量也就随之消失</p>
+<p>局部静态变量 也是在函数内部使用 但是这个变量 有记忆 不需要第二次初始化</p>
+<p>下面这个代码可以看出 局部变量 和 局部静态变量 的区别</p>
+<p>#include&lt;stdio.h&gt;</p>
+<p>int func1(int x)</p>
+<p>{</p>
+<p>    int z &#x3D;0;</p>
+<p>    z &#x3D; z+x;</p>
+<p>    return z;</p>
+<p>}</p>
+<p>int func2(int x)</p>
+<p>{</p>
+<p>    static int z &#x3D; 0;</p>
+<p>    z &#x3D; z+x;</p>
+<p>    return z;</p>
+<p>}</p>
+<p>int main()</p>
+<p>{</p>
+<p>    printf(“func1(1)&#x3D;%d\n”,func1(1));    1</p>
+<p>    printf(“func2(1)&#x3D;%d\n”,func2(1));    1</p>
+<p>    printf(“func1(1)&#x3D;%d\n”,func1(1));    1</p>
+<p>    printf(“func2(1)&#x3D;%d\n”,func2(1));    2  是因为局部静态变量有记忆 只初始化定义一次</p>
+<p>    return 0;</p>
+<p>}</p>
+<p>寄存器变量</p>
+<p>寄存器访问速度快于内存  内存访问速度快于磁盘</p>
+<p>register int i &#x3D; 7； 这就是寄存器变量</p>
+<p>不太存储太多寄存器变量 因为寄存器的个数是有限的 如果寄存器被占满，那么就算变量前面写register，也不会存储到寄存器中 </p>
+<p>分隔符</p>
+<p>， int x,y,z  main(x,y,z)   int arr[]&#x3D;{x,y,z}</p>
+<p>;  结束语句</p>
+<p>()  printf(“hello world!”)  if (x&gt;2){}   (1+3)*2</p>
+<p>{}  int main(){}   if(x&gt;2){}  int arr[]&#x3D;{}</p>
+<p>[]  int arr[]    printf(“%d”,arr[1])</p>
+<p>转义序列</p>
+<p>\n 换行 </p>
+<p>\t 水平制表符  跳到下一个制表位置，一般默认间隔 8 个字符。</p>
+<p>printf(“a\tb\n”)</p>
+<p>输出是 a       b</p>
+<p>\ 反斜杠  输出\</p>
+<p>\’ 单引号  输出’</p>
+<p>\0 空字符</p>
+<p>\b 退格键 就是把鼠标光标往前面移动一格，输入文字</p>
+<p> printf(“hello\bworld\n”);</p>
+<p>输出是 hellworld</p>
+<p>\r 回车符 比如我答应了一段文件，中间有\r，那么光标就会立刻回到这一行的最开头，覆盖前面打印出来的内容</p>
+<p>“a” “b” → 合法，拼接成 “ab”（编译器行为）</p>
+<p>char str[]&#x3D;”hello,””world!”;</p>
+<pre><code>printf(&quot;%s\n&quot;,str);
+
+char str2[]=&quot;this is a long string &quot;
+
+         &quot;that i split into two lines.&quot;;
+</code></pre>
+<p>输出：hello,world!</p>
+<p>this is a long string that i split into two lines.</p>
+<p>字符”A”和字符串”A”区别</p>
+<p>字符串”A” 里面包括 A  \0</p>
+<p>字符”A”  里面只有A</p>
+<p>运算符</p>
+<ul>
+<li><ul>
+<li><ul>
+<li>&#x2F;(整除) %(取余)</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<p>&#x3D;&#x3D; !&#x3D; &gt; &lt; &gt;&#x3D; &lt;&#x3D;</p>
+<p>&amp;&amp;（两个数都非0 为真）与   ||（两个数有一个非0，或者两个数都非0为真）或  !非（把真的输出为假的，把假的输出为真的）</p>
+<p>&amp;按位与运算符（这个两个都是1 才输出1）  | 按位或运算符（只要两个数有一个数是1 输出结果就是1）  ^ 按位异或运算符（异为1，同为0）  ~按位反取运算符 &lt;&lt;左移（写成c&#x3D;a&lt;&lt;2  意思是 将a向左移两个字节） &gt;&gt;右移</p>
+<p>&#x3D; +&#x3D; -&#x3D; *&#x3D; &#x2F;&#x3D; %&#x3D; &lt;&lt;&#x3D; &gt;&gt;&#x3D; &amp;&#x3D; |&#x3D; ^&#x3D;</p>
+<p>C&lt;&lt;&#x3D;a  c&#x3D;c&lt;&lt;a</p>
+<p>C&gt;&gt;&#x3D;a  c&#x3D;c&gt;&gt;a</p>
+<p>C&amp;&#x3D;a   c&#x3D;c&amp;a    c是一个数 a是一个数 都转化成二进制 然后按位与运算 最后的结果赋值给c</p>
+<p>C^&#x3D;a</p>
+<p>C|&#x3D;a</p>
+<p>自增自减</p>
+<p>int a&#x3D;8;</p>
+<p>int b&#x3D;      a++    ++a   a–   –a</p>
+<p>a的值     9       9    7    7</p>
+<p>b的值     8       9    8    7</p>
+<p>a++先赋值后加一  ++a先加一后赋值 a–先赋值后减一  –a先减一后赋值</p>
+<p>Sizeof（）  计算类型 变量的字节大小</p>
+<p>？：  三目运算符 条件表达式 ? 表达式1 : 表达式2;</p>
+<p>规则：如果条件为真（非 0） → 执行、结果取 表达式1</p>
+<pre><code>  如果条件为假（0） → 执行、结果取 表达式2
+</code></pre>
+<p>例子：int max &#x3D; n&gt;m? n:m;</p>
+<p>printf(“max&#x3D;%d\n”,max);</p>
+<p>输出max &#x3D; 90</p>
+<p>&amp; 取地址   &amp;a 取a的地址</p>
+<ul>
+<li>解引用   *a  顺着a的地址拿到a里面的内容</li>
+</ul>
+<p> -&gt;（指针访问成员）</p>
+<p> . （直接访问成员）</p>
+<p>%a，A   以十六进制的形式输出浮点数</p>
+<p>%d  输出有符号的十进制  </p>
+<p>%o  输出无符号的八进制  </p>
+<p>%X，x 输出无符号的十六进制   </p>
+<p>%u  输出无符号的十进制  </p>
+<p>%f  输出单精度浮点数和双精度浮点数 </p>
+<p>%e，E 以科学计数法的形式输出单双精度浮点数  </p>
+<p>%c  输出字符  </p>
+<p>%s  输出字符串  </p>
+<p>%p  输出地址  </p>
+<p>%lu  32位无符号整数  </p>
+<p>%llu  64位无符号整数</p>
+<p>%g  把输出的值按照 %e 或者 %f 类型中输出长度较小的方式输出</p>
+<p>%%  输出百分号</p>
+<p>%-10d   左对齐并且占用长度为10</p>
+<p>%9d     右对齐并且占用长度为9</p>
+<p>%#x     输出十六进制数字并且带0x前缀</p>
+<p>void表示类型的缺失</p>
+<p>int a&#x3D;1；b&#x3D;2；c&#x3D;3；</p>
+<p>Printf(“%d,%d,%d”,a,b,c);</p>
+<p>不能写成 int a,b,c &#x3D; 1,2,3;</p>
+<p>变量初始化</p>
+<p>第一种写法：int a&#x3D;10;(建议这样写)</p>
+<p>第二种写法：int a;  a&#x3D;10;</p>
+<p>变量如果不初始化，那么默认初始化是0，0.0，”0”,NULL(指针变量)</p>
+<p>局部变量没有默认值，初始值是未定义的</p>
+<p>extern关键字</p>
+<p>定义并且初始化一个变量，在一个文件中</p>
+<p>只有全局变量才可以 如果前面加statis 就不可以调用了</p>
+<p>在另外一个文件可以声明并使用</p>
+<p>这个就是我先在一个文件里面写#include&lt;stdio.h&gt;</p>
+<p>int high&#x3D;9;</p>
+<p>int length&#x3D;10;</p>
+<p>int width&#x3D;5;</p>
+<p>int开头 都是全局变量 别的文件也可以用</p>
+<p>然后在另外一个文件写</p>
+<p>#include&lt;stdio.h&gt;</p>
+<p>extern int high;</p>
+<p>extern int length;</p>
+<p>extern int width;</p>
+<p>int main()</p>
+<p>{</p>
+<p>    printf(“high&#x3D;%d,length&#x3D;%d,width&#x3D;%d\n”,high,length,width);</p>
+<p>    return 0;</p>
+<p>}</p>
+<p>这个是调用全局变量</p>
+<p>终端输入 gcc  文件名 文件名 -g -o test    这里你调用了几个文件里面的全局变量，就写几个文件</p>
+<p>.&#x2F;tset</p>
+<p>左值与右值</p>
+<p>左值是变量，放到&#x3D;的左边   右值是数值型的字面量，放到等号右边</p>
+<p>无符号整数 888u     unsigned int a &#x3D; 888u</p>
+<p>长整数 888l      long a&#x3D;888l</p>
+<p>无符号长整数 888ul   unsigned long a &#x3D; 888ul</p>
+<p>定义常量</p>
+<p>#define预处理器  宏替换 不占用内存 不是变量 谈不上修改 </p>
+<p>#define 变量名 常量</p>
+<p>例如  #define LENGTH 8</p>
+<p>#define WIDTH 4</p>
+<p>#define NEWLINE ‘\n’</p>
+<p>int main()</p>
+<p>{</p>
+<p>int area;</p>
+<p>area &#x3D;LENGTH *WIDTH</p>
+<p>printf(“value of area :%d\n”,area);</p>
+<p>printf(“%c”,NEWLINE);</p>
+<p>return 0;</p>
+<p>}</p>
+<p>const 关键字</p>
+<p>格式  关键字 数据类型 变量名 &#x3D; 常量值</p>
+<p>例如 const int a &#x3D; 9</p>
+<p>这个和int a &#x3D; 9 的区别是 后者可改变赋值 前者不可以</p>
+<p>存储类</p>
+<p>auto  仅限于局部变量（函数内） </p>
+<p>auto int a &#x3D; 9； 在函数开始前被创建，在结束时被销毁</p>
+<p>register 这个定义的是指的是 寄存器变量</p>
+<p>register int a &#x3D;8； 将这个变量存储到寄存器中，但是也不一定存储到寄存器中，因为寄存器的个数是有限的，可能有的存储到了，有的没有。</p>
+<p>存储到寄存器比存储到内存中快。</p>
+<p>static </p>
+<p>不用创建销毁</p>
+<p>可修饰全局变量，也可修饰局部变量</p>
+<p>static可以记忆，不用初始化，每一次的值会让下一次记住</p>
+<p>Extern存储类</p>
+<p>用于定义在其他文件中声明的函数或全局变量</p>
+<p>“xxx”   这是字符串 </p>
+<p>‘xxx’  这是字符</p>
+<p>宏是文本替换，不是变量，不能赋值</p>
+<p>C语言里面 1是真 0是假</p>
+
+    </div>
+
+    
+    
+    
+
+      <footer class="post-footer">
+
+        
+
+
+        
+    <div class="post-nav">
+      <div class="post-nav-item">
+    <a href="/2026/12/07/c-study2/" rel="prev" title="c_study2">
+      <i class="fa fa-chevron-left"></i> c_study2
+    </a></div>
+      <div class="post-nav-item"></div>
+    </div>
+      </footer>
+    
+  </article>
+  
+  
+  
+
+
+
+          </div>
+          
+
+<script>
+  window.addEventListener('tabs:register', () => {
+    let { activeClass } = CONFIG.comments;
+    if (CONFIG.comments.storage) {
+      activeClass = localStorage.getItem('comments_active') || activeClass;
+    }
+    if (activeClass) {
+      let activeTab = document.querySelector(`a[href="#comment-${activeClass}"]`);
+      if (activeTab) {
+        activeTab.click();
+      }
+    }
+  });
+  if (CONFIG.comments.storage) {
+    window.addEventListener('tabs:click', event => {
+      if (!event.target.matches('.tabs-comment .tab-content .tab-pane')) return;
+      let commentClass = event.target.classList[1];
+      localStorage.setItem('comments_active', commentClass);
+    });
+  }
+</script>
+
+        </div>
+          
+  
+  <div class="toggle sidebar-toggle">
+    <span class="toggle-line toggle-line-first"></span>
+    <span class="toggle-line toggle-line-middle"></span>
+    <span class="toggle-line toggle-line-last"></span>
+  </div>
+
+  <aside class="sidebar">
+    <div class="sidebar-inner">
+
+      <ul class="sidebar-nav motion-element">
+        <li class="sidebar-nav-toc">
+          文章目录
+        </li>
+        <li class="sidebar-nav-overview">
+          站点概览
+        </li>
+      </ul>
+
+      <!--noindex-->
+      <div class="post-toc-wrap sidebar-panel">
+      </div>
+      <!--/noindex-->
+
+      <div class="site-overview-wrap sidebar-panel">
+        <div class="site-author motion-element" itemprop="author" itemscope itemtype="http://schema.org/Person">
+  <p class="site-author-name" itemprop="name">yy-cfvgbhijnmkj</p>
+  <div class="site-description" itemprop="description"></div>
+</div>
+<div class="site-state-wrap motion-element">
+  <nav class="site-state">
+      <div class="site-state-item site-state-posts">
+          <a href="/archives/">
+        
+          <span class="site-state-item-count">15</span>
+          <span class="site-state-item-name">日志</span>
+        </a>
+      </div>
+  </nav>
+</div>
+
+
+
+      </div>
+
+    </div>
+  </aside>
+  <div id="sidebar-dimmer"></div>
+
+
+      </div>
+    </main>
+
+    <footer class="footer">
+      <div class="footer-inner">
+        
+
+        
+
+<div class="copyright">
+  
+  &copy; 
+  <span itemprop="copyrightYear">2026</span>
+  <span class="with-love">
+    <i class="fa fa-heart"></i>
+  </span>
+  <span class="author" itemprop="copyrightHolder">yy-cfvgbhijnmkj</span>
+</div>
+  <div class="powered-by">由 <a href="https://hexo.io/" class="theme-link" rel="noopener" target="_blank">Hexo</a> & <a href="https://muse.theme-next.org/" class="theme-link" rel="noopener" target="_blank">NexT.Muse</a> 强力驱动
+  </div>
+
+        
+
+
+
+
+
+
+
+
+      </div>
+    </footer>
+  </div>
+
+  
+  <script src="/lib/anime.min.js"></script>
+  <script src="/lib/velocity/velocity.min.js"></script>
+  <script src="/lib/velocity/velocity.ui.min.js"></script>
+
+<script src="/js/utils.js"></script>
+
+<script src="/js/motion.js"></script>
+
+
+<script src="/js/schemes/muse.js"></script>
+
+
+<script src="/js/next-boot.js"></script>
+
+
+
+
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+
+  
+
+</body>
+</html>

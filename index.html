@@ -145,6 +145,300 @@
   
   
   <article itemscope itemtype="http://schema.org/Article" class="post-block" lang="zh-CN">
+    <link itemprop="mainEntityOfPage" href="https://yy-cfvgbhijnmkj.github.io/2026/12/09/c-study3/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/avatar.gif">
+      <meta itemprop="name" content="yy-cfvgbhijnmkj">
+      <meta itemprop="description" content="">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="我的学习博客">
+    </span>
+      <header class="post-header">
+        <h2 class="post-title" itemprop="name headline">
+          
+            <a href="/2026/12/09/c-study3/" class="post-title-link" itemprop="url">c_study3</a>
+        </h2>
+
+        <div class="post-meta">
+            <span class="post-meta-item">
+              <span class="post-meta-item-icon">
+                <i class="far fa-calendar"></i>
+              </span>
+              <span class="post-meta-item-text">发表于</span>
+              
+
+              <time title="创建时间：2026-12-09 22:31:57 / 修改时间：22:32:32" itemprop="dateCreated datePublished" datetime="2026-12-09T22:31:57+08:00">2026-12-09</time>
+            </span>
+
+          
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody">
+
+      
+          <p>隐式转化 规则：</p>
+<p>类型不同 转化成同一类型</p>
+<p>往字节长度增加的类型转化，为的是保证精度不降低</p>
+<p>两种类型的字节数不同，转化成字节高的类型</p>
+<p>两种类型相同，都转化成无符号类型</p>
+<p>所有的浮点数类型，都是以双精度类型进行计算的，即使含有float单精度运算的表达式，也是转化成双精度浮点数计算的</p>
+<p>Char类型和short类型 都要转化成int类型计算</p>
+<p>如果赋值号的左右两边类型不相同，那么就把赋值号右边的转化成赋值号左边的</p>
+<p>计算时，+-*% %%等等，不同的类型转化成同一类型,以表达式的最长类型为主</p>
+<p>函数调用中参数传递时，系统隐式的将实参转化为形参的类型，赋值给形参</p>
+<p>函数有返回值的时候，系统将隐式地将返回表达式类型转化成返回值类型，赋值给调用函数</p>
+<p>浮点数（双精度）转化成整数，舍弃浮点数小数部分，取整</p>
+<p>整数转化成浮点数，小数点后面带若干个0</p>
+<p>单精度浮点数转化成双精度浮点数，尾部加0</p>
+<p>双精度浮点数转化成单精度浮点数，先四舍五入，截尾数来实现</p>
+<p>int类型转化成char类型，高位舍弃</p>
+<p>char类型转化成int类型，char类型有范围，上溢变成最小值，下溢变成最大值</p>
+<p>long类型转化成int类型，高位截断</p>
+<p>int类型转化成long类型，外部看不出来变化，内部发生变化</p>
+<p>有符号整数转化成无符号整数，内部存储形势不变，外部有变化</p>
+<p>a &#x3D; 100；</p>
+<p>a是变量（可变）  100是常量（不可变）</p>
+<p>变量有地址内存 常量没有地址内存 </p>
+<p>%p是地址的占位符，打印出a的地址</p>
+<p>&amp;a意思是取a的地址  &amp;是取址符</p>
+<p>变量起名字注意 第一位一定要是字母，_（下划线）也是字母，变量有字母、数字、下划线组成。</p>
+<p>A 和 a 不同</p>
+<p>不能与特殊的关键字重名</p>
+<p>类型：char short int long long long float double _Bool  _Complex  _Imaginary  void  enum struct union</p>
+<p>类型修饰：signed unsigned const volatile restrict</p>
+<p>存储类别：auto static extern register typedef</p>
+<p>流程控制：if else for while do switch case default break continue goto return</p>
+<p>运算符 &#x2F; 其他：sizeof inline</p>
+<p>局部变量 在函数内部定义的变量  例如while循环里面定义的i 命名长度短</p>
+<p>全局变量 在函数外部定义的变量 命名长度长</p>
+<p>Linux系统不推荐用大小写混用，linux系统用小写字母，下划线，数字来命名（下划线命名法）</p>
+<p>变量要素：变量作用域 存储空间 生命周期</p>
+<p>系统内存布局</p>
+<p>一半是内核空间  一半是应用层空间  这两个空间是相等的</p>
+<p>应用层空间包括 64kb非法区域 进程空间 64kb NULL空间</p>
+<p>进程空间 从内存低地址到高地址可以分为 静态区(.rdata,.data,.bss) 代码区  堆 空闲区 栈（增长空间从内存高地址到内存低地址）</p>
+<p>注意栈是有限的 如果存放的数据太多，会造成栈溢出</p>
+<p>.test 存放代码的，从汇编来看，是存放数据的</p>
+<p>.rdata 存放数据的，存放只读数据 ，例如常量，字符常量，const常量</p>
+<p>.data 存放已经初始化好的全局变量和静态变量</p>
+<p>.bss 存放没有初始化好的全局变量和静态变量</p>
+<p>全局变量   int a&#x3D;8；放在所有函数前面</p>
+<p>就是多个原文件都可以调用这个变量，一个文件中的变量不可以冲突</p>
+<p>全局静态变量  statis h&#x3D;9； 放在所有函数前面</p>
+<p>这个当前这个文件可以使用</p>
+<p>例子在下一页</p>
+<p>局部变量 在函数内部定义的变量 只能在函数内部使用 当函数作用完 那么这个变量也就随之消失</p>
+<p>局部静态变量 也是在函数内部使用 但是这个变量 有记忆 不需要第二次初始化</p>
+<p>下面这个代码可以看出 局部变量 和 局部静态变量 的区别</p>
+<p>#include&lt;stdio.h&gt;</p>
+<p>int func1(int x)</p>
+<p>{</p>
+<p>    int z &#x3D;0;</p>
+<p>    z &#x3D; z+x;</p>
+<p>    return z;</p>
+<p>}</p>
+<p>int func2(int x)</p>
+<p>{</p>
+<p>    static int z &#x3D; 0;</p>
+<p>    z &#x3D; z+x;</p>
+<p>    return z;</p>
+<p>}</p>
+<p>int main()</p>
+<p>{</p>
+<p>    printf(“func1(1)&#x3D;%d\n”,func1(1));    1</p>
+<p>    printf(“func2(1)&#x3D;%d\n”,func2(1));    1</p>
+<p>    printf(“func1(1)&#x3D;%d\n”,func1(1));    1</p>
+<p>    printf(“func2(1)&#x3D;%d\n”,func2(1));    2  是因为局部静态变量有记忆 只初始化定义一次</p>
+<p>    return 0;</p>
+<p>}</p>
+<p>寄存器变量</p>
+<p>寄存器访问速度快于内存  内存访问速度快于磁盘</p>
+<p>register int i &#x3D; 7； 这就是寄存器变量</p>
+<p>不太存储太多寄存器变量 因为寄存器的个数是有限的 如果寄存器被占满，那么就算变量前面写register，也不会存储到寄存器中 </p>
+<p>分隔符</p>
+<p>， int x,y,z  main(x,y,z)   int arr[]&#x3D;{x,y,z}</p>
+<p>;  结束语句</p>
+<p>()  printf(“hello world!”)  if (x&gt;2){}   (1+3)*2</p>
+<p>{}  int main(){}   if(x&gt;2){}  int arr[]&#x3D;{}</p>
+<p>[]  int arr[]    printf(“%d”,arr[1])</p>
+<p>转义序列</p>
+<p>\n 换行 </p>
+<p>\t 水平制表符  跳到下一个制表位置，一般默认间隔 8 个字符。</p>
+<p>printf(“a\tb\n”)</p>
+<p>输出是 a       b</p>
+<p>\ 反斜杠  输出\</p>
+<p>\’ 单引号  输出’</p>
+<p>\0 空字符</p>
+<p>\b 退格键 就是把鼠标光标往前面移动一格，输入文字</p>
+<p> printf(“hello\bworld\n”);</p>
+<p>输出是 hellworld</p>
+<p>\r 回车符 比如我答应了一段文件，中间有\r，那么光标就会立刻回到这一行的最开头，覆盖前面打印出来的内容</p>
+<p>“a” “b” → 合法，拼接成 “ab”（编译器行为）</p>
+<p>char str[]&#x3D;”hello,””world!”;</p>
+<pre><code>printf(&quot;%s\n&quot;,str);
+
+char str2[]=&quot;this is a long string &quot;
+
+         &quot;that i split into two lines.&quot;;
+</code></pre>
+<p>输出：hello,world!</p>
+<p>this is a long string that i split into two lines.</p>
+<p>字符”A”和字符串”A”区别</p>
+<p>字符串”A” 里面包括 A  \0</p>
+<p>字符”A”  里面只有A</p>
+<p>运算符</p>
+<ul>
+<li><ul>
+<li><ul>
+<li>&#x2F;(整除) %(取余)</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<p>&#x3D;&#x3D; !&#x3D; &gt; &lt; &gt;&#x3D; &lt;&#x3D;</p>
+<p>&amp;&amp;（两个数都非0 为真）与   ||（两个数有一个非0，或者两个数都非0为真）或  !非（把真的输出为假的，把假的输出为真的）</p>
+<p>&amp;按位与运算符（这个两个都是1 才输出1）  | 按位或运算符（只要两个数有一个数是1 输出结果就是1）  ^ 按位异或运算符（异为1，同为0）  ~按位反取运算符 &lt;&lt;左移（写成c&#x3D;a&lt;&lt;2  意思是 将a向左移两个字节） &gt;&gt;右移</p>
+<p>&#x3D; +&#x3D; -&#x3D; *&#x3D; &#x2F;&#x3D; %&#x3D; &lt;&lt;&#x3D; &gt;&gt;&#x3D; &amp;&#x3D; |&#x3D; ^&#x3D;</p>
+<p>C&lt;&lt;&#x3D;a  c&#x3D;c&lt;&lt;a</p>
+<p>C&gt;&gt;&#x3D;a  c&#x3D;c&gt;&gt;a</p>
+<p>C&amp;&#x3D;a   c&#x3D;c&amp;a    c是一个数 a是一个数 都转化成二进制 然后按位与运算 最后的结果赋值给c</p>
+<p>C^&#x3D;a</p>
+<p>C|&#x3D;a</p>
+<p>自增自减</p>
+<p>int a&#x3D;8;</p>
+<p>int b&#x3D;      a++    ++a   a–   –a</p>
+<p>a的值     9       9    7    7</p>
+<p>b的值     8       9    8    7</p>
+<p>a++先赋值后加一  ++a先加一后赋值 a–先赋值后减一  –a先减一后赋值</p>
+<p>Sizeof（）  计算类型 变量的字节大小</p>
+<p>？：  三目运算符 条件表达式 ? 表达式1 : 表达式2;</p>
+<p>规则：如果条件为真（非 0） → 执行、结果取 表达式1</p>
+<pre><code>  如果条件为假（0） → 执行、结果取 表达式2
+</code></pre>
+<p>例子：int max &#x3D; n&gt;m? n:m;</p>
+<p>printf(“max&#x3D;%d\n”,max);</p>
+<p>输出max &#x3D; 90</p>
+<p>&amp; 取地址   &amp;a 取a的地址</p>
+<ul>
+<li>解引用   *a  顺着a的地址拿到a里面的内容</li>
+</ul>
+<p> -&gt;（指针访问成员）</p>
+<p> . （直接访问成员）</p>
+<p>%a，A   以十六进制的形式输出浮点数</p>
+<p>%d  输出有符号的十进制  </p>
+<p>%o  输出无符号的八进制  </p>
+<p>%X，x 输出无符号的十六进制   </p>
+<p>%u  输出无符号的十进制  </p>
+<p>%f  输出单精度浮点数和双精度浮点数 </p>
+<p>%e，E 以科学计数法的形式输出单双精度浮点数  </p>
+<p>%c  输出字符  </p>
+<p>%s  输出字符串  </p>
+<p>%p  输出地址  </p>
+<p>%lu  32位无符号整数  </p>
+<p>%llu  64位无符号整数</p>
+<p>%g  把输出的值按照 %e 或者 %f 类型中输出长度较小的方式输出</p>
+<p>%%  输出百分号</p>
+<p>%-10d   左对齐并且占用长度为10</p>
+<p>%9d     右对齐并且占用长度为9</p>
+<p>%#x     输出十六进制数字并且带0x前缀</p>
+<p>void表示类型的缺失</p>
+<p>int a&#x3D;1；b&#x3D;2；c&#x3D;3；</p>
+<p>Printf(“%d,%d,%d”,a,b,c);</p>
+<p>不能写成 int a,b,c &#x3D; 1,2,3;</p>
+<p>变量初始化</p>
+<p>第一种写法：int a&#x3D;10;(建议这样写)</p>
+<p>第二种写法：int a;  a&#x3D;10;</p>
+<p>变量如果不初始化，那么默认初始化是0，0.0，”0”,NULL(指针变量)</p>
+<p>局部变量没有默认值，初始值是未定义的</p>
+<p>extern关键字</p>
+<p>定义并且初始化一个变量，在一个文件中</p>
+<p>只有全局变量才可以 如果前面加statis 就不可以调用了</p>
+<p>在另外一个文件可以声明并使用</p>
+<p>这个就是我先在一个文件里面写#include&lt;stdio.h&gt;</p>
+<p>int high&#x3D;9;</p>
+<p>int length&#x3D;10;</p>
+<p>int width&#x3D;5;</p>
+<p>int开头 都是全局变量 别的文件也可以用</p>
+<p>然后在另外一个文件写</p>
+<p>#include&lt;stdio.h&gt;</p>
+<p>extern int high;</p>
+<p>extern int length;</p>
+<p>extern int width;</p>
+<p>int main()</p>
+<p>{</p>
+<p>    printf(“high&#x3D;%d,length&#x3D;%d,width&#x3D;%d\n”,high,length,width);</p>
+<p>    return 0;</p>
+<p>}</p>
+<p>这个是调用全局变量</p>
+<p>终端输入 gcc  文件名 文件名 -g -o test    这里你调用了几个文件里面的全局变量，就写几个文件</p>
+<p>.&#x2F;tset</p>
+<p>左值与右值</p>
+<p>左值是变量，放到&#x3D;的左边   右值是数值型的字面量，放到等号右边</p>
+<p>无符号整数 888u     unsigned int a &#x3D; 888u</p>
+<p>长整数 888l      long a&#x3D;888l</p>
+<p>无符号长整数 888ul   unsigned long a &#x3D; 888ul</p>
+<p>定义常量</p>
+<p>#define预处理器  宏替换 不占用内存 不是变量 谈不上修改 </p>
+<p>#define 变量名 常量</p>
+<p>例如  #define LENGTH 8</p>
+<p>#define WIDTH 4</p>
+<p>#define NEWLINE ‘\n’</p>
+<p>int main()</p>
+<p>{</p>
+<p>int area;</p>
+<p>area &#x3D;LENGTH *WIDTH</p>
+<p>printf(“value of area :%d\n”,area);</p>
+<p>printf(“%c”,NEWLINE);</p>
+<p>return 0;</p>
+<p>}</p>
+<p>const 关键字</p>
+<p>格式  关键字 数据类型 变量名 &#x3D; 常量值</p>
+<p>例如 const int a &#x3D; 9</p>
+<p>这个和int a &#x3D; 9 的区别是 后者可改变赋值 前者不可以</p>
+<p>存储类</p>
+<p>auto  仅限于局部变量（函数内） </p>
+<p>auto int a &#x3D; 9； 在函数开始前被创建，在结束时被销毁</p>
+<p>register 这个定义的是指的是 寄存器变量</p>
+<p>register int a &#x3D;8； 将这个变量存储到寄存器中，但是也不一定存储到寄存器中，因为寄存器的个数是有限的，可能有的存储到了，有的没有。</p>
+<p>存储到寄存器比存储到内存中快。</p>
+<p>static </p>
+<p>不用创建销毁</p>
+<p>可修饰全局变量，也可修饰局部变量</p>
+<p>static可以记忆，不用初始化，每一次的值会让下一次记住</p>
+<p>Extern存储类</p>
+<p>用于定义在其他文件中声明的函数或全局变量</p>
+<p>“xxx”   这是字符串 </p>
+<p>‘xxx’  这是字符</p>
+<p>宏是文本替换，不是变量，不能赋值</p>
+<p>C语言里面 1是真 0是假</p>
+
+      
+    </div>
+
+    
+    
+    
+      <footer class="post-footer">
+        <div class="post-eof"></div>
+      </footer>
+  </article>
+  
+  
+  
+
+      
+  
+  
+  <article itemscope itemtype="http://schema.org/Article" class="post-block" lang="zh-CN">
     <link itemprop="mainEntityOfPage" href="https://yy-cfvgbhijnmkj.github.io/2026/12/07/c-study2/">
 
     <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
@@ -1747,269 +2041,6 @@ print(&quot;name &#123;:&lt;6s&#125;,score &#123;:4d&#125;&quot;.format(name,sco
   
   
 
-      
-  
-  
-  <article itemscope itemtype="http://schema.org/Article" class="post-block" lang="zh-CN">
-    <link itemprop="mainEntityOfPage" href="https://yy-cfvgbhijnmkj.github.io/2026/11/28/Python%E5%AD%A6%E4%B9%A0/">
-
-    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
-      <meta itemprop="image" content="/images/avatar.gif">
-      <meta itemprop="name" content="yy-cfvgbhijnmkj">
-      <meta itemprop="description" content="">
-    </span>
-
-    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
-      <meta itemprop="name" content="我的学习博客">
-    </span>
-      <header class="post-header">
-        <h2 class="post-title" itemprop="name headline">
-          
-            <a href="/2026/11/28/Python%E5%AD%A6%E4%B9%A0/" class="post-title-link" itemprop="url">Python学习</a>
-        </h2>
-
-        <div class="post-meta">
-            <span class="post-meta-item">
-              <span class="post-meta-item-icon">
-                <i class="far fa-calendar"></i>
-              </span>
-              <span class="post-meta-item-text">发表于</span>
-              
-
-              <time title="创建时间：2026-11-28 20:33:44 / 修改时间：20:34:47" itemprop="dateCreated datePublished" datetime="2026-11-28T20:33:44+08:00">2026-11-28</time>
-            </span>
-
-          
-
-        </div>
-      </header>
-
-    
-    
-    
-    <div class="post-body" itemprop="articleBody">
-
-      
-          <p>Python</p>
-<p>def函数  我认为def函数是先定义了一个规则 然后到后面输入一些值 然后根据规则得到我的目的结果 注意def函数里面如果我重新定义了一个字面量 我就想输出的时候用这个字面量  不可以 因为这个字面量只是def内部的  最终print的时候 print看的是外部的 就看不见def函数里面定义的字面量  输出错误 </p>
-<p>在最后print的时候 我们要写def后面的那个print(area(2,9))</p>
-<p>return 后面写了东西 那么返回的就是后面的那个东西如果什么都没有写 那就返回none</p>
-<p>数字 &#x2F; 字符串：函数里面修改，外面不受影响</p>
-<p>列表、字典：函数里 append、修改元素，外面原变量跟着变</p>
-<p>def printme(str):</p>
-<pre><code>print(str)
-
-return
-</code></pre>
-<p>printme(“hello”)</p>
-<p>printme(str&#x3D;”hello”）</p>
-<p>Python解释器可以用参数名来匹配参数值，如果有两个参数名的时候，不需要位置顺序一样</p>
-<p>加了星号 * 的参数会以元组(tuple)的形式导入，存放所有未命名的变量参数。</p>
-<p>不定长参数 就比如我只定义了两个字面量 意思就是我只能放对应的字面量的数值的参数，但是有时候我要输入的数值会变多，所以我可以用不定义参数，就是那个加<em>或</em>*</p>
-<p>def printinfo( arg1, *vartuple ): </p>
-<p>“打印任何传入的参数” </p>
-<p>print (“输出: “) </p>
-<p>print (arg1) </p>
-<p>for var in vartuple: </p>
-<p>print (var) </p>
-<p>return </p>
-<h1 id="调用printinfo-函数-因为调用了两次printinfo-那么他就会有两次“输出”-第一次-只有一个元素所以没有走到for循环里面-但是第二次有三个元素走到for循环里面了"><a href="#调用printinfo-函数-因为调用了两次printinfo-那么他就会有两次“输出”-第一次-只有一个元素所以没有走到for循环里面-但是第二次有三个元素走到for循环里面了" class="headerlink" title="调用printinfo 函数     因为调用了两次printinfo 那么他就会有两次“输出”  第一次 只有一个元素所以没有走到for循环里面 但是第二次有三个元素走到for循环里面了"></a>调用printinfo 函数     因为调用了两次printinfo 那么他就会有两次“输出”  第一次 只有一个元素所以没有走到for循环里面 但是第二次有三个元素走到for循环里面了</h1><p>printinfo( 10 ) </p>
-<p>printinfo( 70, 60, 50 )</p>
-<p>加了两个星号 ** 的参数会以字典的形式导入。</p>
-<p>输入的参数要写成 什么&#x3D;什么 因为字典是 键：值 的形势存在的</p>
-<p>声明函数时，参数中星号 * 可以单独出现</p>
-<p>如果单独出现星号 *，则星号 * 后的参数必须用关键字传入</p>
-<p>比如说def f（a,b,*,c）</p>
-<p>遇到这种情况 在后面传参的时候要  f(1,2,c&#x3D;8)   这样来传</p>
-<p>lambda 来创建匿名函数</p>
-<p>比def函数简单</p>
-<p>字面量&#x3D;lambda  字面量（多个） ：字面量要进行的运算或者等等</p>
-<p>print(字面量（数值））</p>
-<p>def 函数下面也可以有 lambda 函数</p>
-<p>def myfunc(n): </p>
-<p>return lambda a : a * n </p>
-<p>mydoubler &#x3D; myfunc(2) </p>
-<p>mytripler &#x3D; myfunc(3)  </p>
-<p>print(mydoubler(11))       我对这个函数的理解：def函数下面有一个lambda函数，mydoubler&#x3D;（myfunc（2）），就是把n代到上面，上面的函数就可以相当于  def mydoubler（a）return lambda a：a*2 然后print（mydoubler（11））  然后代进去  以此类推</p>
-<p>print(mytripler(11))</p>
-<p>补充</p>
-<p>map（）函数   把可迭代对象里的每一个元素，挨个丢给这个函数去处理，最后返回处理后的结果</p>
-<p>map(函数, 序列)</p>
-<p>第一个参数：函数（可以是普通 def 函数，也可以是 lambda）</p>
-<p>第二个参数：序列（list &#x2F;tuple）</p>
-<p>返回：map 对象（一般套上 list () 转成列表看结果）</p>
-<p>如果不套list（）那么输出的结果不可看</p>
-<p>可以和def函数  lambda一起用</p>
-<p>filter（）函数</p>
-<p>filter(判断函数, 可迭代对象)</p>
-<p>第一个参数：函数，这个函数必须返回 True &#x2F; False</p>
-<p>第二个参数：列表、元组这类可迭代对象</p>
-<p>返回的是 filter 对象，想看内容要用 list() 转列表</p>
-<p>判断函数可以是lambda  def函数</p>
-<p>在def函数的return那里返回True False</p>
-<p>在lambda函数 的冒号那里自动生成True False</p>
-<p>传给 filter 的函数，是用来做条件判断的，不要写乘除修改数值！</p>
-<p>Filter（）不可以修改数值</p>
-<p>reduce（）函数</p>
-<p>这个函数不在python的内置函数范围之内 需要先导入from functools import reduce</p>
-<p>reduce(函数, 可迭代对象, [初始值])</p>
-<p>函数可以是lambda  def   初始值可以不用写</p>
-<p>作用：累积、合并 它会依次拿两个元素交给函数计算，把算出的结果，再和下一个元素继续算，一直算到只剩一个最终结果。</p>
-<p>最后的输出不用套list（）函数</p>
-<p>Lambda x，y：x+y</p>
-<p>return 语句</p>
-<p>强制位置传参</p>
-<p>def f(a, b, &#x2F;, c, d, *, e, f):</p>
-<pre><code>print(a, b, c, d, e, f)
-</code></pre>
-<p>&#x2F; 的左边必须用位置传参  *的右边必须用关键字传参</p>
-<p>&#x2F;   * 中间用什么都可以</p>
-<p>Python装饰器</p>
-<p>装饰器的核心思想是：用一个函数”包装”另一个函数。</p>
-<p>def decorate(func):</p>
-<pre><code>def wrapper():
-
-    print(&quot;前置：额外要做的事&quot;)
-
-    func()   # func 就是 hello，func() 执行hello
-
-    print(&quot;后置：额外要做的事&quot;)
-
-return wrapper
-</code></pre>
-<p>@decorate   装饰器通过 @ 语法糖应用在函数定义前</p>
-<p>def hello():</p>
-<pre><code>print(&quot;我是原来hello的代码&quot;)
-</code></pre>
-<p>hello()</p>
-<p>@decorate 等价：hello &#x3D; decorate(hello)</p>
-<p>1.把原始的 hello 传给 decorate，func 接住它 → func &#x3D; hello</p>
-<p>2.decorate 返回 wrapper（外壳）</p>
-<p>3.现在名字 hello 指向 wrapper</p>
-<p>4.执行 hello() → 跑 wrapper</p>
-<p>5.wrapper 里面：先打印前置 → func() 跑原来 hello → 打印后置</p>
-<p>✅ 一句话记： func 是存进来的原函数，加括号才会跑它。装饰器就是套一层 wrapper 外壳，在原函数前后加代码。</p>
-<p>如果原函数有参数，需要在 wrapper 中使用 *args, **kwargs</p>
-<p>列表</p>
-<p>方法	描述</p>
-<p>list.append(x)	把一个元素添加到列表的结尾，相当于 a[len(a):] &#x3D; [x]。</p>
-<p>list.extend(L)	通过添加指定列表的所有元素来扩充列表，相当于 a[len(a):] &#x3D; L。</p>
-<p>list.insert(i, x)	在指定位置插入一个元素。第一个参数是准备插入到其前面的那个元素的索引，</p>
-<p>例如 a.insert(0, x) 会插入到整个列表之前，而 a.insert(len(a), x) 相当于 a.append(x) 。</p>
-<p>list.remove(x)	删除列表中值为 x 的第一个元素。如果没有这样的元素，就会返回一个错误。</p>
-<p>list.pop([i])	从列表的指定位置移除元素，并将其返回。</p>
-<p>如果没有指定索引，a.pop()返回最后一个元素。</p>
-<p>元素随即从列表中被移除。（方法中 i 两边的方括号表示这个参数是可选的，</p>
-<p>而不是要求你输入一对方括号，你会经常在 Python 库参考手册中遇到这样的标记。）</p>
-<p>list.clear()	移除列表中的所有项，等于del a[:]。</p>
-<p>list.index(x)	返回列表中第一个值为 x 的元素的索引。如果没有匹配的元素就会返回一个错误。</p>
-<p>list.count(x)	返回 x 在列表中出现的次数。</p>
-<p>list.sort()	对列表中的元素进行排序。   不返回</p>
-<p>list.reverse()	倒排列表中的元素。     不返回</p>
-<p>list.copy()	返回列表的浅复制，等于a[:]。</p>
-<p>append(x)：加一个项，x 是什么就放什么</p>
-<p>extend(可迭代对象)：把里面元素摊开，一个个追加</p>
-<p>lst.sort()：原地改，返回 None</p>
-<p>sorted(lst)：产生新列表，返回排好序的列表</p>
-<p>栈操作   后进先出</p>
-<p>压入（Push）: 将一个元素添加到栈的顶端。  字面量.append()   往里面放</p>
-<p>弹出（Pop）: 移除并返回栈顶元素。字面量.pop()   拿走</p>
-<p>查看栈顶元素（Peek&#x2F;Top）: 返回栈顶元素而不移除它。  索引    看</p>
-<p>检查是否为空（IsEmpty）: 检查栈是否为空。len（）&#x3D;&#x3D; 0  检查</p>
-<p>获取栈的大小（Size）: 获取栈中元素的数量。  len（）   大小</p>
-<p>字符串和列表不能比较大小，一比较就直接报错</p>
-<p>队列  先进先出</p>
-<p>变量.popleft()    这样的一句话就是删了里面的一个元素</p>
-<p>使用 pop(0) 方法从队首移除元素</p>
-<p>queue[0]</p>
-<p>访问第一个元素</p>
-<p>Enqueue  加元素</p>
-<p>Dequeue  减元素</p>
-<p>Peek 就是看一下列表</p>
-<p>Is_empty  是不是空的列表</p>
-<p>Size 大小  len()</p>
-<p>列表推导式</p>
-<p>trip()</p>
-<p>作用：删掉字符串两边（开头和结尾）的空白字符 空白包括：空格、\n换行、\t制表符</p>
-<p>1.strip() → 左右两边都删    只针对字符串使用</p>
-<p>2.lstrip() → left，只删左边（开头）</p>
-<p>3.rstrip() → right，只删右边（结尾）</p>
-<p>去空格 可以用strip</p>
-<p>[x*y for x in …..  foe y in ….]</p>
-<p>嵌套列表解析</p>
-<p>matrix &#x3D;[[1,2,3,4],[5,6,7,8],[9,10,11,12]]</p>
-<p>res &#x3D; [[row[i] for row in matrix] for i in range(4)] 解释：先i&#x3D;0 然后row[i] for row in matrix   意思是取每一行的[0] 然后写成一个列表 这样就3<em>4 变成了 4</em>3</p>
-<p>print(res)</p>
-<p>del 语句</p>
-<p>用del（）语句删除列表中的元素</p>
-<p>del 变量[]  索引</p>
-<p>del a[:]</p>
-<p>全删了</p>
-<p>元组里面 的字符串前面有空格</p>
-<p>变量.Strip（）  这个是只针对str 使用的   其他的类型是不可以的</p>
-<p>但是元组里面有字符串 并且字符串前面有空格 那么可以这样写</p>
-<p>m &#x3D; [x.strip() if type(x) is str else x for x for x in t]   意思是x在t里面取 如果x是字符串 那么就x.strip() 如果不是那么就直接输出</p>
-<p>t 元组 里面有元素 有带空格的字符串 还有数字</p>
-<p>with 关键字</p>
-<p>with 关键字为我们提供了一种优雅的方式来处理文件操作、数据库连接等需要明确释放资源的场景。</p>
-<p>with expression [as variable]:</p>
-<p>    # 代码块</p>
-<p>with 语句叫做上下文管理器：离开 with 缩进块的时候，自动帮你调用 file.close() 关闭文件，不用自己手写 close ()</p>
-<p>open(‘example.txt’,’r’) </p>
-<p>第一个参数：文件名</p>
-<p>’r’ &#x3D; read，只读模式（只能读，不能修改）</p>
-<p>with open(‘example.txt’, ‘r’) as file:</p>
-<p>    content &#x3D; file.read()</p>
-<p>    print(content)</p>
-<h1 id="文件已自动关闭"><a href="#文件已自动关闭" class="headerlink" title="文件已自动关闭"></a>文件已自动关闭</h1><p>.upper() 就是你最早学的！字符串方法：所有小写字母变成大写</p>
-<p>.write()：把字符串写入文件</p>
-<p>定义函数  def</p>
-<p>函数代码块以 def 关键词开头，后接函数标识符名称和圆括号 ()。</p>
-<p>任何传入参数和自变量必须放在圆括号中间，圆括号之间可以用于定义参数。</p>
-<p>函数的第一行语句可以选择性地使用文档字符串—用于存放函数说明。</p>
-<p>函数内容以冒号 : 起始，并且缩进。</p>
-<p>return [表达式] 结束函数，选择性地返回一个值给调用方，不带表达式的 return 相当于返回 None。</p>
-<p>def 函数名（参数列表）:</p>
-<pre><code>函数体
-</code></pre>
-<p>def hello():</p>
-<pre><code>print(&quot;hello&quot;)
-</code></pre>
-<p>hello()</p>
-<p>输出 hello  感觉像是一种新的print</p>
-<p>return 是写在函数里面的。 </p>
-<p>作用：1. 把一个结果返回给调用这个函数的地方 </p>
-<ol start="2">
-<li>立刻结束这个函数，后面代码不再执行</li>
-</ol>
-<p>先定义规则 然后我再去输入值  然后执行这个规则</p>
-<p>函数调用</p>
-<p>定义一个函数：给了函数一个名称，指定了函数里包含的参数，和代码块结构。</p>
-<p>这个函数的基本结构完成以后，你可以通过另一个函数调用执行，也可以直接从 Python 命令提示符执行。</p>
-<p>printme()：只是打印内容到屏幕</p>
-<p>没有 return → 不会把值返回给外面使用</p>
-<p>举例  有return  和没有return </p>
-<p>如果有return 那么输入的字符串还可以干别的 例如转大写 upper</p>
-<p>但是如果没有return 那么输入的字符串只能输出 什么都干不了</p>
-<p>需求 1：只是给人看一眼 → 函数里面直接 print，不需要 return </p>
-<p>需求 2：这个结果后面代码还要继续用 → 必须 return，传到外面</p>
-<p>printme &#x3D; 一个用来打印内容的自定义函数，接收参数，然后 print 输出，仅此而已。</p>
-<p>可变类型 不可变类型</p>
-
-      
-    </div>
-
-    
-    
-    
-      <footer class="post-footer">
-        <div class="post-eof"></div>
-      </footer>
-  </article>
-  
-  
-  
-
 
   
   <nav class="pagination">
@@ -2079,7 +2110,7 @@ return wrapper
       <div class="site-state-item site-state-posts">
           <a href="/archives/">
         
-          <span class="site-state-item-count">14</span>
+          <span class="site-state-item-count">15</span>
           <span class="site-state-item-name">日志</span>
         </a>
       </div>
