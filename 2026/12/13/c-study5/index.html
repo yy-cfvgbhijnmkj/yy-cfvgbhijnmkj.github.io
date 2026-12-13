@@ -1,0 +1,890 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=2">
+<meta name="theme-color" content="#222">
+<meta name="generator" content="Hexo 7.3.0">
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon-next.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32-next.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16-next.png">
+  <link rel="mask-icon" href="/images/logo.svg" color="#222">
+
+<link rel="stylesheet" href="/css/main.css">
+
+
+<link rel="stylesheet" href="/lib/font-awesome/css/all.min.css">
+
+<script id="hexo-configurations">
+    var NexT = window.NexT || {};
+    var CONFIG = {"hostname":"yy-cfvgbhijnmkj.github.io","root":"/","scheme":"Muse","version":"7.8.0","exturl":false,"sidebar":{"position":"left","display":"post","padding":18,"offset":12,"onmobile":false},"copycode":{"enable":false,"show_result":false,"style":null},"back2top":{"enable":true,"sidebar":false,"scrollpercent":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"fancybox":false,"mediumzoom":false,"lazyload":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"algolia":{"hits":{"per_page":10},"labels":{"input_placeholder":"Search for Posts","hits_empty":"We didn't find any results for the search: ${query}","hits_stats":"${hits} results found in ${time} ms"}},"localsearch":{"enable":false,"trigger":"auto","top_n_per_article":1,"unescape":false,"preload":false},"motion":{"enable":true,"async":false,"transition":{"post_block":"fadeIn","post_header":"slideDownIn","post_body":"slideDownIn","coll_header":"slideLeftIn","sidebar":"slideUpIn"}}};
+  </script>
+
+  <meta name="description" content="C语言运算符 简单介绍： 在运算符中被操作的变量或常量叫做操作数 单目运算符  有一个操作数  &amp;  ++ ！ ~  sizeof() 双目运算符  有两个操作数  + - * &#x2F; % 三目运算符  有三个操作数 ？： 从上到下，计算的优先级越来越低 同一行里面对的计算符，优先级相同，结合律看表 先优先级再结合律 （）可以改变优先级和结合律 算数运算符    &#x2F;  %">
+<meta property="og:type" content="article">
+<meta property="og:title" content="c_study5">
+<meta property="og:url" content="https://yy-cfvgbhijnmkj.github.io/2026/12/13/c-study5/index.html">
+<meta property="og:site_name" content="我的学习博客">
+<meta property="og:description" content="C语言运算符 简单介绍： 在运算符中被操作的变量或常量叫做操作数 单目运算符  有一个操作数  &amp;  ++ ！ ~  sizeof() 双目运算符  有两个操作数  + - * &#x2F; % 三目运算符  有三个操作数 ？： 从上到下，计算的优先级越来越低 同一行里面对的计算符，优先级相同，结合律看表 先优先级再结合律 （）可以改变优先级和结合律 算数运算符    &#x2F;  %">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:published_time" content="2026-12-13T02:10:26.000Z">
+<meta property="article:modified_time" content="2026-12-13T02:12:32.440Z">
+<meta property="article:author" content="yy-cfvgbhijnmkj">
+<meta name="twitter:card" content="summary">
+
+<link rel="canonical" href="https://yy-cfvgbhijnmkj.github.io/2026/12/13/c-study5/">
+
+
+<script id="page-configurations">
+  // https://hexo.io/docs/variables.html
+  CONFIG.page = {
+    sidebar: "",
+    isHome : false,
+    isPost : true,
+    lang   : 'zh-CN'
+  };
+</script>
+
+  <title>c_study5 | 我的学习博客</title>
+  
+
+
+
+
+
+
+  <noscript>
+  <style>
+  .use-motion .brand,
+  .use-motion .menu-item,
+  .sidebar-inner,
+  .use-motion .post-block,
+  .use-motion .pagination,
+  .use-motion .comments,
+  .use-motion .post-header,
+  .use-motion .post-body,
+  .use-motion .collection-header { opacity: initial; }
+
+  .use-motion .site-title,
+  .use-motion .site-subtitle {
+    opacity: initial;
+    top: initial;
+  }
+
+  .use-motion .logo-line-before i { left: initial; }
+  .use-motion .logo-line-after i { right: initial; }
+  </style>
+</noscript>
+
+</head>
+
+<body itemscope itemtype="http://schema.org/WebPage">
+  <div class="container use-motion">
+    <div class="headband"></div>
+
+    <header class="header" itemscope itemtype="http://schema.org/WPHeader">
+      <div class="header-inner"><div class="site-brand-container">
+  <div class="site-nav-toggle">
+    <div class="toggle" aria-label="切换导航栏">
+      <span class="toggle-line toggle-line-first"></span>
+      <span class="toggle-line toggle-line-middle"></span>
+      <span class="toggle-line toggle-line-last"></span>
+    </div>
+  </div>
+
+  <div class="site-meta">
+
+    <a href="/" class="brand" rel="start">
+      <span class="logo-line-before"><i></i></span>
+      <h1 class="site-title">我的学习博客</h1>
+      <span class="logo-line-after"><i></i></span>
+    </a>
+  </div>
+
+  <div class="site-nav-right">
+    <div class="toggle popup-trigger">
+    </div>
+  </div>
+</div>
+
+
+
+
+<nav class="site-nav">
+  <ul id="menu" class="main-menu menu">
+        <li class="menu-item menu-item-home">
+
+    <a href="/" rel="section"><i class="fa fa-home fa-fw"></i>首页</a>
+
+  </li>
+        <li class="menu-item menu-item-archives">
+
+    <a href="/archives/" rel="section"><i class="fa fa-archive fa-fw"></i>归档</a>
+
+  </li>
+  </ul>
+</nav>
+
+
+
+
+</div>
+    </header>
+
+    
+  <div class="back-to-top">
+    <i class="fa fa-arrow-up"></i>
+    <span>0%</span>
+  </div>
+
+
+    <main class="main">
+      <div class="main-inner">
+        <div class="content-wrap">
+          
+
+          <div class="content post posts-expand">
+            
+
+    
+  
+  
+  <article itemscope itemtype="http://schema.org/Article" class="post-block" lang="zh-CN">
+    <link itemprop="mainEntityOfPage" href="https://yy-cfvgbhijnmkj.github.io/2026/12/13/c-study5/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/avatar.gif">
+      <meta itemprop="name" content="yy-cfvgbhijnmkj">
+      <meta itemprop="description" content="">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="我的学习博客">
+    </span>
+      <header class="post-header">
+        <h1 class="post-title" itemprop="name headline">
+          c_study5
+        </h1>
+
+        <div class="post-meta">
+            <span class="post-meta-item">
+              <span class="post-meta-item-icon">
+                <i class="far fa-calendar"></i>
+              </span>
+              <span class="post-meta-item-text">发表于</span>
+              
+
+              <time title="创建时间：2026-12-13 10:10:26 / 修改时间：10:12:32" itemprop="dateCreated datePublished" datetime="2026-12-13T10:10:26+08:00">2026-12-13</time>
+            </span>
+
+          
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody">
+
+      
+        <p>C语言运算符</p>
+<p>简单介绍：</p>
+<p>在运算符中被操作的变量或常量叫做操作数</p>
+<p>单目运算符  有一个操作数  &amp;  ++ ！ ~  sizeof()</p>
+<p>双目运算符  有两个操作数  + - * &#x2F; %</p>
+<p>三目运算符  有三个操作数 ？：</p>
+<p>从上到下，计算的优先级越来越低</p>
+<p>同一行里面对的计算符，优先级相同，结合律看表</p>
+<p>先优先级再结合律</p>
+<p>（）可以改变优先级和结合律</p>
+<p>算数运算符</p>
+<ul>
+<li><ul>
+<li><ul>
+<li>&#x2F;  %</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<p>移位运算符</p>
+<p>&lt;&lt;  &gt;&gt;</p>
+<p>位运算符</p>
+<p>&amp;  |  ^</p>
+<p>逻辑运算符</p>
+<p>！ 逻辑运算符 1变成0  0变成1  非0&#x3D;True 0&#x3D;False</p>
+<p>自增 i++ ++i i– –i</p>
+<p>说说i++ ++i的区别</p>
+<p>1）在内建型别（int，char，long，short…….）中</p>
+<p>i++;</p>
+<p>++i;</p>
+<p>单独成一条语句，二者没有区别。汇编代码里面看，没有任何区别</p>
+<p>在c++里面，i是一个对象，++i的效率高于i++。</p>
+<p>2）在复合表达式或者赋值语句中</p>
+<p>例 int i&#x3D;0;</p>
+<p>int a&#x3D;i++;  i++先赋值，再运算。a&#x3D;i&#x3D;0  i&#x3D;i+1   结果a&#x3D;&#x3D;0 i&#x3D;&#x3D;1</p>
+<p>int i&#x3D;0;</p>
+<p>int a&#x3D;++i;  ++i先运算，再赋值。i&#x3D;i+1  a&#x3D;i     结果i&#x3D;&#x3D;1 a&#x3D;&#x3D;1</p>
+<p>i– 和 –i同理</p>
+<p>3）在函数中</p>
+<p>int i&#x3D;0;</p>
+<p>printf(“i&#x3D;%d”,i++);  先把值传到printf里面，然后再运算</p>
+<p>int i&#x3D;0;</p>
+<p>printf(“i&#x3D;%d”,++i);  先把值运算，然后再传到printf里面</p>
+<p>int i&#x3D;0;</p>
+<p>printf(“%d %d”,i++,++i);  这个不确定，根据编译器而定，有可能先算i++ 也有可能先算++i</p>
+<p>类型转化格式:(  类型)数字</p>
+<p>float a &#x3D;3.14f;</p>
+<p>把浮点数转化成整数</p>
+<p>int b &#x3D;(int)3.14f;</p>
+<p>sizeof</p>
+<p>计算出类型所占字节的大小</p>
+<p>int a&#x3D;10;</p>
+<p>printf(“%zu”,sizeof(a)); 还可以写成sizeof(int) 括号里面是类型，必须加括号  sizeof(10)  sizeof a  sizeof 10</p>
+<p>括号里面是变量，常量，括号可加可不加</p>
+<p>比较运算符</p>
+<p>当我们要表达 a&gt;b&gt;c时，我们在c语言中可以写成(a&gt;b)&amp;&amp;(b&gt;c)</p>
+<p>首先c语言中&#x3D;和&#x3D;&#x3D;有很大的区别</p>
+<p>&#x3D; 代表赋值</p>
+<p>&#x3D;&#x3D; 代表等号</p>
+<p>#include&lt;stdio.h&gt;</p>
+<p>int main()</p>
+<p>{</p>
+<p>    int a&#x3D;5;</p>
+<p>    int b&#x3D;7;</p>
+<p>    int c&#x3D;9;</p>
+<p>    if(a&#x3D;&#x3D;8)</p>
+<p>    {</p>
+<p>        printf(“yes\n”);</p>
+<p>    }</p>
+<p>    if(a&#x3D;9)</p>
+<p>    {</p>
+<p>        printf(“error\n”);</p>
+<p>    }</p>
+<p>    printf(“%d”,a);</p>
+<p>    return 0;</p>
+<p>}</p>
+<p>第一个if语句 &#x3D;&#x3D; 代表等号 a不等于8 所以if下面的语句不执行</p>
+<p>第二个if语句 &#x3D;代表赋值 a又重新赋值为9 符合if的条件 下面的语句继续执行 但是这是违背我们原来的意思的 </p>
+<p>如果写成一个&#x3D; 只要赋的值不等于0 那么我们的if语句总会执行的</p>
+<p>这是写代码很容易出错的地方，&#x3D;&#x3D; 和&#x3D;的区别非常大</p>
+<p>所以我们可以这样写</p>
+<p>if（1&#x3D;&#x3D;a）这样的话，如果我们不小心只写了一个等号，写成这样if（1&#x3D;a），这样的话编译器给我们报错，提醒我们修改</p>
+<p>接下来我们要比较浮点数与0的大小  注意：不能拿浮点数直接与0比较，因为浮点数的精度有误差，那么我们想，用一个很小的数与浮点数比较，如果浮点数你这个数还小，那么我们就说这个浮点数是0</p>
+<p>#include&lt;math.h&gt;</p>
+<p>这个头文件里面包括 fabs()函数，用来求浮点数的绝对值</p>
+<p>为什么比较0与浮点数的大小的时候，要用fabs（）求浮点数的绝对值呢？</p>
+<p>因为浮点数的精度有误差，我们求出绝对值，就知道了这个数与0的距离</p>
+<p>if (fabs(x) &lt; 1e-6)</p>
+<p>这句话的意思是如果我们这个数比0.000001（很小的整数）还要小，那么我们就认为这个数等于0</p>
+<p>#include&lt;stdio.h&gt;</p>
+<p>#include&lt;math.h&gt;</p>
+<p>int main()</p>
+<p>{</p>
+<p>    float x&#x3D;0.0000000000000000000001f;</p>
+<p>    if(fabs(x)&lt;&#x3D;1e-6)</p>
+<p>    {</p>
+<p>        printf(“0\n”);</p>
+<p>    }</p>
+<p>    else</p>
+<p>    {</p>
+<p>        printf(“not 0\n”);</p>
+<p>    }</p>
+<p>    return 0;</p>
+<p>}</p>
+<p>逻辑与&amp;&amp; 逻辑或||  逻辑非！ 运算符</p>
+<p>#include&lt;stdio.h&gt;</p>
+<p>int main()</p>
+<p>{</p>
+<p>    int a&#x3D;0,b&#x3D;1,c&#x3D;-1,d&#x3D;0;</p>
+<p>    printf(“%d\n”,a&amp;&amp;b||c&amp;&amp;!d);</p>
+<p>    return 0;</p>
+<p>}</p>
+<p>计算时，要看运算的优先级顺序  ！ &amp;&amp; ||</p>
+<p>&amp;&amp; 只要有一个为0 就停止计算</p>
+<p>||  只要有一个为1就停止计算</p>
+<p>三目运算符（可以用来求最大值）</p>
+<p>a? b:c  如果a为真，取b的值；如果a为假，取c的值</p>
+<p>赋值运算符</p>
+<p>&#x3D; 赋值</p>
+<p>+&#x3D;    a&#x3D;a+10  –&gt;  a+&#x3D;10</p>
+<p>-&#x3D;    a&#x3D;a-10   –&gt;  a-&#x3D;10</p>
+<p><em>&#x3D;    a&#x3D;a</em>10  –&gt;  a*&#x3D;10</p>
+<p>&#x2F;&#x3D;    a&#x3D;a&#x2F;10  –&gt;  a&#x2F;&#x3D;10</p>
+<p>%&#x3D;   a&#x3D;a%10  –&gt;  a%&#x3D;10</p>
+<p>&lt;&lt;&#x3D;   还没有学</p>
+<blockquote>
+<blockquote>
+<p>&#x3D;   还没有学</p>
+</blockquote>
+</blockquote>
+<p>&amp;&#x3D;    还没有学</p>
+<p>^&#x3D;    还没有学</p>
+<p>|&#x3D;    还没有学</p>
+<p>逗号运算符</p>
+<p>Printf(“%d”,a);</p>
+<p>这个里面的逗号不是运算符</p>
+<p>If（int a,b;a&lt;10,b&gt;0;a++,b–）  这个是</p>
+<p>记忆口诀</p>
+<p>结合律从右往左 单目运算符 三目运算符 赋值运算符 逗号运算符</p>
+<p>表达式</p>
+<p>组成：运算符，常量，变量</p>
+<p>每个表达式有对应的值</p>
+<p>与优先级和结合律有关</p>
+<p>只有赋值运算符会改变变量值，算数运算符不会改变变量本身的值</p>
+<p>赋值表达式</p>
+<p>左值为整个表达式的值</p>
+<p>逗号运算符</p>
+<p>A,b,c,d,e,f</p>
+<p>从左往右的算，最后一个值是整个逗号表达式的值</p>
+<p>算数表达式</p>
+<p>比较表达式</p>
+<p>逻辑表达式</p>
+<p>结果 1或0</p>
+<p>比较表达式</p>
+<p>fabs(x)&lt;&#x3D;1e-6 那么我们就说这个数小于0</p>
+<p>三目表达式</p>
+<p>他不仅可以比较两个数，也可以比较三个数甚至更多</p>
+<p>#include&lt;stdio.h&gt;</p>
+<p>int max(int a,int b,int c)</p>
+<p>{</p>
+<p>    return (a&gt;b ? a: b)&gt;c?(a&gt;b ? a:b):c;</p>
+<p>}</p>
+<p>int main()</p>
+<p>{</p>
+<p>    printf(“max&#x3D;%d\n”,max(88,5678,4567890));</p>
+<p>    return 0;</p>
+<p>}</p>
+<p>先比较两个数，得出max，然后再把max和第三个数进行比较，最终得到三个数中的最大值</p>
+<p>复合表达式</p>
+<p>#include&lt;stdio.h&gt;</p>
+<p>int main()</p>
+<p>{</p>
+<p>    int year;</p>
+<p>    int result;</p>
+<p>    printf(“请输入年份：”);</p>
+<p>    scanf(“%d”,&amp;year);</p>
+<p>    result &#x3D; (year%4&#x3D;&#x3D;0&amp;&amp;year%100 !&#x3D;0||year%400&#x3D;&#x3D;0) ? 1:0;</p>
+<p>    printf(“%d”,result);</p>
+<p>    return 0;</p>
+<p>}</p>
+<p>上述代码是为了判断一个年份是不是闰年，年份可以被4整除，并且不能被100整除的才是闰年，或者年份可以被400整除。</p>
+<p>1000年 能被4整除，但是也能被100整除，这就不是闰年。</p>
+<p>还有一种方法 看年份能不能被100整除 如果能，那么看这个年份能不能被400整除，如果不能看这个年份能不能被4整除</p>
+<p>写成代码</p>
+<p>year%(year%100&#x3D;&#x3D;0?400:4)&#x3D;&#x3D;0?1:0;</p>
+<p>改进</p>
+<p> printf(“%d %s”,year,result ? “闰年”:”不是闰年”);</p>
+<p>贪心算法</p>
+<p>int a&#x3D;1;</p>
+<p>int b&#x3D;2;</p>
+<p>int c&#x3D;a+++b;   –&gt;(a++)+b</p>
+<p>从左往右读字符，先读a，再读+，再读+，发现可以组成一个有意义的运算符，再读+，发现组不成有意义的运算符，停止。</p>
+<p>贪心算法计算能往左边插入就尽量往左边插入，知道不能插入</p>
+<p>int c&#x3D;a+++++b;   按理来说c&#x3D;{(a++)++}+b;   但是有问题，</p>
+<p>会报错，如下</p>
+<p>“message”: “表达式必须是可修改的左值”</p>
+<p>因为a++之后的结果是应该数字，不可修改，那么他不可以再次自增（自增只在变量上）</p>
+<p>看，这个题是坑，我们不知道代码在编译的过程中会先算那个，所以我们无法预测出他的结果</p>
+<p>程序的语句</p>
+<p>程序的功能由每一条语句来实现</p>
+<p>每一条语句后面要加；</p>
+<p>语句组成结构</p>
+<p>顺序结构  从上到下</p>
+<p>语句1；</p>
+<p>语句2；</p>
+<p>语句3；</p>
+<p>循环结构  满足循环条件，反复执行一组语句</p>
+<p>while（条件表达式）</p>
+<p>{</p>
+<p>语句1；</p>
+<p>语句2；</p>
+<p>语句3；</p>
+<p>}</p>
+<p>for(条件表达式)</p>
+<p>{</p>
+<p>语句1；</p>
+<p>语句2；</p>
+<p>语句3；</p>
+<p>}</p>
+<p>do</p>
+<p>{</p>
+<p>语句1；</p>
+<p>语句2；</p>
+<p>语句3；</p>
+<p>}while（条件表达式）</p>
+<p>分支结构  if语句等，满足条件1执行什么，满足条件2执行什么</p>
+<p>if（条件表达式）</p>
+<p>{</p>
+<p>语句1；</p>
+<p>语句2；</p>
+<p>语句3；</p>
+<p>}</p>
+<p>else</p>
+<p>{</p>
+<p>语句1；</p>
+<p>语句2；</p>
+<p>}</p>
+<p>定义语句</p>
+<p>int i&#x3D;9;</p>
+<p>表达式语句</p>
+<p>i++;</p>
+<p>i+1;  </p>
+<p>5;</p>
+<p>i;</p>
+<p>后三行无意义，但是不会i本身的值</p>
+<p>赋值语句</p>
+<p>a&#x3D;8;</p>
+<p>函数调用语句</p>
+<p>#include&lt;stdio.h&gt;  #include&lt;stdlib.h&gt;   #include&lt;time.h&gt;</p>
+<p>rand()  srand((unsigned int)time(0))</p>
+<p>以上示例，都是函数调用语句</p>
+<p>#include&lt;stdlib.h&gt;</p>
+<p>#include&lt;stdio.h&gt;</p>
+<p>#include&lt;time.h&gt;</p>
+<p>int main()</p>
+<p>{</p>
+<p>    srand((unsigned int)time(0));</p>
+<p>    for(int i&#x3D;0;i&lt;&#x3D;10;i++)</p>
+<p>    {</p>
+<p>        printf(“%d “,rand()%100);</p>
+<p>    }</p>
+<p>    printf(“\n”);</p>
+<p>    return 0;</p>
+<p>}</p>
+<p>上面代码，是为了生成一组随机数</p>
+<p>调用rand()函数生成一组随机数，这个函数包括在#include&lt;stdlib.h&gt;这个头文件，所以也要调用这个头文件，我们要求每次生成的随机数不同，所以我们加了这一行：srand((unsigned int)time(0))，意思是时间不同，那么输出的每一组随机数也不同</p>
+<p>详细讲一讲这一行srand((unsigned int)time(0))</p>
+<p>srand叫做播种子，如果没有这一行，说明每次播的种子是一样的，那么我们每次生成的随机数也是相同的。srand()给rand()设置随机种子，用当前的时间做种子，因为时间是不一样的，所以每次播的种子不同，生成的随机数也就不同</p>
+<p>srand()只调用一次，在循环外面</p>
+<p>if语句  可以嵌套</p>
+<p>1.if（条件表达式）</p>
+<p>{</p>
+<p>}</p>
+<p>2.if（条件表达式）</p>
+<p>{</p>
+<p>}</p>
+<p>else</p>
+<p>{</p>
+<p>}</p>
+<p>3.if（条件表达式）</p>
+<p>{</p>
+<p>}</p>
+<p>else if（条件表达式）   注意：可以有多个</p>
+<p>{</p>
+<p>}</p>
+<p>else（可省略）</p>
+<p>{</p>
+<p>}</p>
+<p>如果if…else语句里面只有一句话，那么就可以去掉大括号</p>
+<p>如果有多条语句，必须加大括号，如果不加的话，可能会造成if…else截断，导致else找不到匹配的if，出现问题</p>
+<p>if语句，如果执行了里面的一个分支，那么剩下的分支就不会执行了</p>
+<p>#include&lt;stdio.h&gt;</p>
+<p>int main()</p>
+<p>{</p>
+<p>    char m;</p>
+<p>    printf(“请输入一个字符：”);</p>
+<p>    scanf(“%c”,&amp;m);</p>
+<p>    if(m&gt;&#x3D;’A’&amp;&amp;m&lt;&#x3D;’Z’)</p>
+<p>    {</p>
+<p>        printf(“%c”,m+’a’-‘A’);</p>
+<p>    }</p>
+<p>    else if(m&gt;&#x3D;’a’&amp;&amp;m&lt;&#x3D;’z’)</p>
+<p>    {</p>
+<p>        printf(“%c”,m);</p>
+<p>    }</p>
+<p>    else</p>
+<p>    {</p>
+<p>        printf(“%c”,m);</p>
+<p>    }</p>
+<p>    return 0;</p>
+<p>}</p>
+<p>示例代码是把大写字母转化成小写字母，如果输入的就是小写字母或者其他数字等字符，那么照常打印，注意看if语句是怎么写的</p>
+<p>注意 scanf里面千万不要写\n</p>
+<p>switch也是一种分支语句</p>
+<p>switch（x）语句</p>
+<p>X只能放int  short  long  char 也就是整数类型，不能为指针、浮点数</p>
+<p>这个是判断这个数与某个数相同的话，执行什么语句</p>
+<p>If语句是判断这个数在某个范围的话，可以执行什么语句</p>
+<p>case x：（有冒号）</p>
+<p>执行语句 一般来说 后面还要有break语句</p>
+<p>default:</p>
+<p>如果前面的情况都匹配不上，那么就执行default语句，最后也一定要写break</p>
+<p>#include&lt;stdio.h&gt;</p>
+<p>int main()</p>
+<p>{</p>
+<p>    char grade;</p>
+<p>    printf(“请输入你的等级：”);</p>
+<p>    scanf(“%c”,&amp;grade);</p>
+<p>    switch(grade)</p>
+<p>    {</p>
+<p>        case ‘A’:</p>
+<p>          printf(“你的成绩范围为90-100”);</p>
+<p>          break;</p>
+<p>        case ‘B’:</p>
+<p>          printf(“你的成绩范围为80-90”);</p>
+<p>          break;</p>
+<p>        case ‘C’:</p>
+<p>          printf(“你的成绩范围为70-80”);</p>
+<p>          break;</p>
+<p>        case ‘D’:</p>
+<p>          printf(“你的成绩范围为60-70”);</p>
+<p>          break;</p>
+<p>        default:</p>
+<p>          printf(“你的成绩低于60分”);</p>
+<p>          break;</p>
+<p>    }</p>
+<p>    return 0;</p>
+<p>}</p>
+<p>上述代码的作用是根据输入的等级判断成绩范围</p>
+<p>首先我们要注意用switch语句的类型，不是所有类型都可以用switch语句的</p>
+<p>Switch语句可以和if语句相互转换</p>
+<p>Switch（x） 括号和x一定要记得写</p>
+<p>case 后面可以跟字符（要带引号），也可以跟数字，最后一定要有冒号，输入完语句，还要输入break</p>
+<p>我第一次写遇到的问题：1.switch（x）没有写括号和x  2.case后面我输入的A不是‘A’，导致出错</p>
+<p>控制语句之循环语句</p>
+<p>for循环</p>
+<p>for（表达式1；条件表达式；表达式2）</p>
+<p>{</p>
+<p>循环体；</p>
+<p>}</p>
+<p>表达式1：参数初始化表达式</p>
+<p>条件表达式：判断，看是继续循环，还是退出循环</p>
+<p>表达式2：更新循环变量表达式  加或减</p>
+<p>括号里面的内容可以缺少，但是符号；不能缺  for（；；）</p>
+<p>while循环</p>
+<p>while（条件表达式）</p>
+<p>{</p>
+<p>循环体；</p>
+<p>}</p>
+<p>do-while 循环</p>
+<p>do</p>
+<p>{</p>
+<p>循环体；</p>
+<p>}while（条件表达式）；</p>
+<p>#include&lt;stdio.h&gt;</p>
+<p>int main()</p>
+<p>{</p>
+<p>    for(int i&#x3D;0,j&#x3D;10;i&lt;10&amp;&amp;j&gt;5;i++,j–)</p>
+<p>    {</p>
+<p>        printf(“i&#x3D;%d,j&#x3D;%d\n”,i,j);</p>
+<p>    }</p>
+<p>    return 0;</p>
+<p>}</p>
+<p>上面的代码是for循环，有两个变量，表达式里面，如果有两个变量，那么条件表达式如果有任何一个不符合条件表达式，那么就跳出循环了</p>
+<p>do while 与while的区别</p>
+<p>do while 语句最后while那里有；，所以可以看成一条语句</p>
+<p>但是while没有</p>
+<p>do while 是先执行，然后再判断，所以无论最先开始定义的那个变量的数值符不符合while里面的条件，他都会先执行一遍</p>
+<p>但是while循环式先判断再执行</p>
+<p>控制语句之转向语句</p>
+<p>goto语句：从一个地方调到另外一个地方</p>
+<p>goto后面跟标号</p>
+<p>我们写的时候是这样的</p>
+<p>语句1；</p>
+<p>语句2；</p>
+<p>If（语句）</p>
+<p>Lamble L1；</p>
+<p>语句3；</p>
+<p>语句4；</p>
+<p>语句5；</p>
+<p>语句6；</p>
+<p>语句7；</p>
+<p>L1；</p>
+<p>语句8；</p>
+<p>语句9；</p>
+<p>goto后面有个标签，goto语句会从一个地方跳到另外一个地方，那么现在有if语句，先判断，如果符合条件，goto语句，就会根据标签跳到语句7，中间的哪些语句全部跳过；如果不符合条件，那么不会跳过</p>
+<p>就像这个，如果条件符合，goto语句发挥作用，跳到L1标号；条件不符合，就不跳。</p>
+<p>goto L2不用判断，直接跳到L2标号那里</p>
+<p>中间的内容直接跳过不执行</p>
+<p>goto语句使用次数太多，那么我们的代码一会运行这里，一会运行那里，太乱了</p>
+<p>少用goto，不建议用goto</p>
+<p>但是goto语句，有用处：</p>
+<p>1.如果我们分配内存，第一块内存，分配成功，分配第二块内存，分配失败，那么我们要结束语句时，会忘记释放分配好的内存，导致数据泄漏，goto会把需要分配的内存集中分配</p>
+<p>2.可以跳出多重循环，如图，直接跳出</p>
+<p>循环中的转向语句</p>
+<p>break；</p>
+<p>continue；</p>
+<p>return；</p>
+<p>break语句</p>
+<p>如果我们在执行语句的时候，当我们想执行到某一个值的事我就想退出，那么我们可以用break语句，当我们执行break语句的时候，我们break后面的语句都不会执行，并且跳出循环。</p>
+<p>例子：打印i的值，当i&#x3D;8时，跳出循环，不打印出来8</p>
+<p>#include&lt;stdio.h&gt;</p>
+<p>int main()</p>
+<p>{</p>
+<p>    for(int i&#x3D;0;i&lt;10;i++)</p>
+<p>    {</p>
+<p>        if(i&#x3D;&#x3D;8)</p>
+<p>        {</p>
+<p>            break;</p>
+<p>        }</p>
+<p>        printf(“i&#x3D;%d\n”,i);</p>
+<p>    }</p>
+<p>    return 0;</p>
+<p>}</p>
+<p>输出为i&#x3D;0</p>
+<p>i&#x3D;1</p>
+<p>i&#x3D;2</p>
+<p>i&#x3D;3</p>
+<p>i&#x3D;4</p>
+<p>i&#x3D;5</p>
+<p>i&#x3D;6</p>
+<p>i&#x3D;7</p>
+<p>上面的代码，就是当我们执行到i&#x3D;8时，break，下面的在循环中的代码不会执行，并且跳出当前循环，但是函数内的语句还会继续执行</p>
+<p>return语句；</p>
+<p>如果把break换成return -1（return），下面的在循环中的代码不会执行，并且跳出循环，并且函数内的语句也不会继续执行，就是直接跳出了整个程序</p>
+<p>如果我们的main要求有返回值，那么我们就return 0</p>
+<p>如果没有返回值，我们就 return</p>
+<p>Continue语句</p>
+<p>接下来，把break语句换成continue，当i&#x3D;&#x3D;8时，我们执行了continue，那么我们接下来的所有代码都不会执行，循环不会退出，接下来i++，i&#x3D;9，执行下一次新的循环</p>
+<p>Continue 忽略当前循环</p>
+<p>复合语句</p>
+<p>用{}括起来，循环体计算一个复合语句</p>
+<p>空语句</p>
+<p>什么都不做</p>
+<p>；   像这样，什么都没有，可以编译，什么用处都没有</p>
+<p>#include&lt;stdio.h&gt;</p>
+<p>int main()</p>
+<p>{</p>
+<p>    int num1,num2,e,s;</p>
+<p>    printf(“请输入两个数：”);</p>
+<p>    scanf(“%d %d”,&amp;num1,&amp;num2);</p>
+<p>    if(num1&gt;num2)</p>
+<p>    {</p>
+<p>        int c&#x3D;num1%num2;</p>
+<p>        if(c!&#x3D;0)</p>
+<p>        {</p>
+<p>            int d&#x3D;num2%c;</p>
+<p>            if(d!&#x3D;0)</p>
+<p>            {</p>
+<p>                e&#x3D;c%d;</p>
+<p>              for(;e!&#x3D;0;)</p>
+<p>              {</p>
+<p>                c&#x3D;d;</p>
+<p>                d&#x3D;e;</p>
+<p>                e&#x3D;c%d;</p>
+<p>              }</p>
+<p>              printf(“%d和%d的最大公约数为%d”,num1,num2,d);</p>
+<p>            }</p>
+<p>            else</p>
+<p>            {</p>
+<p>                printf(“%d和%d的最大公约数为%d”,num1,num2,c);</p>
+<p>            }</p>
+<p>        }</p>
+<p>        else</p>
+<p>        {</p>
+<p>            printf(“%d和%d的最大公约数为%d”,num1,num2,num2);</p>
+<p>        }</p>
+<p>        </p>
+<p>    }</p>
+<p>    else</p>
+<p>    {</p>
+<p>        int m&#x3D;num2%num1;</p>
+<p>        if(m!&#x3D;0)</p>
+<p>        {</p>
+<p>            int n&#x3D;num1%m;</p>
+<p>            if(n!&#x3D;0)</p>
+<p>            {</p>
+<p>               s&#x3D;m%n; </p>
+<p>            </p>
+<p>             for(;s!&#x3D;0;)</p>
+<p>             {</p>
+<p>                m&#x3D;n;</p>
+<p>                n&#x3D;s;</p>
+<p>                s&#x3D;m%n;</p>
+<p>             }</p>
+<p>             printf(“%d和%d的最大公约数为%d”,num1,num2,n);</p>
+<p>            }</p>
+<p>            else</p>
+<p>            {</p>
+<p>                printf(“%d和%d的最大公约数为%d”,num1,num2,m);</p>
+<p>            }</p>
+<p>        }</p>
+<p>        else</p>
+<p>        {</p>
+<p>            printf(“%d和%d的最大公约数为%d”,num1,num2,num1);</p>
+<p>        }</p>
+<p>    }</p>
+<p>}</p>
+<p>自己写的，可能比较冗长复杂，但是结果是对的，但是这个只适合输入的两个数只是正数</p>
+
+    </div>
+
+    
+    
+    
+
+      <footer class="post-footer">
+
+        
+
+
+        
+    <div class="post-nav">
+      <div class="post-nav-item">
+    <a href="/2026/12/13/c-study/" rel="prev" title="c_study">
+      <i class="fa fa-chevron-left"></i> c_study
+    </a></div>
+      <div class="post-nav-item"></div>
+    </div>
+      </footer>
+    
+  </article>
+  
+  
+  
+
+
+
+          </div>
+          
+
+<script>
+  window.addEventListener('tabs:register', () => {
+    let { activeClass } = CONFIG.comments;
+    if (CONFIG.comments.storage) {
+      activeClass = localStorage.getItem('comments_active') || activeClass;
+    }
+    if (activeClass) {
+      let activeTab = document.querySelector(`a[href="#comment-${activeClass}"]`);
+      if (activeTab) {
+        activeTab.click();
+      }
+    }
+  });
+  if (CONFIG.comments.storage) {
+    window.addEventListener('tabs:click', event => {
+      if (!event.target.matches('.tabs-comment .tab-content .tab-pane')) return;
+      let commentClass = event.target.classList[1];
+      localStorage.setItem('comments_active', commentClass);
+    });
+  }
+</script>
+
+        </div>
+          
+  
+  <div class="toggle sidebar-toggle">
+    <span class="toggle-line toggle-line-first"></span>
+    <span class="toggle-line toggle-line-middle"></span>
+    <span class="toggle-line toggle-line-last"></span>
+  </div>
+
+  <aside class="sidebar">
+    <div class="sidebar-inner">
+
+      <ul class="sidebar-nav motion-element">
+        <li class="sidebar-nav-toc">
+          文章目录
+        </li>
+        <li class="sidebar-nav-overview">
+          站点概览
+        </li>
+      </ul>
+
+      <!--noindex-->
+      <div class="post-toc-wrap sidebar-panel">
+      </div>
+      <!--/noindex-->
+
+      <div class="site-overview-wrap sidebar-panel">
+        <div class="site-author motion-element" itemprop="author" itemscope itemtype="http://schema.org/Person">
+  <p class="site-author-name" itemprop="name">yy-cfvgbhijnmkj</p>
+  <div class="site-description" itemprop="description"></div>
+</div>
+<div class="site-state-wrap motion-element">
+  <nav class="site-state">
+      <div class="site-state-item site-state-posts">
+          <a href="/archives/">
+        
+          <span class="site-state-item-count">17</span>
+          <span class="site-state-item-name">日志</span>
+        </a>
+      </div>
+  </nav>
+</div>
+
+
+
+      </div>
+
+    </div>
+  </aside>
+  <div id="sidebar-dimmer"></div>
+
+
+      </div>
+    </main>
+
+    <footer class="footer">
+      <div class="footer-inner">
+        
+
+        
+
+<div class="copyright">
+  
+  &copy; 
+  <span itemprop="copyrightYear">2026</span>
+  <span class="with-love">
+    <i class="fa fa-heart"></i>
+  </span>
+  <span class="author" itemprop="copyrightHolder">yy-cfvgbhijnmkj</span>
+</div>
+  <div class="powered-by">由 <a href="https://hexo.io/" class="theme-link" rel="noopener" target="_blank">Hexo</a> & <a href="https://muse.theme-next.org/" class="theme-link" rel="noopener" target="_blank">NexT.Muse</a> 强力驱动
+  </div>
+
+        
+
+
+
+
+
+
+
+
+      </div>
+    </footer>
+  </div>
+
+  
+  <script src="/lib/anime.min.js"></script>
+  <script src="/lib/velocity/velocity.min.js"></script>
+  <script src="/lib/velocity/velocity.ui.min.js"></script>
+
+<script src="/js/utils.js"></script>
+
+<script src="/js/motion.js"></script>
+
+
+<script src="/js/schemes/muse.js"></script>
+
+
+<script src="/js/next-boot.js"></script>
+
+
+
+
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+
+  
+
+</body>
+</html>

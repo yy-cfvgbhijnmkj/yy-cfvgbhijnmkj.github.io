@@ -145,6 +145,121 @@
   
   
   <article itemscope itemtype="http://schema.org/Article" class="post-block" lang="zh-CN">
+    <link itemprop="mainEntityOfPage" href="https://yy-cfvgbhijnmkj.github.io/2026/12/01/python-study1/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/avatar.gif">
+      <meta itemprop="name" content="yy-cfvgbhijnmkj">
+      <meta itemprop="description" content="">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="我的学习博客">
+    </span>
+      <header class="post-header">
+        <h2 class="post-title" itemprop="name headline">
+          
+            <a href="/2026/12/01/python-study1/" class="post-title-link" itemprop="url">python_study1</a>
+        </h2>
+
+        <div class="post-meta">
+            <span class="post-meta-item">
+              <span class="post-meta-item-icon">
+                <i class="far fa-calendar"></i>
+              </span>
+              <span class="post-meta-item-text">发表于</span>
+              
+
+              <time title="创建时间：2026-12-01 09:58:17 / 修改时间：10:00:00" itemprop="dateCreated datePublished" datetime="2026-12-01T09:58:17+08:00">2026-12-01</time>
+            </span>
+
+          
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody">
+
+      
+          <p>Os</p>
+<p>首先要 import os</p>
+<p>os.getcwd（）   查看当前工作目录</p>
+<p>os.chdir(path)  把当前在的这个文件切换到你想要去的工作目录</p>
+<p>os.listdir()   查看当前工作目录的文件  以list的形式输出</p>
+<p>os.mkdir()  建一个新的文件夹 如果这个文件夹已经存在 那么就会报错</p>
+<p>os.rmdir()  删除我自己建的文件夹 这个文件夹必须要是空的  如果不是就会报错</p>
+<p>os.remove()   删除文件  如果文件不存在 那么会报错</p>
+<p>os.rename(‘旧名字’，’旧名字’)   改名字</p>
+<p>os.getenv()    这是干嘛的</p>
+<p>os.syetem(command)  我的pycharm无法用</p>
+<p>os.access(path,os.F_OK | os.R_OK | os.W_OK | os.X_OK )</p>
+<p>os.access() 判断的是运行这个 Python 进程的用户权限，不是文件所有者权限</p>
+<p>F_OK 这个文件是不是存在 W_OK 这个文件是不是可写 R_OK 这个文件是不是可读</p>
+<p>X_OK 这个文件是不是可运行</p>
+<p>返回值是True or False</p>
+<p>import os</p>
+<p>import stat</p>
+<p>os.chmod(“hello.txt”,stat.S_IREAD)</p>
+<p>只能读 不能修改</p>
+<p>Windows系统没有os.chchflags()函数</p>
+<p>os.chmod(path,stat.S_IWRITE)</p>
+<p>恢复可修改状态</p>
+<p>我要运行上面两个代码的时候 确保我上面的代码没有说要打开这个文件</p>
+<p>练习</p>
+<ol>
+<li><p>[[1,2]]   [1,2]</p>
+</li>
+<li><p>0,1,2,3   [] 因为g 是一个生成器 list.append(list(g)) 已经把生成器里面的元素全部取走了 到后面就没有元素了</p>
+</li>
+<li><p>mat &#x3D; [[10,20],[30,40],[50,60]]</p>
+<p>mat1 &#x3D;[[row[i] for row in mat]for i in range(2)]</p>
+</li>
+</ol>
+<p>  print(mat1)</p>
+<ol start="4">
+<li>d &#x3D; {“苹果”：12，“香蕉”：8，“葡萄”：15}</li>
+</ol>
+<p>for fruit,price in d.items():</p>
+<p>   print(repr(fruit).ljust(6),repr(price).rjust(4))</p>
+<p>   print(f”{fruit:&lt;6s} {price:4d}”</p>
+<p>   print(“{:&lt;6s} {:4d}”.format(fruit,price)</p>
+<p>   print(repr().ljust() %(苹果.12,香蕉.8,葡萄.15))</p>
+<ol start="5">
+<li><p>info &#x3D;{“name”: “小红”,”age”:17}</p>
+<p>print(“我叫{name:},今年{age:}”.format(**info))</p>
+</li>
+</ol>
+<p>6.hi</p>
+<p>  abc</p>
+<p>  hi\nabc</p>
+<p>7.a,b,c &#x3D;map(int,input(“请输入三个数字：”).split())</p>
+<p>   print(a,b,c)</p>
+<p>8.n&#x3D;66</p>
+<p>print(repr(n).rjust(5))</p>
+<p>print(f”{n:5d}”)</p>
+<p>print(“{:5d}”.format(n))</p>
+
+      
+    </div>
+
+    
+    
+    
+      <footer class="post-footer">
+        <div class="post-eof"></div>
+      </footer>
+  </article>
+  
+  
+  
+
+      
+  
+  
+  <article itemscope itemtype="http://schema.org/Article" class="post-block" lang="zh-CN">
     <link itemprop="mainEntityOfPage" href="https://yy-cfvgbhijnmkj.github.io/2026/11/30/python-study-1/">
 
     <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
@@ -2084,7 +2199,7 @@ def __next__(self):
       <div class="site-state-item site-state-posts">
           <a href="/archives/">
         
-          <span class="site-state-item-count">16</span>
+          <span class="site-state-item-count">17</span>
           <span class="site-state-item-name">日志</span>
         </a>
       </div>
