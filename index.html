@@ -145,6 +145,366 @@
   
   
   <article itemscope itemtype="http://schema.org/Article" class="post-block" lang="zh-CN">
+    <link itemprop="mainEntityOfPage" href="https://yy-cfvgbhijnmkj.github.io/2026/12/17/c%E8%AF%AD%E8%A8%80%E5%BE%AA%E7%8E%AF%E7%BB%83%E4%B9%A0%E5%92%8C%E7%A8%8B%E5%BA%8F%E7%9A%84%E7%BC%96%E7%A0%81%E9%A3%8E%E6%A0%BC/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/avatar.gif">
+      <meta itemprop="name" content="yy-cfvgbhijnmkj">
+      <meta itemprop="description" content="">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="我的学习博客">
+    </span>
+      <header class="post-header">
+        <h2 class="post-title" itemprop="name headline">
+          
+            <a href="/2026/12/17/c%E8%AF%AD%E8%A8%80%E5%BE%AA%E7%8E%AF%E7%BB%83%E4%B9%A0%E5%92%8C%E7%A8%8B%E5%BA%8F%E7%9A%84%E7%BC%96%E7%A0%81%E9%A3%8E%E6%A0%BC/" class="post-title-link" itemprop="url">c语言循环练习和程序的编码风格</a>
+        </h2>
+
+        <div class="post-meta">
+            <span class="post-meta-item">
+              <span class="post-meta-item-icon">
+                <i class="far fa-calendar"></i>
+              </span>
+              <span class="post-meta-item-text">发表于</span>
+              
+
+              <time title="创建时间：2026-12-17 09:15:17 / 修改时间：09:17:05" itemprop="dateCreated datePublished" datetime="2026-12-17T09:15:17+08:00">2026-12-17</time>
+            </span>
+
+          
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody">
+
+      
+          <p>c语言循环练习<br>练习</p>
+<p>第 1 题（if else + while + continue）</p>
+<p>输入 1～100 的整数，循环持续接收输入； 如果输入负数，直接跳过本次处理（continue）； 如果输入 0，结束循环； 统计所有大于 60 的数字一共有多少个，最后输出数量。</p>
+<p>代码如下</p>
+<p>#include&lt;stdio.h&gt;</p>
+<p>int main()</p>
+<p>{</p>
+<p>    int num,sum;</p>
+<p>    while(1)</p>
+<p>    {</p>
+<p>        printf(“请输入一个数字：”);</p>
+<p>        scanf(“%d”,&amp;num);</p>
+<p>        if(num&gt;0)</p>
+<p>        {</p>
+<p>            if(num&gt;60)</p>
+<p>            {</p>
+<p>                sum+&#x3D;1;</p>
+<p>            }</p>
+<p>        }</p>
+<p>        else if(num&#x3D;&#x3D;0)</p>
+<p>        {</p>
+<p>            break;</p>
+<p>        }</p>
+<p>        else</p>
+<p>        {</p>
+<p>            continue;</p>
+<p>        }</p>
+<p>    }</p>
+<p>    printf(“大于60的数有%d个”,sum);</p>
+<p>    return 0;</p>
+<p>}</p>
+<p>写这个代码的时候，我一开始把num大于0的情况放在了最后，代码跑不通，然后我重新调整顺序，就跑通了</p>
+<p>while(1) 这里是死循环，但是我的循环里面有当num&#x3D;&#x3D;0时，break，符合题目条件</p>
+<p>第 2 题（for + break）</p>
+<p>用 for 循环，从 1 开始依次输出； 一旦遇到能同时被 3 和 5 整除的数，打印这个数，然后 break 结束循环。</p>
+<p>#include&lt;stdio.h&gt;</p>
+<p>int main()</p>
+<p>{</p>
+<pre><code>for(int i=1;i&gt;0;i++)
+
+&#123;
+
+    if(i%3==0&amp;&amp;i%5==0)
+
+    &#123;
+
+        printf(&quot;i=%d\n&quot;,i);
+
+        break;
+
+    &#125;
+
+    printf(&quot;i=%d\n&quot;,i);
+
+&#125;
+
+return 0;
+</code></pre>
+<p>}</p>
+<p>第 3 题（switch + if else）</p>
+<p>输入一个 1～7 的数字，代表星期： 1 → 周一 …… 7 → 周日； 不在 1～7 范围内，输出 “输入错误”； 要求用 switch 写。</p>
+<p>#include&lt;stdio.h&gt;</p>
+<p>int main()</p>
+<p>{</p>
+<pre><code>int num;
+
+printf(&quot;请输入一个数字：&quot;);
+
+scanf(&quot;%d&quot;,&amp;num);
+
+switch(num)
+
+&#123;
+
+    case 1:
+
+    printf(&quot;星期一&quot;);
+
+    break;
+
+    case 2:
+
+    printf(&quot;星期二&quot;);
+
+    break;
+
+    case 3:
+
+    printf(&quot;星期三&quot;);
+
+    break;
+
+    case 4:
+
+    printf(&quot;星期四&quot;);
+
+    break;
+
+    case 5:
+
+    printf(&quot;星期五&quot;);
+
+    break;
+
+    case 6:
+
+    printf(&quot;星期六&quot;);
+
+    break;
+
+    case 7:
+
+    printf(&quot;星期天&quot;);
+
+    break;
+
+    default:
+
+    printf(&quot;输入错误&quot;);
+
+    break;
+
+&#125;
+
+return 0;
+</code></pre>
+<p>}</p>
+<p>第 4 题（while + if else + return）</p>
+<p>写一个函数，接收一个整数：</p>
+<p>如果是偶数，返回 1；</p>
+<p>如果是奇数，返回 0； 在 main 里面 while 循环反复输入数字，调用这个函数输出结果，输入 999 就 return 结束程序。</p>
+<p>#include&lt;stdio.h&gt;</p>
+<p>int lll(int x)</p>
+<p>{</p>
+<pre><code>if(x%2==0)
+
+&#123;
+
+    return 1;
+
+&#125;
+
+else
+
+&#123;
+
+    return 0;
+
+&#125;
+</code></pre>
+<p>}</p>
+<p>int main()</p>
+<p>{</p>
+<pre><code>int num;
+
+while(num!=999)
+
+&#123;
+
+printf(&quot;请输入一个整数：&quot;);
+
+scanf(&quot;%d&quot;,&amp;num);
+
+printf(&quot;%d\n&quot;,lll(num));
+
+&#125;
+</code></pre>
+<p>}</p>
+<p>这个是我第一次写的代码，可以跑通，但是好像存在问题</p>
+<p>第 5 题（综合）</p>
+<p>输出 1 到 50 之间所有不是 7 的倍数的数； 遇到 40 的时候，用 break 停止输出</p>
+<p>#include&lt;stdio.h&gt;</p>
+<p>int main()</p>
+<p>{</p>
+<pre><code>for(int i=1;i&lt;=50;i++)
+
+&#123;
+
+    if(i%7!=0)
+
+    &#123;
+
+        printf(&quot;i=%d\n&quot;,i);
+
+    &#125;
+
+    if(i==40)
+
+    &#123;
+
+        break;
+
+    &#125;
+
+&#125;
+
+return 0;
+</code></pre>
+<p>}</p>
+<p>程序的编码风格<br>1.注释</p>
+<p>当注释只有一行的时候 </p>
+<p>&#x2F;* xxxxxxxxxxx*&#x2F;</p>
+<p>&#x2F;&#x2F;xxxxxxxxxxxxx</p>
+<p>当注释是多行的时候</p>
+<p>&#x2F;**************</p>
+<p>Xxxxxxxxxxxxxxxx</p>
+<p>**************&#x2F;</p>
+<p>注释块 </p>
+<p>&#x2F;*</p>
+<ul>
+<li></li>
+<li></li>
+<li></li>
+<li></li>
+</ul>
+<p> *&#x2F;</p>
+<p>&#x2F;**************</p>
+<ul>
+<li></li>
+<li></li>
+<li></li>
+<li></li>
+<li></li>
+</ul>
+<p> *&#x2F;</p>
+<p>当我们要给一个完成的函数或者循环注释的时候：</p>
+<p>int  main（）</p>
+<p>{</p>
+<p>xxxxxxx</p>
+<p>}&#x2F;<em>func</em>&#x2F;</p>
+<p>for()</p>
+<p>{</p>
+<p>xxxxxxx</p>
+<p>}&#x2F;<em>func</em>&#x2F;</p>
+<p>2.断行</p>
+<p>当一行代码过长的时候，我们就要学会断行</p>
+<p>断行的规则一般是在运算符截断，第二行要有缩进，也一般是四个空格</p>
+<p>还有当我们定义函数，括号里面要写参数时，参数过多时，我们也要断行</p>
+<p>3.每一行只写一条语句</p>
+<p>优点：利于我们单步调试</p>
+<p>4.分行定义变量</p>
+<p>5.空行分割代码块</p>
+<p>6.空格降低代码密度</p>
+<p>就是当我们写赋值语句，+-*&#x2F;%运算的时候，我们一般要有空格，来降低代码密度</p>
+<p>例如：int a&#x3D;9;  我们可以写成 int a &#x3D; 9；</p>
+<p>但是在for循环的扩膜里面，我们不需要写的那么分散，我们要写的紧凑一点</p>
+<p>7.大括号写法</p>
+<p>第一种写法</p>
+<p>for（）{</p>
+<p>xxxxx</p>
+<p>}</p>
+<p>第二种写法</p>
+<p>for（）</p>
+<p>{</p>
+<p>xxxxxxx</p>
+<p>}</p>
+<p>8.NULL,0,FALSE的比较写法</p>
+<p>#include&lt;stdio.h&gt;</p>
+<p>int main()</p>
+<p>{</p>
+<p>    char <em>p&#x3D;(char</em>)malloc(128);</p>
+<p>    if(p&#x3D;&#x3D;NULL)</p>
+<p>    {</p>
+<p>        return -1;</p>
+<p>    }</p>
+<p>    if(NULL&#x3D;&#x3D;p)</p>
+<p>    {</p>
+<p>        return -1;</p>
+<p>    }</p>
+<p>}</p>
+<p>#include&lt;stdio.h&gt;</p>
+<p>int main()</p>
+<p>{</p>
+<p>    int num;</p>
+<p>    while(1)</p>
+<p>    {</p>
+<p>        printf(“请输入一个数字：”);</p>
+<p>        scanf(“%d”,&amp;num);</p>
+<p>        if(num&#x3D;&#x3D;0)</p>
+<p>        {</p>
+<p>            break;</p>
+<p>        }</p>
+<p>    }</p>
+<p>    return 0;</p>
+<p>}</p>
+<p>#include&lt;stdio.h&gt;</p>
+<p>int main()</p>
+<p>{</p>
+<p>    int a &#x3D; 1;</p>
+<p>    int b &#x3D; 2;</p>
+<p>    if(a&amp;&amp;b)</p>
+<p>    {</p>
+<p>        printf(“两个数都是正数”);</p>
+<p>    }</p>
+<p>    else</p>
+<p>    {</p>
+<p>        printf(“两个数至少有一个数是0”);</p>
+<p>    }</p>
+<p>    return 0;</p>
+<p>}</p>
+<p>if()括号里面还可以写成 a&amp;&amp;b&#x3D;&#x3D;1   和a&amp;&amp;b意思一样，后者更加简单</p>
+<p>C语言里面1代表真，0代表假</p>
+
+      
+    </div>
+
+    
+    
+    
+      <footer class="post-footer">
+        <div class="post-eof"></div>
+      </footer>
+  </article>
+  
+  
+  
+
+      
+  
+  
+  <article itemscope itemtype="http://schema.org/Article" class="post-block" lang="zh-CN">
     <link itemprop="mainEntityOfPage" href="https://yy-cfvgbhijnmkj.github.io/2026/12/13/c-study5/">
 
     <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
@@ -170,7 +530,7 @@
               <span class="post-meta-item-text">发表于</span>
               
 
-              <time title="创建时间：2026-12-13 10:10:26 / 修改时间：10:12:32" itemprop="dateCreated datePublished" datetime="2026-12-13T10:10:26+08:00">2026-12-13</time>
+              <time title="创建时间：2026-12-13 10:10:26 / 修改时间：10:30:09" itemprop="dateCreated datePublished" datetime="2026-12-13T10:10:26+08:00">2026-12-13</time>
             </span>
 
           
@@ -640,6 +1000,7 @@
 <p>空语句</p>
 <p>什么都不做</p>
 <p>；   像这样，什么都没有，可以编译，什么用处都没有</p>
+<p><img src="/images/pic1.png" alt="图片说明"></p>
 <p>#include&lt;stdio.h&gt;</p>
 <p>int main()</p>
 <p>{</p>
@@ -2187,160 +2548,6 @@ else:
   
   
 
-      
-  
-  
-  <article itemscope itemtype="http://schema.org/Article" class="post-block" lang="zh-CN">
-    <link itemprop="mainEntityOfPage" href="https://yy-cfvgbhijnmkj.github.io/2026/12/01/linux-study/">
-
-    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
-      <meta itemprop="image" content="/images/avatar.gif">
-      <meta itemprop="name" content="yy-cfvgbhijnmkj">
-      <meta itemprop="description" content="">
-    </span>
-
-    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
-      <meta itemprop="name" content="我的学习博客">
-    </span>
-      <header class="post-header">
-        <h2 class="post-title" itemprop="name headline">
-          
-            <a href="/2026/12/01/linux-study/" class="post-title-link" itemprop="url">linux_study</a>
-        </h2>
-
-        <div class="post-meta">
-            <span class="post-meta-item">
-              <span class="post-meta-item-icon">
-                <i class="far fa-calendar"></i>
-              </span>
-              <span class="post-meta-item-text">发表于</span>
-              
-
-              <time title="创建时间：2026-12-01 21:22:51 / 修改时间：21:24:29" itemprop="dateCreated datePublished" datetime="2026-12-01T21:22:51+08:00">2026-12-01</time>
-            </span>
-
-          
-
-        </div>
-      </header>
-
-    
-    
-    
-    <div class="post-body" itemprop="articleBody">
-
-      
-          <p>Linux命令指令 </p>
-<p>whoami  就是看当前是谁  当前登陆的用户名</p>
-<p>pwd 看当前的工作路径</p>
-<p>查看当前运行的进程 ps aux</p>
-<p>终止进程 kill 进程id</p>
-<p>&#x2F; 是根目录 cd &#x2F; 查看根目录 我的linux系统进去在子目录home里面</p>
-<p>ls 是看我当前子目录里面的文件 子目录</p>
-<p>ls -l 查看详细信息</p>
-<p>ls -la 查看详细隐藏信息</p>
-<p>cd 文件夹&#x2F;目录 就能跳转到那相应的文件夹目录</p>
-<p>ip addr  ip a  ifconfig 查看网络配置信息</p>
-<p>测试虚拟机与主机的连通性   ping 我的ip  ping我的名字</p>
-<p>创建新目录  mkdir 目录的名字</p>
-<p>删除新目录  rmdir 目录的名字   rm -r 目录的名字</p>
-<p>切换目录 cd 新目录</p>
-<p>创建新的空的文件 touch 文件的名字</p>
-<p>删除文件 rm 文件</p>
-<p>通过名字在当前目录下查找新建文件  find . name “文件的名字”    . 当前文件夹目录</p>
-<p>find . name “*.txt”  这个是找以.txt结尾的文件</p>
-<p>cp 原来的文件 到的地方  复制文件或者目录到新的地方</p>
-<p>mv 旧的文件夹或文件 新的文件夹或文件 移动或重命名文件或目录</p>
-<p>cat 文件 连接和显示文件内容</p>
-<p>more 文件名字  less 文件名字 逐页看文件的内容</p>
-<p>head -n 想看前几行的的行数 文件名  查看文件前几行的内容</p>
-<p>tail -n 想看后面几行的行数 文件名    查看文件后几行的内容</p>
-<p>grep 你想搜的短语 词 文件名       在文件中搜索指定文本</p>
-<p>wget 资源的网络地址  从网络下载文件</p>
-<p>curl -0 资源的网络地址 从网络下载文件</p>
-<p>chmod 权限 文件名   修改文件权限</p>
-<p>所有者 (u)、所属组 (g)、其他用户 (o) 每一位 &#x3D; 4 (r 读) + 2 (w 写) + 1 (x 执行)</p>
-<p>r&#x3D;4，w&#x3D;2，x&#x3D;1</p>
-<p>0：无权限</p>
-<p>4：r</p>
-<p>5：r+x</p>
-<p>6：r+w</p>
-<p>7：r+w+x</p>
-<p>有所有者 (u)、所属组 (g)、其他用户 (o) 所以权限是三位数字</p>
-<p>chown：修改文件或目录的所有者</p>
-<p>tar [选项] 包名 源文件&#x2F;目录</p>
-<p>包名 &#x3D; 输出的那个文件名字 </p>
-<p>源文件 &#x2F; 目录 &#x3D; 你要塞进去的东西</p>
-<p>选项  -c：create，打包</p>
-<p>-x：extract，解压</p>
-<p>-f：指定包文件名（f 必须放最后！）</p>
-<p>-z：gzip 压缩（后缀 .tar.gz &#x2F; .tgz）</p>
-<p>-j：bzip2 压缩（后缀 .tar.bz2）</p>
-<p>-v：verbose，显示过程（看进度）</p>
-<p>-t：查看包里内容，不解压</p>
-<p>-C：解压到指定目录</p>
-<p>-zcvf  压缩打包看进度指定包文件名  打包 + gzip 压缩，后缀 .tar.gz</p>
-<p>-zxvf  压缩解压看进度指定包文件名  解压 tar.gz</p>
-<p>打包 tar 选项 解压或压缩完的文件名字 原来的文件</p>
-<p>打包完的文件名 一般以.tar 结尾</p>
-<p>解压 以.tar.gz 结尾</p>
-<p>-xvf  解除打包 看进程 指定包文件名  tar -xvf 文件名.tar</p>
-<p>df -h 显示磁盘空间的使用情况</p>
-<p>du -h 目录名  显示目录的使用情况</p>
-<p>top 显示系统资源的实时使用情况和进程信息</p>
-<p>ssh 远程连接</p>
-<p>scp：安全地将文件从本地复制到远程主机，或从远程主机复制到本地</p>
-<p>Find 在什么目录 -name “文件名字”</p>
-<p>find . -name “test.txt”  寻找test.txt文件 根据名字找</p>
-<p>-type f：f &#x3D; file，普通文件（txt、sh、tar、png 这些）</p>
-<p>-type d：d &#x3D; directory，目录 &#x2F; 文件夹</p>
-<p> . 当前目录 </p>
-<p>find . -name “*.txt” 寻找当前目录所有带有.txt 后缀的文件</p>
-<p>-i忽略大小写</p>
-<p>-n显示匹配行的行号</p>
-<p>-r递归搜索目录里所有文件</p>
-<p>-v反向匹配，输出不包含关键词的行</p>
-<p>-E使用扩展正则（支持 <code>、+</code>）-o只输出匹配到的内容，不输出整行</p>
-<p>grep -r “pattern” &#x2F;path&#x2F;to&#x2F;search</p>
-<p>.  直接输入一个. 代表在当前目录查找</p>
-<p>sed ‘s&#x2F;old_text&#x2F;new_text&#x2F;‘ file_name</p>
-<p>sed 流编辑器，用于文本处理和替换</p>
-<p>sed ‘s&#x2F;old_text&#x2F;new_text&#x2F;‘ file_name</p>
-<p>sudo -i 到root了  exit 退出</p>
-<p>就是会显示 但是不会保存</p>
-<p>awk ‘{print $1}’ file_name  # 提取文件中的第一列数据</p>
-<p>awk：用于文本处理和数据提取的文本处理工具</p>
-<p>ssh-keygen：生成SSH密钥对，用于身份验证远程服务器</p>
-<p>ssh-keygen -t rsa</p>
-<p>date  显示日期</p>
-<p>echo “字符串” 将文本输出到标准输出</p>
-<p>ln：创建硬链接 或符号链接</p>
-<p>ln source_file link_name  # 创建硬链接</p>
-<p>ln -s source_file link_name  # 创建符号链接</p>
-<p>uname -a 显示系统信息</p>
-<p>shutdown -h now  # 立即关闭系统</p>
-<p>reboot  # 重新启动系统</p>
-<p>curl：用于与网络资源进行交互，支持各种协议</p>
-<p>curl -X GET <a target="_blank" rel="noopener" href="http://example.com/">http://example.com</a></p>
-<p>zip archive.zip file1 file2  # 压缩文件   zip </p>
-<p>unzip archive.zip  # 解压ZIP文件</p>
-<p>chmod permissions file_name  # 修改文件权限</p>
-<p>chown owner:group file_name  # 修改文件所有者</p>
-
-      
-    </div>
-
-    
-    
-    
-      <footer class="post-footer">
-        <div class="post-eof"></div>
-      </footer>
-  </article>
-  
-  
-  
-
 
   
   <nav class="pagination">
@@ -2410,7 +2617,7 @@ else:
       <div class="site-state-item site-state-posts">
           <a href="/archives/">
         
-          <span class="site-state-item-count">17</span>
+          <span class="site-state-item-count">18</span>
           <span class="site-state-item-name">日志</span>
         </a>
       </div>
