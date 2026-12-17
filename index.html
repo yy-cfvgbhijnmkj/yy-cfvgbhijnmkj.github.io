@@ -145,6 +145,295 @@
   
   
   <article itemscope itemtype="http://schema.org/Article" class="post-block" lang="zh-CN">
+    <link itemprop="mainEntityOfPage" href="https://yy-cfvgbhijnmkj.github.io/2026/12/17/c-study-%E6%95%B0%E7%BB%84/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/avatar.gif">
+      <meta itemprop="name" content="yy-cfvgbhijnmkj">
+      <meta itemprop="description" content="">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="我的学习博客">
+    </span>
+      <header class="post-header">
+        <h2 class="post-title" itemprop="name headline">
+          
+            <a href="/2026/12/17/c-study-%E6%95%B0%E7%BB%84/" class="post-title-link" itemprop="url">c_study_数组</a>
+        </h2>
+
+        <div class="post-meta">
+            <span class="post-meta-item">
+              <span class="post-meta-item-icon">
+                <i class="far fa-calendar"></i>
+              </span>
+              <span class="post-meta-item-text">发表于</span>
+              
+
+              <time title="创建时间：2026-12-17 09:19:40 / 修改时间：09:26:51" itemprop="dateCreated datePublished" datetime="2026-12-17T09:19:40+08:00">2026-12-17</time>
+            </span>
+
+          
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody">
+
+      
+          <p>一维数组</p>
+<p>数组的特点：1.存放的数据类型相同，因为数据类型相同，所以每个数据占用的内存也相等</p>
+<p>2.数组的内存是连续的，是从低地址到高地址存放的；链表就不是连续的，它需要指针</p>
+<p>3.我们可以随机访问，通过下标来访问，n[i]，我们想要访问第几个值，我们就可以访问成功</p>
+<p>注意：数组的下标是从0开始的</p>
+<p>数组名代表内存的其实地址，所以我们之前学输入的时候，scanf后面要给变量取地址，但是数组不需要</p>
+<p>一个数组里面存放的元素的类型必须是相等的</p>
+<p>不同的数组里面各种存放的数据类型不同</p>
+<p>所以我们可以根据存放的元素的数据类型来分类：</p>
+<p>数值数组  字符数组  指针数组 结构数组</p>
+<p>我们也可以根据维度来分类：</p>
+<p>一维数组 二维数组 三维数组……</p>
+<p>数据类型 数组名[常量表达式]    例:int a[77]    int m[10]</p>
+<p>数据类型根据数组里面存放的数据类型来定</p>
+<p>数组名和我们之前学的命名规则是一样的，由数字，字母，下划线组成，不能让数字开头</p>
+<p>常量表达式是用来说数组长度，元素个数的  里面可以是一个数字：7 89  1000</p>
+<p>也可以是表达式 3+99   88+100 ，必须是应该常量</p>
+<p>拿一个数组来详细讲讲</p>
+<p>int n[5]   定义了一个整数数组，里面有5个元素，数组名是n</p>
+<p>n[0]    从上到下是从低地址到高地址</p>
+<p>n[1]</p>
+<p>n[2]</p>
+<p>n[3]</p>
+<p>n[4]</p>
+<p>再次注意，数组的下标是从0开始的</p>
+<p>不要写n[5]，这样会让数组溢出的，我们的编译器在编译的过程中不会报错说数组溢出，只有程序运行过程中才会报错，但是我们可以采取一些手段，让数组溢出可以下编译阶段报错。</p>
+<p>读数组里面的元素的值 n[i]   i&#x3D;0，1，2，3，4</p>
+<p>读数组里面的元素的地址 &amp;n[i]  i&#x3D;0,1,2,3,4</p>
+<p>比如，我们要访问第四个元素，n[3]，我们可以计算：n+3*4，求出来第四个元素的首地址来访问，n是数组的首地址，第四个元素前面有三个元素，每个元素占四个字节，这样我们就可以求出第四个元素的首地址，进行访问，这就是随机访问</p>
+<p>n+3*4&#x3D;n[3]</p>
+<p>随机访问的要求是：1.必须是连续的2.每个元素所占内存必须是等长的</p>
+<p>数组可以随机访问，链表不可以</p>
+<p>const用来修饰变量，表示这个变量的值不可以被修改</p>
+<p>宏定义</p>
+<p>数组里面的值可以改变</p>
+<p>如果有时候我们初始化的时候，我们不知道初始化成什么，我们可以初始化成0</p>
+<p>int a&#x3D;0;</p>
+<p>int a[10]&#x3D;{0};</p>
+<p>…… </p>
+<p>数组的初始化个数可以省略</p>
+<p>例如int a[]&#x3D;{1,2,3,4,5,6,7,8}</p>
+<p>根据数组里面有几个元素，初始化个数自动为几</p>
+<p>#include&lt;stdio.h&gt;</p>
+<p>int main()</p>
+<p>{</p>
+<p>    int a[10];</p>
+<p>    for(int i&#x3D;0;i&lt;10;i++)</p>
+<p>    {</p>
+<p>        printf(“请给数组输入值:”);</p>
+<p>        scanf(“%d”,&amp;a[i]);</p>
+<p>    }</p>
+<p>    for(int j&#x3D;0;j&lt;10;j++)</p>
+<p>    {</p>
+<p>        printf(“a[%d]&#x3D;%d\n”,j,a[j]);</p>
+<p>    }</p>
+<p>    return 0;</p>
+<p>}</p>
+<p>自己输入数组里面的值，并且遍历</p>
+<p>#include&lt;stdio.h&gt;</p>
+<p>void print_array(int a[],int len)</p>
+<p>{</p>
+<p>    for (int i&#x3D;0;i&lt;len;i++)</p>
+<p>    {</p>
+<p>        printf(“%d “,a[i]);</p>
+<p>    }</p>
+<p>    printf(“\n”);</p>
+<p>}</p>
+<p>int main()</p>
+<p>{</p>
+<p>    int a[10]&#x3D;{1,2,3,4,5,6,7,8,9,10};</p>
+<p>    print_array(a,10);</p>
+<p>    return 0;</p>
+<p>}</p>
+<p>调用函数来遍历数组</p>
+<p>第一个函数的位置可以和第二个函数的位置调换</p>
+<p>代码示例是print_array这个函数在前，main函数在后，main函数里面调用了这个函数</p>
+<p>调换位置，main函数要调用这个函数，但是这个函数写在main函数后面，我们在运行的过程中，遇到要调用的函数的名称，我们的编译器不认识，会报错，所以我们需要把void print_array(int a[],int len)，写在前面，为了让编译器认识。</p>
+<p>还有我们要调用这个函数，我们就一定要知道这个函数的数组名、数组的长度，但是有时候数组里面的元素太多了，我们数不过来，我们可以用sizeof(数组名)&#x2F;sizeof(数组名[0])来计算出数组里面元素的个数。</p>
+<p>宏定义</p>
+<p>#define ARRAYSIZE sizeof(数组名)&#x2F;sizeof(数组名[0])</p>
+<p>Printf(“size of a:%d”,ARRAYSIZE)   a是形参</p>
+<p>字符数组</p>
+<p>字符串后面还有一个看不见的’\0’</p>
+<p>char a1[]&#x3D;{‘h’,’e’,’l’,’l’,’o’,’ ’,’w’,’o’,’r’,’l’,’d’}  字符数组，长度为11  不是字符串，因为它的结尾不是’\0’</p>
+<p>char a2[]&#x3D;”hello world” </p>
+<p>char a3[]&#x3D;{‘h’,’e’,’l’,’l’,’o’,’ ‘,’w’,’o’,’r’,’l’,’d’,’\0’};    </p>
+<p>a3[]和a2[]相等，只不过一个是简写，一个是详细写法 </p>
+<p>字符串，也是字符数组，长度为12</p>
+<p>这就是字符数组和字符串的区别</p>
+<p>sizeof()函数是用来计算类型和数据的长度的</p>
+<p>strlen()函数是用来计算字符串中非’\0’的字符（空格也是非’\0’的字符）的长度的，注意，只能计算字符串，如果计算了字符数组，是非法的</p>
+<p>字符串的规定是后面又一个’\0’字符</p>
+<p>#include&lt;stdio.h&gt;</p>
+<p>#include&lt;string.h&gt;</p>
+<p>int main()</p>
+<p>{</p>
+<p>    char a[]&#x3D;{‘h’,’e’,’l’,’l’,’o’,’ ‘,’w’,’o’,’r’,’l’,’d’};</p>
+<p>    char b[]&#x3D;”hello world”;</p>
+<p>    printf(“%zu\n”,sizeof(a));</p>
+<p>    printf(“%zu\n”,sizeof(b));</p>
+<p>    printf(“%zu\n”,strlen(b));</p>
+<p>}</p>
+<p>形参和实参的区别</p>
+<p>形参是我们在定义一个函数时，往那个括号里面写的参数</p>
+<p>实参是我们调用这个函数时，在我们括号里面写的参数</p>
+<pre><code>实参	形参
+</code></pre>
+<p>时机	函数调用时	函数定义时</p>
+<p>作用	提供要传给函数的数据	接收传进来的数据</p>
+<p>生命周期	看它本身在哪定义	函数进入时创建，函数退出销毁</p>
+<p>#include&lt;stdio.h&gt;</p>
+<p>void add(int x,int y)  &#x2F;&#x2F;这里的x y是形参</p>
+<p>{</p>
+<p>    printf(“%d+%d&#x3D;%d”,x,y,x+y);</p>
+<p>}</p>
+<p>int main()</p>
+<p>{</p>
+<p>    add(8,6); 这里的8 6 是实参</p>
+<p>    return 0;</p>
+<p>}</p>
+<p>数值只能在初始化和定义的时候直接赋值；初始化结束之后就不可以直接赋值了，必须拷贝或单个元素赋值</p>
+<p>我理解的：</p>
+<p>int a[10]&#x3D;{1,2,3,4,5,6,7,8,9,10};   &#x2F;&#x2F;初始化的时候直接赋值</p>
+<p>int a[10];</p>
+<p>a&#x3D;{1,2,3,4,5,6,7,8,9,10};  &#x2F;&#x2F;这就是错误的</p>
+<p>单个元素赋值</p>
+<p>int a[10];</p>
+<p>for(int i&#x3D;0;i&lt;10;i++)</p>
+<p>{</p>
+<p>Printf(“请输入数组第%d个值：”，i）;</p>
+<p>Scanf（“%d”，&amp;a[i]）;</p>
+<p>}</p>
+<p>数组名是常量指针，一旦定义，就不可以修改</p>
+<p>#include&lt;stdio.h&gt;</p>
+<p>#include&lt;string.h&gt;</p>
+<p>int main()</p>
+<p>{</p>
+<p>    char a[100];</p>
+<p>    memcpy(a,”hello world”,strlen(“hello world”)+1);</p>
+<p>    printf(“%s”,a);</p>
+<p>    return 0;</p>
+<p>}</p>
+<p>这个是拷贝赋值</p>
+<p>memcpy(a,”hello world”,strlen(“hello world”)+1)</p>
+<p>二维数组</p>
+<p>类型说明符 数组名[常量表达式1][常量表达式2]</p>
+<p>常量表达式1 是指二维数组的行</p>
+<p>常量表达式2 是指二维数组的列</p>
+<p>例 int a[5][10]</p>
+<p>  0 1 2 3 4 5 6 7 8 9   一共10列</p>
+<p>0</p>
+<p>1</p>
+<p>2</p>
+<p>3</p>
+<p>4</p>
+<p>一共5行</p>
+<p>二维数组在内存空间是怎么样存储的呢？</p>
+<p>二维数组在一维内存中，是先放第一行，再放第二行，再放第n行</p>
+<p>是一行一行存放的</p>
+<p>例如 内存从低地址到高地址  a[0][0] a[0][1] a[0][2] a[0][3] a[0][4] a[0][5] a[0][6]……a[1][0] a[1][1] a[1][2]…..a[2][0] a[2][1] a[2][2]……a[3][0] a[3][1] a[3][2]……a[4][0] a[4][1] a[4][2]……a[4][9]  是这样存放的</p>
+<p>我们二维数组初始化的时候，是按行初始化的，一行一行的</p>
+
+'''
+int a[3][3]={{1,2,3},{4,5,6},{7,8,9}};
+'''
+
+<p>这样初始化的</p>
+<p>我们遍历数组的时候，也可以先行后列遍历，也可以先列后行的遍历</p>
+<p>先行后列遍历的效率高</p>
+<p>如果外面的那个循环是行，那么就是先行后列</p>
+<p>如果外面的那个循环是列，那么就是先列后行</p>
+<p>数组注意事项</p>
+<p>数组首地址的一些注意事项</p>
+<p>我们在之前知道数组名就是数组的首地址，不用取地址，那如果我们就要取地址，那么它的结果和类型和不取地址时有什么相同和不同呢？</p>
+<p>例如 a[8]</p>
+<p>一维数组的首地址a 类型是*int  指向元素，是第一个元素a[0]  长度：占4个字节</p>
+<p>对a取地址： &amp;a  类型是int(*a)[8]  含有8个元素的一维数组的指针类型  指向整个数组</p>
+<p>长度：占32个字节</p>
+<p>但是 a的结果&#x3D;&amp;a的结果 但是类型不同</p>
+<p>b[5][6]</p>
+<p>二维数组的首地址是b 类型是int(*b)[6] 含有6个元素的一维数组的指针类型 指向的是二维数组中的1行  长度：占24个字节</p>
+<p>&amp;b  类型是 int(*b)[5][6] 含有五行六列的二维数组的指针类型 指向二维数组 长度：占120个字节</p>
+<p>同样，b和&amp;b的值是相同的，但是类型不同</p>
+<p>类型不一样，内存的长度不一样</p>
+<p>指针的计算</p>
+<p>a[8]  假设他的首地址是100</p>
+<p>a+1 这个1指的不是一个字节，是a的内存长度 a的长度是4   a+1&#x3D;100+4&#x3D;104</p>
+<p>&amp;a+1 这个1指的是&amp;a的内存长度，&amp;a的长度是32  &amp;a+1&#x3D;132</p>
+<p>b[5][6]  假设它的首地址是200</p>
+<p>b+1   这个1是b类型的内存长度 b的长度是24  b+1&#x3D;200+24&#x3D;224</p>
+<p>&amp;b+1  这个1是&amp;b的内存长度  &amp;b的长度是120  &amp;b+1&#x3D;200+120&#x3D;320</p>
+<p>    int a[5]&#x3D;{1,2,3,4,5};</p>
+<p>    int *ptr1&#x3D;(int *)(&amp;a+1);</p>
+<p>    int *ptr2&#x3D;(int *)((int)a+1);</p>
+<p>    printf(“%x %x”,ptr1[-1],*ptr2);</p>
+<p> int *ptr1&#x3D;(int *)(&amp;a+1);  这一行的结果是首地址+20个字节</p>
+<p>int *ptr2&#x3D;(int <em>)((int)a+1); 这一行的结果是强制把a转化成整数类型，再+1，再转化成int</em>类型，+1是加一个字节，意思是在首地址的基础上加1个字节</p>
+<p>prt1[-1]的意思是 *(prt1-1) ,prt1的基础上减去4个字节  指向的那个位置是低地址</p>
+<p>数组做参数传递给函数时，在函数内部退化成指针</p>
+<p>#include&lt;stdio.h&gt;</p>
+<p>void test_array(int a[],int len)&#x2F;&#x2F;数组做参数  形参</p>
+<p>{</p>
+<p>    printf(“sizeof(a) in func :%d\n”,sizeof(a));&#x2F;&#x2F;退化成指针，算的是指针的长度 sizeof(a)这里的a不是数组，可遍历数组  #8</p>
+<p>}</p>
+<p>int main(void)</p>
+<p>{</p>
+<p>    int a[8]&#x3D;{1,2,3,4,5.6,7,8};</p>
+<p>    printf(“%d\n”,sizeof(a));&#x2F;&#x2F;数组是实参，我们计算出来的结果是数组真实的长度  #32</p>
+<p>    test_array(a[8],8); 实参</p>
+<p>    return 0;</p>
+<p>}</p>
+<p>注意：不要让数组溢出</p>
+<p>数组的应用</p>
+<p>1.斐波那契数列</p>
+<p>2.把一个字符串大小写转化</p>
+<p>3.在键盘上输入字符串，进行大小写的转化</p>
+<p>fgets(buf,sizeof(buf),stdin)</p>
+<p>4.求几同学的几门课的平均值</p>
+<p>5.数组中数的最大值</p>
+<p>max需要不断的更新  先定义max&#x3D;a[0]</p>
+<p>6.与计算机石头剪刀布</p>
+<p>需要用到生成随机数</p>
+<p>#include&lt;stdlio.h&gt;</p>
+<p>#include&lt;time.h&gt;</p>
+<p>srand((unsigned int)time(0))</p>
+<p>rand()</p>
+<p>7.冒泡数列（排序 从小到大）</p>
+<p>嵌套循环sizeof(a)-1     sizeof(a)-1-i</p>
+<p>8.找第二大的数，第二小的数</p>
+<p>我的方法是先排序（冒泡数列）  然后随机取值</p>
+<p>代码在桌面文件夹</p>
+
+      
+    </div>
+
+    
+    
+    
+      <footer class="post-footer">
+        <div class="post-eof"></div>
+      </footer>
+  </article>
+  
+  
+  
+
+      
+  
+  
+  <article itemscope itemtype="http://schema.org/Article" class="post-block" lang="zh-CN">
     <link itemprop="mainEntityOfPage" href="https://yy-cfvgbhijnmkj.github.io/2026/12/17/c%E8%AF%AD%E8%A8%80%E5%BE%AA%E7%8E%AF%E7%BB%83%E4%B9%A0%E5%92%8C%E7%A8%8B%E5%BA%8F%E7%9A%84%E7%BC%96%E7%A0%81%E9%A3%8E%E6%A0%BC/">
 
     <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
@@ -2359,195 +2648,6 @@ def foo(self):
   
   
 
-      
-  
-  
-  <article itemscope itemtype="http://schema.org/Article" class="post-block" lang="zh-CN">
-    <link itemprop="mainEntityOfPage" href="https://yy-cfvgbhijnmkj.github.io/2026/12/02/python-study-12-1/">
-
-    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
-      <meta itemprop="image" content="/images/avatar.gif">
-      <meta itemprop="name" content="yy-cfvgbhijnmkj">
-      <meta itemprop="description" content="">
-    </span>
-
-    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
-      <meta itemprop="name" content="我的学习博客">
-    </span>
-      <header class="post-header">
-        <h2 class="post-title" itemprop="name headline">
-          
-            <a href="/2026/12/02/python-study-12-1/" class="post-title-link" itemprop="url">python_study_12_1</a>
-        </h2>
-
-        <div class="post-meta">
-            <span class="post-meta-item">
-              <span class="post-meta-item-icon">
-                <i class="far fa-calendar"></i>
-              </span>
-              <span class="post-meta-item-text">发表于</span>
-              
-
-              <time title="创建时间：2026-12-02 09:34:19 / 修改时间：09:35:08" itemprop="dateCreated datePublished" datetime="2026-12-02T09:34:19+08:00">2026-12-02</time>
-            </span>
-
-          
-
-        </div>
-      </header>
-
-    
-    
-    
-    <div class="post-body" itemprop="articleBody">
-
-      
-          <p>except：捕获异常 搭配 try 一起用： </p>
-<p>try &#x3D; 试一试运行代码（有可能出错） </p>
-<p>except &#x3D; 如果 try 里面出错了，就来执行 except 里面的代码</p>
-<p>while True:</p>
-<pre><code>try:
-
-    x = int(input(&quot;请输入一个数字：&quot;))
-
-    print(&quot;成功&quot;)
-
-    break
-
-except ValueError:捕获值错误（ValueError）
-
-    print(&quot;您输入的不是数字，请再次尝试输入！&quot;)
-</code></pre>
-<p>Try except 如果try语句执行成功 那么就忽略except语句</p>
-<p>如果没有执行成功 就执行except</p>
-<p>如果在执行 try 子句的过程中发生了异常，那么 try 子句余下的部分将被忽略。如果异常的类型和 except 之后的名称相符，那么对应的 except 子句将被执行。</p>
-<p>except + 异常名字 → 指定捕捉哪一类错误。</p>
-<p>RuntimeError：语法没错，运行时环境 &#x2F; 状态不对引发的错误</p>
-<p>IndexError索引越界    列表下标超出范围</p>
-<p>KeyError  键错误       字典没有这个</p>
-<p>SyntaxError语法错误 </p>
-<p>pickle.UnpicklingError   反序列化错误pickle   读取非转储、损坏文件pickle.load 读记事本写的普通文本（提示：非转储文件）</p>
-<p>OSErrow包括FileNotFoundError（文件不存在）PermissionError（权限不足）</p>
-<p>我理解的 try except</p>
-<p>try写在except前面 try里面有代码 可能是一行也可能是多行 如果执行try里面的代码时  出现了错误 那么我就执行except  except可能有许多条 一条一条执行 当执行到except时  有一条满足 那么就执行那条except下面的代码 比如print（）   如果except没有执行 那就说明那行就是正确的 然后就执行try里面的下一条</p>
-<p>try :</p>
-<pre><code>f = open(&quot;gsy.txt&quot;)
-
-s = f.readline()
-
-i= int(s.strip())
-</code></pre>
-<p>except OSError as err:</p>
-<pre><code>print(&quot;OS error: &#123;0&#125;&quot;.format(err))
-</code></pre>
-<p>except ValueError:</p>
-<pre><code>print(&quot;Could not convert data to an integer&quot;)
-</code></pre>
-<p>except:</p>
-<pre><code>print(&quot;Unexpected error:&quot;, sys.exc_info()[0])
-
-raise
-</code></pre>
-<p>try except 还可能有else   else需要放到except后面</p>
-<p>else 子句将在 try 子句没有发生任何异常的时候执行。</p>
-<p>就是我上面写的那一段话中 如果执行except 然后执行到最后 发现都是正确的  那么我可以添加一个else语句  让执行else 里面的语句</p>
-<p>for arg in sys.argv[1:]:</p>
-<pre><code>try:
-
-    f = open(arg, &#39;r&#39;)
-
-except IOError:
-
-    print(&#39;cannot open&#39;, arg)
-
-else:
-
-    print(arg, &#39;has&#39;, len(f.readlines()), &#39;lines&#39;)
-
-    f.close()
-</code></pre>
-<p>这个代码就是一起去运行多个文件（.txt）</p>
-<p>import sys</p>
-<p>print(“sys.argv全部内容：”, sys.argv)</p>
-<p>print(“sys.argv[1:]：”, sys.argv[1:])</p>
-<p>for arg in sys.argv[1:]:</p>
-<pre><code>try:
-
-    f = open(arg, &#39;r&#39;,encoding=&quot;utf-8&quot;)
-
-except IOError:
-
-    print(&#39;cannot open&#39;, arg)
-
-else:
-
-    print(arg, &#39;has&#39;, len(f.readlines()), &#39;lines&#39;)
-
-    f.close()
-</code></pre>
-<p>二进制模式 rb&#x2F;wb 不能写 encoding</p>
-<p>try finally 语句 finally 后面跟的语句就是无论我前面代码有没有异常 我都会执行的代码</p>
-<p>assert 条件 </p>
-<h1 id="或者带报错信息"><a href="#或者带报错信息" class="headerlink" title="或者带报错信息"></a>或者带报错信息</h1><p>assert 条件, “出错提示”</p>
-<p>def runoob():</p>
-<pre><code>assert 1&gt;9,&quot;错误,why&quot;       #如果没有后面的话就会报错 AssertionError=错误，why
-</code></pre>
-<p>try :</p>
-<pre><code>runoob()
-</code></pre>
-<p>except AssertionError as error:    这句话的意思是error&#x3D;AssertionError&#x3D;错误，why</p>
-<pre><code>print(error)   所以这句话会打印出来  错误，why
-</code></pre>
-<p>finally:</p>
-<pre><code>print(&quot;是的，这句话一定会执行&quot;)
-</code></pre>
-<p>这句话也会打印 因为finally语句 无论前面如何 最后一定会打印的</p>
-<p>常见的报错语句</p>
-<p>SyntaxError 语法错误</p>
-<p>ValueError  值错误</p>
-<p>TypeError 类型错误</p>
-<p>IndexError 索引越界</p>
-<p>KeyError 键不存在</p>
-<p>NameError 名字未定义</p>
-<p>ZeroDivisionError 除零错误</p>
-<p>FileNotFoundError 文件不存在</p>
-<p>PermissionError 权限不足</p>
-<p>OSError （FileNotFoundError  PermissionError） 操作系统相关错误（父类，上面两个都是它的子类）这个报错 说明他包括的两个中有一个错误</p>
-<p>AssertionError 断言错误</p>
-<p>RuntimeError 运行时错误</p>
-<p>UnicodeDecodeError 编码解码失败</p>
-<p>pickle.UnpicklingError pickle 反序列化失败</p>
-<p>AttributeError 属性不存在</p>
-<p>抛出异常</p>
-<p>语句  raise</p>
-<p>作用 手动主动去抛出异常 </p>
-<p>raise [Exception [, args [, traceback]]]</p>
-<p>Exception：异常类型（比如 ValueError、OSError）</p>
-<p>args：错误提示文字</p>
-<p>traceback：追踪信息（一般我们不用写）</p>
-<p>raise ValueError(“数字不能是负数”)</p>
-<p>运行后，直接产生 ValueError 错误</p>
-<p>raise ValueError(“数字不可以是负数”)</p>
-<p>ValueError: 数字不可以是负数</p>
-<p>assert：条件不满足才自动报错，用来检查条件</p>
-<p>raise：你想什么时候报错，就什么时候手动写代码抛出异常</p>
-<p>arrest 条件，语句   就是如果我前面的条件符合的话，就不用去执行后面的语句 如果我前面的语句不符合条件 我才会执行后面的语句</p>
-<p>但是 raise 语句是我什么时候想要去执行错误语句 我就什么时候去执行 </p>
-
-      
-    </div>
-
-    
-    
-    
-      <footer class="post-footer">
-        <div class="post-eof"></div>
-      </footer>
-  </article>
-  
-  
-  
-
 
   
   <nav class="pagination">
@@ -2617,7 +2717,7 @@ else:
       <div class="site-state-item site-state-posts">
           <a href="/archives/">
         
-          <span class="site-state-item-count">18</span>
+          <span class="site-state-item-count">19</span>
           <span class="site-state-item-name">日志</span>
         </a>
       </div>
