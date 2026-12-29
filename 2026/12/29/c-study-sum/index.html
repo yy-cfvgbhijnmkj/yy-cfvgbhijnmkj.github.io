@@ -1,0 +1,1223 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/><meta name="author" content="yy-cfvgbhijnmkj"/><meta name="copyright" content="yy-cfvgbhijnmkj"/><meta name="theme-color" content="#B19CD9"/><meta name="format-detection" content="telephone=no"/><meta name="keywords" content="Hexo Theme MEOW"/><meta name="mobile-web-app-capable" content="yes"/><meta name="apple-mobile-web-app-capable" content="yes"/><meta name="apple-touch-fullscreen" content="yes"/><meta name="application-name" content="c_study_sum | 我的学习博客"/><meta name="apple-mobile-web-app-title" content="c_study_sum | 我的学习博客"/><meta name="apple-mobile-web-app-status-bar-style" content="#B19CD9"/><link rel="canonical" href="https://yy-cfvgbhijnmkj.github.io/2026/12/29/c-study-sum/"/><meta name="description" content="函数函数 一组代码都是为了实现一个单一的功能，那么我们就叫这一组代码为函数 一个函数实现一种功能 函数的定义形式返回类型 函数名（参数列表） { 函数的实现语句； 函数的返回语句； } 参数列表里面要有 参数的类型 参数的变量名 调用者和被调用者 Main函数是调用者 其他函数是被调用者 如果函数放在main函数的后面，现在先声明，声明的时候可以不写形参 [gsy@localhost c_s...">
+<meta property="og:type" content="article">
+<meta property="og:title" content="c_study_sum | 我的学习博客">
+<meta property="og:url" content="https://yy-cfvgbhijnmkj.github.io/2026/12/29/c-study-sum/index.html">
+<meta property="og:site_name" content="我的学习博客">
+<meta property="og:description" content="函数函数 一组代码都是为了实现一个单一的功能，那么我们就叫这一组代码为函数 一个函数实现一种功能 函数的定义形式返回类型 函数名（参数列表） { 函数的实现语句； 函数的返回语句； } 参数列表里面要有 参数的类型 参数的变量名 调用者和被调用者 Main函数是调用者 其他函数是被调用者 如果函数放在main函数的后面，现在先声明，声明的时候可以不写形参 [gsy@localhost c_s...">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://yy-cfvgbhijnmkj.github.io/2026/12/29/c-study-sum/assets/images/Hexo-Theme-MEOW.png">
+<meta property="article:published_time" content="2026-12-29T02:32:54.000Z">
+<meta property="article:modified_time" content="2026-12-29T02:58:11.224Z">
+<meta property="article:author" content="yy-cfvgbhijnmkj">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://yy-cfvgbhijnmkj.github.io/2026/12/29/c-study-sum/assets/images/Hexo-Theme-MEOW.png"><meta name="robots" content="index,follow"/><meta name="googlebot" content="index,follow"/><meta name="revisit-after" content="1 days"/><title>c_study_sum | 我的学习博客</title><link rel="shortcut icon" href="/assets/images/Hexo-Theme-MEOW.ico"><link rel="preconnect" href="/assets"/><link rel="preconnect" href="assets"/>
+<link rel="stylesheet" href="/css/style.css">
+
+<link rel="stylesheet" href="/css/third-party/dist/APlayer.min.css">
+<link rel="prefetch" href="/"/><link rel="prefetch" href="/archives"/><link rel="prefetch" href="/tags"/><meta name="generator" content="Hexo 7.3.0"></head><body bg-style="none"><div class="post-progressbar-container"><div class="post-progressbar"></div></div><header><div id="navbar"><div id="nav-info"><a id="site-icon" href="/" title="主页"><img src="/assets/images/Hexo-Theme-MEOW.png" alt="Logo"/></a><a id="site-name" href="/" title="主页"><div>我的学习博客</div><img src="/assets/images/svg/uc/uc-home.svg" class="icon noview" alt="Icon"></a></div><div id="nav-menu"></div><div id="nav-function"><div id="menu-btn"><a href="javascript:void(0);" title="打开菜单"><img src="/assets/images/svg/uc/uc-menu.svg" class="icon noview" alt="Icon"></a></div></div></div></header><div id="menu-aside"><div id="menu-aside-container"><div id="menu-aside-info"><a href="/" title="主页"><img src="/assets/images/Hexo-Theme-MEOW.png" alt="Logo"/></a><a href="/" title="主页">我的学习博客</a></div><hr/></div></div><main><div class="banner"><div class="banner-info"><div class="banner-avatar"><img src="/assets/images/Hexo-Theme-MEOW.png" alt="Avatar"/></div><div class="banner-title">「 MEOW 」</div></div></div><div class="post-container"><div class="post-main"><div class="post-content"><h1 class="post-title">c_study_sum</h1><div class="post-author"><span>作者: yy-cfvgbhijnmkj</span></div><div class="post-meta"><div class="post-info"><div class="post-date"><div class="post-pubdate"><img src="/assets/images/svg/ta/ta-pubdate.svg" class="icon noview" alt="Icon"><span>发表于2026-12-29</span></div><div class="post-update"><img src="/assets/images/svg/ta/ta-update.svg" class="icon noview" alt="Icon"><span>更新于2026-12-29</span></div></div><div class="post-read"></div></div><div class="post-attribute"></div></div><div class="post markdown" indent="false"><h2 id="函数"><a href="#函数" class="headerlink" title="函数"></a>函数</h2><p>函数</p>
+<p>一组代码都是为了实现一个单一的功能，那么我们就叫这一组代码为函数</p>
+<p>一个函数实现一种功能</p>
+<h3 id="函数的定义形式"><a href="#函数的定义形式" class="headerlink" title="函数的定义形式"></a>函数的定义形式</h3><p>返回类型 函数名（参数列表）</p>
+<p>{</p>
+<p>函数的实现语句；</p>
+<p>函数的返回语句；</p>
+<p>}</p>
+<p>参数列表里面要有 参数的类型 参数的变量名</p>
+<p>调用者和被调用者</p>
+<p>Main函数是调用者 其他函数是被调用者</p>
+<p>如果函数放在main函数的后面，现在先声明，声明的时候可以不写形参</p>
+<p>[gsy@localhost c_study]$ gcc 2026_12_16_7.c myfunc.c -o app</p>
+<p>[gsy@localhost c_study]$ .&#x2F;app</p>
+<p>如果用到两个文件，需要这样写</p>
+<h3 id="函数定义的注意事项"><a href="#函数定义的注意事项" class="headerlink" title="函数定义的注意事项"></a>函数定义的注意事项</h3><p>1.函数的功能单一</p>
+<p>2.一个函数一般不超过200行  纯代码不超过100行，连带着注释不能超过200行</p>
+<p>3.根据函数的需要判断出输入输出</p>
+<p>4.变量要初始化</p>
+<p>5.严进宽出 输入的时候，必须要严格遵守条件</p>
+<p>6.assert的使用  断言，如果不满足条件就抛出异常</p>
+<p>7.时间和空间的复杂度  运行速度要短，所占空间要小，循环嵌套，一般来说，嵌套两次</p>
+<p>8.边界考虑</p>
+<p>9.函数的功能测试</p>
+<p>10.return时不要返回栈上的栈上的内容或者指向栈的指针，因为栈上的内容是局部变量，存储到栈上，函数退出就失效了</p>
+<p>将字符串倒着打印一遍</p>
+<p>#include&lt;stdio.h&gt;</p>
+<p>int mystrlen(const char *s)</p>
+<p>{</p>
+<p>    int count&#x3D;0;</p>
+<p>    if(s&#x3D;&#x3D;NULL)</p>
+<p>    {</p>
+<p>        return -1;</p>
+<p>    }</p>
+<p>    while(*s!&#x3D;’\0’)</p>
+<p>    {</p>
+<p>        count++;</p>
+<p>        s++;</p>
+<p>    }</p>
+<p>    return count;</p>
+<p>}</p>
+<p>void reverse_str(char *s)</p>
+<p>{</p>
+<p>    const int len&#x3D;mystrlen(s);</p>
+<p>    for(int i&#x3D;0;i&lt;len&#x2F;2;i++)</p>
+<p>    {</p>
+<p>        char tmp&#x3D;s[i];</p>
+<p>        s[i]&#x3D;s[len-i-1];</p>
+<p>        s[len-i-1]&#x3D;tmp;</p>
+<p>    }</p>
+<p>}</p>
+<p>int main()</p>
+<p>{</p>
+<p>    char s[]&#x3D;”hello world i love you”;</p>
+<p>    printf(“%s\n”,s);</p>
+<p>    reverse_str(s);</p>
+<p>    printf(“%s\n”,s);</p>
+<p>    return 0;</p>
+<p>}</p>
+<p>面向对象：把问题分解成对象，把数据，方法，行为分装到对象中，然后通过对象之间通过行为来起作用</p>
+<p>把问题中的每一个对象分出来，对象和对象之间的连接用行为</p>
+<p>先分析有哪些对象，然后调用对象里面的行为来实现问题</p>
+<p>每一个步骤以人为开头</p>
+<p>面向过程：c语言就是这样，分析解决问题的步骤，然后通过应该有个函数来实现</p>
+<p>每一个步骤以动作开头</p>
+<h2 id="函数传参"><a href="#函数传参" class="headerlink" title="函数传参"></a>函数传参</h2><h3 id="传值"><a href="#传值" class="headerlink" title="传值"></a>传值</h3><p>形参对实参的一个的值的拷贝 副本 替身</p>
+<p>形参和实参是两个独立的值 所以我们对形参的改变不会影响实参</p>
+<p>void func(int x)</p>
+<p>{</p>
+<p>   x&#x3D;4;</p>
+<p>}</p>
+<p>Int a&#x3D;1;</p>
+<p>Func1(a) </p>
+<h3 id="传指针"><a href="#传指针" class="headerlink" title="传指针"></a>传指针</h3><p>形参对实参的一个地址的拷贝</p>
+<p>传指针可以改变实参的值，因为传指针，我们传给函数的值是某个变量的地址，收到地址然后改变实参的值</p>
+<p>void func2(int *y)</p>
+<p>{}</p>
+<p>Int b&#x3D;2;</p>
+<p>Func2(&amp;b)</p>
+<p>传引用</p>
+<p>引用的形参是实参的一个别名，也就是说形参就是实参</p>
+<p>void func3(int &amp;z) 这个就是在传引用 </p>
+<p>存在传实参的时候和传值是一样的</p>
+<p>Void func3(int &amp;z)</p>
+<p>{}</p>
+<p>Int c&#x3D;7;</p>
+<p>Func3(c)</p>
+<p>地址所占的字节数为8</p>
+<p>注意：传指针和传引用的效率比传值高，传引用比传指针安全、简单</p>
+<p>示例</p>
+<p>#include&lt;stdio.h&gt;</p>
+<p>void func1(int x)</p>
+<p>{</p>
+<p>    x&#x3D;1;</p>
+<p>}</p>
+<p>void func2(int *y)</p>
+<p>{</p>
+<p>    *y&#x3D;1;&#x2F;&#x2F;*y&#x3D;&#x3D;a</p>
+<p>}</p>
+<p>int main()</p>
+<p>{</p>
+<p>    int a&#x3D;0;</p>
+<p>    printf(“%d\n”,a);</p>
+<p>    func1(a);&#x2F;&#x2F;传值</p>
+<p>    printf(“%d\n”,a);</p>
+<p>    int b&#x3D;3;</p>
+<p>    printf(“%d\n”,b);</p>
+<p>    func2(&amp;b);&#x2F;&#x2F;传地址</p>
+<p>    printf(“%d\n”,b);</p>
+<p>     return 0;</p>
+<p>}</p>
+<p>s：存的是地址</p>
+<p>*s：这个地址对应的内存里面的数据</p>
+<p>我们判断这个函数是什么类型的传参，要看的是传实参的时候怎么传</p>
+<p>我们把实参直接传给函数，那么，我们是传值</p>
+<p>我们把实参的地址传给函数，那么，我们是传指针  用到取地址</p>
+<p>传指针的地址，那么传的是二级指针</p>
+<p>二级指针，接收指针变量的地址，可以修改外面的指针本身，意思是就是修改指针的指向</p>
+<p>交换两个数的值</p>
+<p>#include&lt;stdio.h&gt;</p>
+<p>void swap(int *a,int *b)</p>
+<p>{</p>
+<p>    int tmp&#x3D;*a;</p>
+<p>    *a&#x3D;*b;</p>
+<p>    *b&#x3D;tmp;</p>
+<p>}</p>
+<p>int main()</p>
+<p>{</p>
+<p>    int s&#x3D;10;</p>
+<p>    int m&#x3D;20;</p>
+<p>    printf(“%d %d\n”,s,m);</p>
+<p>    swap(&amp;s,&amp;m);</p>
+<p>    printf(“%d %d\n”,s,m);</p>
+<p>    return 0;</p>
+<p>}</p>
+<p>输出参数要么是用传指针，要么用传引用</p>
+<p>我犯的错误：传指针的时候，我给函数传参数，经常忘记加取址符号（&amp;）</p>
+<p>数组做参数，如何防止数组溢出：</p>
+<p>1.在定义的函数中增加参数的个数</p>
+<p>#include&lt;stdio.h&gt;</p>
+<p>void print_array(int s[],size_t len)</p>
+<p>{</p>
+<p>    for(int i&#x3D;0;i&lt;len;i++)</p>
+<p>    {</p>
+<p>        printf(“%d “,s[i]);</p>
+<p>    }</p>
+<p>    printf(“\n”);</p>
+<p>}</p>
+<p>int main()</p>
+<p>{</p>
+<p>    int a[9]&#x3D;{1,2,3,4,5,6,7,8,9};</p>
+<p>    size_t b&#x3D;sizeof(a)&#x2F;sizeof(a[0]);</p>
+<p>    print_array(a,b);</p>
+<p>    return 0;</p>
+<p>}</p>
+<p>len 就是增加的参数</p>
+<p>2.传数组的引用  引用在c语言里面用不了</p>
+<p>再次总结函数的传参方法</p>
+<p>1.传值</p>
+<p>对实参的拷贝，但是不会影响实参，形参和实参是两个独立的个体，不可以修改实参</p>
+<p>2.传指针</p>
+<p>对实参的地址的拷贝，可以修改实参，传参要有取址符号（&amp;）</p>
+<p>定义函数要写*</p>
+<p>3.传引用</p>
+<p>对实参的地址的拷贝，是实参的别名，但是实际上还是实参，可以修改实参</p>
+<p>定义函数要写&amp;</p>
+<p>##函数调用约定</p>
+<p>围绕调用者，被调用者，清理讲</p>
+<p>调用约定有</p>
+<p>cdecl约定</p>
+<p>我们默认调用函数就是用到这个调用约定</p>
+<p>int func1(int x,int y)  默认 这个就是用到cdecl约定</p>
+<p>也可以这样写  int __cdecl func(int x,int y)</p>
+<p>局部变量和调用的函数的参数都存储到了栈上</p>
+<p>参数是从右 往 左 的入栈</p>
+<p>当调用这个函数结束时，还原栈者是调用者</p>
+<p>变参函数必须使用这个约定</p>
+<h3 id="stdcall调用约定"><a href="#stdcall调用约定" class="headerlink" title="stdcall调用约定"></a>stdcall调用约定</h3><p>int __stdcall func2(int x,int y)   这个就是用到了stdcall约定</p>
+<p>参数是从右到左入栈</p>
+<p>当调用这个函数结束时，还原栈者是被调用者</p>
+<h3 id="Fastcall调用约定"><a href="#Fastcall调用约定" class="headerlink" title="Fastcall调用约定"></a>Fastcall调用约定</h3><p>int __fastcall func3(int x,int y,int z)</p>
+<p>前两个参数放到了寄存器中，寄存器的运算速度快于内存，剩下的参数放到栈上，所以调用这个约定快</p>
+<p>剩下的参数是从右往左入栈</p>
+<p>被调用者来还原栈</p>
+<p>函数调用时，栈上的空间</p>
+<p>以cdecl调用约定为例，假设我们有三个参数，从右往左依次入栈，无论是什么类型（小于或者等于4字节），入栈之后都变成了4个字节，参数入栈完，返回地址入栈，返回地址存放到eip寄存器中，返回地址在栈上，当前的下一条指令在eip中，然后ebp入栈，存放的空间叫做老ebp，返回地址和老ebp各自占4个字节，ebp指向图中的ebp的位置，原来esp也在ebp指向的那个位置，当我们在函数中定义了局部变量，那么我们的esp会往上面移动，有了局部变量区。</p>
+<p>通过ebp来访问变量和形参，ebp+数字，是访问参数，ebp-数字，是访问变量</p>
+<p>栈的增长方向和内存中普通数据按地址递增的方向相反</p>
+<p>当函数执行完的时候，栈上的空间由调用者清理还原，esp+数字清理参数所占的空间（不准确），是ret弹出返回地址并且跳出调用者，随后调用者执行add esp,参数总字节数</p>
+<p>strcpy()是一个非常非常危险的函数，我们要往数组里面存放一段代码的时候，我们可能会在不知不觉中造成数组溢出，数组溢出会造成很大的危害</p>
+<h2 id="inline-和static关键字"><a href="#inline-和static关键字" class="headerlink" title="inline 和static关键字"></a>inline 和static关键字</h2><h3 id="1-inline函数"><a href="#1-inline函数" class="headerlink" title="1.inline函数"></a>1.inline函数</h3><p>在定义一个函数的前面加一个inline，就代表这个函数是内联函数</p>
+<p>例 inline int get_max(int x,int y) 这就是一个内联函数</p>
+<p>当我们在我们的函数中调用内联函数的时，我们的函数会把内联函数直接拷贝（展开）到我们的函数中，这样节省了函数传参入栈，然后栈还原的步骤时间，这样大大缩短了函数运行的时间，加快了效率</p>
+<p>这个函数的好处：提高执行速率</p>
+<p>缺点：我们的函数可能会造成代码膨胀</p>
+<p>inline和 宏的作用差不多 但是有区别：宏不支持调试</p>
+<p>什么样子的函数适合当内联函数呢？ 频繁调用的小函数适合，这样既可以节省时间，也不会造成代码膨胀</p>
+<p>我们在一个函数前面加了inline，但是他会不会真正的变成内联函数，这是由编译器决定的，编译器认为我们这个函数短且频繁的调用，符合条件，那么就被定义成内联函数，反之，则不会。</p>
+<p>Inline关键字，需要加到函数实现的前面，而不是声明函数时的前面</p>
+<p>###2.static关键字</p>
+<p>我们在前面学习，static也可以加到局部变量和全局变量的前面</p>
+<p>加到局部变量前面，说明这个变量只能在这个函数中使用</p>
+<p>加到全局变量前面，说明这个变量只能在当前文件使用</p>
+<p>现在，他也可以加到函数前面，和加到局部变量前面一样，只能在当前文件下使用这个函数，防止造成命名冲突</p>
+<p>我们第一个函数，要在myfunc.h里面写一遍，然后定义在myfunc.h，然后在现在这个文件里面调用头文件，然后使用这个函数，运行的时候，一定要保证这个函数保存</p>
+<p>问题1:接口设计问题 利用printf打印结果代替返回值</p>
+<p>这样可以运行成功，但是不太好，如果我们后面还需要那这个输出做一些别的事，无法实现。</p>
+<p>例如我们要算两个数的值，我们直接打印出来，那么我们想要再后面再次计算别的，就无法算了</p>
+<p>我们写定义一个函数的时候，尽量用return，不要用printf</p>
+<p>2.我们代码的逻辑全部写到了main函数，没有用其他函数来分装</p>
+<p>功能写在其他函数，main函数只是测试</p>
+<p>3.写算法时，不能调用库函数</p>
+<p>4.不能在算法内部分配内存</p>
+<p>变量必须初始化</p>
+<p>指针不能修改，字符串数组可以修改</p>
+<p>当我们要传数组，字符串指针的时候，我们直接传变量名就可以</p>
+<p>我们在复制的时候，记得在最后加’\0’</p>
+<p>存字符串这样写 char b[100] &#x3D; {0};</p>
+<p>当我们写变量数组时</p>
+<p>Int n&#x3D;8;</p>
+<p>Int s[n];</p>
+<p>必须这样写，不能初始化全为0</p>
+<h2 id="指针"><a href="#指针" class="headerlink" title="指针"></a>指针</h2><p>指针</p>
+<p>指针本身就是一个变量，他存放的值是一个内存地址，这个地址是我们内存里面的一个数的地址，我们可以通过地址找到值，我们也可以知道地址指向的内存的宽度，是由指针类型决定的</p>
+<p>X64系统：cpu一次能处理的最大的整数的字节数是8个字节，所以地址也就是占8个字节</p>
+<p>X86系统：cpu一次能处理的最大的整数的字节数是4个字节，所以内存也就是占4个字节</p>
+<p>指针和地址的异同</p>
+<p>同：指针和地址都可以知道内存地址</p>
+<p>异：指针可以知道内存的大小，地址不知道</p>
+<p>指针也有自己的地址</p>
+<p>存放指针的地址的指针叫做二级指针</p>
+<p>%p  是指针的地址的占位符</p>
+<p>指针的定义与初始化</p>
+<p>类型名 <em>指针名    注意：这里的</em> 不是解引用运算符，这里的*和类型是一起的，意思是 什么类型的指针</p>
+<p>指针的初始化，可以让指针指向某一个变量的地址，也可以指向字符串常量，内存，也可以指向NULL</p>
+<p>如果我们没有初始化，那么指针里面的值就是随机值，是野指针，不确定地址有效</p>
+<p>野指针有害</p>
+<p>字符指针可以指向字符串，也可以执行字符</p>
+<p>字符变量的地址赋值给字符指针</p>
+<p>整数变量的地址赋值给整数指针</p>
+<p>如果把字符变量的地址赋值给整数指针 会报错（或者强制转化）</p>
+<p>解引用（*）运算符</p>
+<p>通过指针，拿到地址，通过地址找到内存和对应的字符</p>
+<p>区分定义整数类型的指针，字符类型的指针……等等和解引用中*的区别</p>
+<p>定义中的*，是和类型一起的，是指什么类型的指针</p>
+<p>解引用中的*，是通过地址，找到对应的内存和字符</p>
+<p>我们可以通过*p来修改值，前提是这个字符指针是可修改</p>
+<p>int a[10]&#x3D;{1,2,3,4};</p>
+<p>a是常量指针，当我们定义完，就不可以修改了</p>
+<p>*a 解引用 a是数组a的首地址 拿到的是1</p>
+<p>如果是一个字符串指针，解引用，那么我们拿到的是这个字符串的第一个字母</p>
+<p>*（运算符）后面跟着的一定是个指针，不能是NULL，不能是野指针</p>
+<p>char *p&#x3D;”hello world”    p代表的是字符类型的指针  p就是一个指针</p>
+<p>*p 解引用，p是一个指针，里面存着这个字符的首地址，我们根据这个地址，找到字符h，所以解引用的结果是h</p>
+<p>#include&lt;stdio.h&gt;</p>
+<p>int main()</p>
+<p>{</p>
+<p>    int a&#x3D;10;</p>
+<p>    int b&#x3D;100;</p>
+<p>    </p>
+<p>    int *p1&#x3D;&a;</p>
+<p>    int *p2&#x3D;&b;</p>
+<p>    printf(“p1&#x3D;%p,p2&#x3D;%p\n”,(void *)p1,(void *)p2);</p>
+<p>    printf(“*p1&#x3D;%d,*p2&#x3D;%d\n”,*p1,*p2);</p>
+<p>    printf(“a&#x3D;%d,b&#x3D;%d\n”,a,b);</p>
+<p>    *p1+&#x3D;1;&#x2F;&#x2F;a+&#x3D;1</p>
+<p>    *p2+&#x3D;1;&#x2F;&#x2F;b+&#x3D;1</p>
+<p>    printf(“a&#x3D;%d,b&#x3D;%d\n”,a,b);</p>
+<p>    printf(“*p1&#x3D;%d,*p2&#x3D;%d\n”,*p1,*p2);</p>
+<p>    return 0;</p>
+<p>}</p>
+<p>字符串指针，只能读，不能改</p>
+<p>&amp; 和 * 互为逆运算</p>
+<p>Int a&#x3D;8;</p>
+<p>*&amp;a&#x3D;a</p>
+<p>&amp;<em>a &#x2F;&#x2F;这个是错的，</em> 后面必须是一个指针</p>
+<p>Int *p&#x3D;&a;</p>
+<p>*p&#x3D;&#x3D;a;</p>
+<p>*&amp;p&#x3D;p;</p>
+<p>&amp;*p&#x3D;&#x3D;p;</p>
+<p>Int类型的变量的地址赋值给int类型的指针</p>
+<p>字符类型的变量的地址赋值给字符类型的指针</p>
+<p>当然，我们也可以把int类型的变量赋值给char类型的指针 反之</p>
+<p>但是，由于类型不同，那么指向的地址的内存也不同</p>
+<p>例如 把int类型的变量的地址赋值给char类型的指针，那么内存的长度变小，后面的内容就读不到了，反之，那么就会多出来内存，但是，那些内存不一定有效</p>
+<p>转化的格式</p>
+<p>Int a&#x3D;12345678;</p>
+<p>正常情况下 int *p&#x3D;&a;</p>
+<p>强制转化 char *p2&#x3D;(char *)&a;</p>
+<p>void *p   没有类型的指针</p>
+<p>可以接受任何类型的指针，我们上面说到了类型的转化，我们可以把任何类型的指针都转化成void *p类型</p>
+<p>我们要把void *p的指针赋值给其他类型，需要强转</p>
+<p>Void *p类型的指针不可以解引用，要强转成别的类型，才可以解引用</p>
+<p>我们一般遇到这个类型的指针，是在定义函数的时候</p>
+<p>#include&lt;stdio.h&gt; </p>
+<p>int main() </p>
+<p>{ </p>
+<p>int a &#x3D; 9;</p>
+<p>int b &#x3D; 6;  	</p>
+<p>int* c &#x3D; &a; 	</p>
+<p>int* d &#x3D; &b;  	</p>
+<p>void* e &#x3D; c; 	</p>
+<p>void* f &#x3D; d;  	</p>
+<p>int* g &#x3D; (int*)e; 	</p>
+<p>int* h &#x3D; (int*)f;  	</p>
+<p>printf(“%d\n”, *g); </p>
+<p>printf(“%d\n”, *h);  	</p>
+<p>printf(“%d\n”, *c); </p>
+<p>printf(“%d\n”, *d);  	</p>
+<p>return 0; }</p>
+<p>字符指针</p>
+<p>既可以指向字符，也可以指向字符串，指向字符串时，字符指针里面存的是字符串中第一个字符的地址，叫做这个字符串的首地址</p>
+<p>将字符或者字符串传给函数做参数的时候，也可以通过字符指针中来完成</p>
+<p>由于字符指针既可以指向字符，也可以指向字符串，所以在给函数传参数的时候，我们传字符或者传字符串，都可以用字符指针，但是我们不能把字符传给指向字符串的指针，那样会造成内存出问题，需要我们多加判断。</p>
+<p>p是一个指针</p>
+<p>sizeof(p)  计算的是指针的长度</p>
+<p>sizeof(*p)  计算的是指针指向的变量的对应的类型的长度</p>
+<p>突然想起来冒泡循环</p>
+<p>#include&lt;stdio.h&gt; </p>
+<p>int main() </p>
+<p>{ 	</p>
+<p>int a[] &#x3D; { 16,3,92,6,9,7,3 }; 	</p>
+<p>for (int i &#x3D; 0;i &lt; (sizeof(a) &#x2F; sizeof(a[0]))-1;i++) 	</p>
+<p>{ 		</p>
+<p>for (int j &#x3D; 0;j &lt; (sizeof(a) &#x2F; sizeof(a[0])) - 1 - i;j++) 		</p>
+<p>{ 			</p>
+<p>if (a[j] &gt; a[j + 1]) 			</p>
+<p>{ 				</p>
+<p>int tmp &#x3D; a[j]; 				</p>
+<p>a[j] &#x3D; a[j + 1]; 				</p>
+<p>a[j + 1] &#x3D; tmp; 			</p>
+<p>} 		</p>
+<p>}</p>
+<p>} 	</p>
+<p>for (int m &#x3D; 0;m &lt; sizeof(a) &#x2F; sizeof(a[0]);m++) 	</p>
+<p>{ 		</p>
+<p>printf(“%d “, a[m]); 	</p>
+<p>} 	</p>
+<p>return 0; </p>
+<p>}</p>
+<p>一级指针里面存放的是普通变量的地址</p>
+<p>二级指针里面存放的是一级指针的地址</p>
+<p>应用：当传参的时候，我们要改变指针的值，那么我们要传指针的指针</p>
+<p>二级指针的作用：改变一级指针的值</p>
+<p>分析：p1传指针，p2传值，p1里面存的是i的地址，p1指向i，p2里面存的是j的地址，p2指向j</p>
+<p>tmp是指针，tmp里面存的地址和p2里面的地址一样，所以tmp指向j</p>
+<p>Ptr1里面存的是p1的地址，第一次解引用的值是p1，第二次解引用的值是i</p>
+<p>i <em>&#x3D;10   i&#x3D;i</em>10&#x3D;0</p>
+<p>P2解引用是j  j*&#x3D;10  j&#x3D;j*10&#x3D;200</p>
+<p>P2的值一直不会变，因为p2是传值</p>
+<p>P1解引用的值是tmp的值，tmp的值是j，p1解引用完的值是j，那么p1的值是j的地址</p>
+<p>#include&lt;stdio.h&gt; </p>
+<p>void swap_ptr(int** pa, int** pb) </p>
+<p>{</p>
+<p>int <em>tmp &#x3D; <em>pa;&#x2F;&#x2F;pa是二级地址，解引用出来还是地址 所以tmp前面必须有</em>   注意 如果没有就错了</em>pa &#x3D; *pb; 	</p>
+<p>*pb &#x3D; tmp;  一级地址赋值</p>
+<p>} </p>
+<p>int main() </p>
+<p>{ 	</p>
+<p>int a &#x3D; 10; 	</p>
+<p>int b &#x3D; 20; 	</p>
+<p>int* p1 &#x3D; &a; 	</p>
+<p>int* p2 &#x3D; &b; 	</p>
+<p>printf(“*p1&#x3D;%d,*p2&#x3D;%d\n”, *p1, *p2); &#x2F;&#x2F;10 20 	</p>
+<p>swap_ptr(&amp;p1, &amp;p2); 	</p>
+<p>printf(“*p1&#x3D;%d,*p2&#x3D;%d\n”, *p1, *p2);&#x2F;&#x2F;20 10 	</p>
+<p>return 0; </p>
+<p>}</p>
+<h2 id="结构体"><a href="#结构体" class="headerlink" title="结构体"></a>结构体</h2><p>结构体</p>
+<p>基本类型&#x2F;内建型别：int short char long longlong double float bool</p>
+<p>构建类型：结构体和联合体   基于基本类型组合而成</p>
+<p>结构体是一种构造类型，它由若干个不同的基本数据类型或者又是一个构造类型组成</p>
+<p>图中有两种给结构体初始化的方法，有两种访问结构体的方法</p>
+<p>结构体的定义，初始化，访问</p>
+<p>结构体指针    用 -&gt; 访问</p>
+<pre><code>student* p1 = &amp;s1;
+
+pstudent p2 = &amp;s2;//pstudent =student *
+
+
+
+printf(&quot;id:%d,age:%d,name:%s,sex:%C,score:%f\n&quot;,p1-&gt;id,p1-&gt;age,p1-&gt;name,p1-&gt;sex,p1-&gt;score);
+
+printf(&quot;id:%d,age:%d,name:%s,sex:%C,score:%f\n&quot;,p2-&gt;id,p2-&gt;age,p2-&gt;name,p2-&gt;sex,p2-&gt;score);
+</code></pre>
+<p>输出结果和上面一样</p>
+<p>printf(“sizeof(p1)&#x3D;%d,sizeof(*p1)&#x3D;%d,sizeof(student)&#x3D;%d\n”,sizeof(p1),sizeof(*p1),sizeof(student));</p>
+<p>printf(“p1:%p,p1+1:%p\n”, p1, p1 + 1);</p>
+<p>printf(“sizeof(student <em>)&#x3D;%d\n”, sizeof(student</em>));</p>
+<p>sizeof(p1)  p1是指针 算的是指针的长度</p>
+<p>sizeof(*p1) *p1是结构体 算的是结构体的长度</p>
+<p>sizeof(student) 算的是结构体的长度</p>
+<p>p1是指针，里面存放着结构体s1的地址</p>
+<p>P1+1    1指的是结构体的长度    是p1的地址的大小+结构体的长度</p>
+<p>sizeof(student*)    student*是指针，算的是指针的长度</p>
+<p>结构体的长度是里面不同的类型的长度的总和（是4的倍数），如果不是，需要加数</p>
+<p>区分：p3-&gt;id    -&gt;1前面需要是指针</p>
+<p>和s1.id   .前面不是指针</p>
+<p>指针不支持  .  运算</p>
+<ul>
+<li>-&gt; .</li>
+</ul>
+<p>*的运算级最低  *后面跟着的一定是地址</p>
+<p>结构体中包含结构体、联合体</p>
+<p>结构体包含指针</p>
+<p>我们要给指针专门分配一块内存</p>
+<pre><code>s2.id = 12;
+
+s2.age = 21;
+
+s2.name = (char*)malloc(20);
+
+if (s2.name==NULL)
+
+&#123;
+
+    return -1;
+
+&#125;
+
+memset(s2.name, 0, 20);//这里就是在分配一块内存
+
+                      记得释放 free(s2.name)  s2.name==NULL
+
+strcpy_s(s2.name, 20, &quot;lili&quot;);  
+
+s2.sex = &#39;F&#39;;
+
+s2.score = 99.7f;
+</code></pre>
+<p>由此 可以看出区别</p>
+<p>结构体里面没有指针，我们直接strcpy</p>
+<p>结构体里面有指针，我们先分配内存，例如：分配在堆上，然后再strcpy</p>
+<p>如果我们在代码中分配了两次内存，第一次成功了，第二次没有，我们要在第二次没有的if语句中把第一次内存释放掉，要不然会造成内存泄漏</p>
+<p>S1.birthday.year  s1 borthday 都是普通变量</p>
+<p>S1.birthday-&gt;year   birthday是指针变量</p>
+<p>S1-&gt;birthday-&gt;year s1 borthday 都是指针变量</p>
+<p>代码示例 这个是结构体里面有指针，结构体里面有结构体</p>
+<p>结构体定义到堆上  结构体定义在栈上</p>
+<p>当我们发现结构体里面有指针，我们必须为他分配一个有效的内存，可以用malloc</p>
+<p>链表和树（二叉树）</p>
+<p>特点是：结构体里面有指针，指针指向的数据的类型和结构体的类型一样</p>
+<p>结构体中的指针和数组</p>
+<p>第一种 连续 但是会造成内存的浪费</p>
+<p>第二种 不连续</p>
+<p>第三种 连续 根据名字的长度来定义分配的内存的长度</p>
+<p>typedef struct info3 </p>
+<p>{ 	</p>
+<p>int value; 	</p>
+<p>size_t len; 是name的长度	</p>
+<p>char name[1]; </p>
+<p>}info3,*pinfo3;</p>
+<p>下面是main函数里面的内容</p>
+<p>info3* s3 &#x3D; (info3*)malloc(sizeof(info3) + strlen(“lucy”)+1-1); 注意 我们这里分配了一块长内存</p>
+<p> if (s3 &#x3D;&#x3D; NULL) </p>
+<p>{</p>
+<pre><code> return -1; 
+</code></pre>
+<p>} </p>
+<p>memset(s3, 0, sizeof(info3) + strlen(“lucy”)+1-1); </p>
+<p>s3-&gt;value &#x3D; 78; &#x2F;&#x2F;传值</p>
+<p>s3-&gt;len &#x3D; strlen(“lucy”) + 1;&#x2F;&#x2F;5    len&#x3D;&#x3D;length of name 传值  name不一样 length不一样</p>
+<p>strcpy_s(s3-&gt;name, strlen(“lucy”) + 1, “lucy”);&#x2F;&#x2F;把lucy拷到了变长里面  </p>
+<p>free(s3); </p>
+<p>s3 &#x3D; NULL;</p>
+<p>第三种分配长度的时候需要我们自己算，不能直接写sizeof（结构体）</p>
+<p>结构体的浅拷贝、深拷贝、写时拷贝</p>
+<p>当结构体里面只含有普通类型（不包括指针），那么我们可以使用浅拷贝</p>
+<p>例如  typedef struct date</p>
+<p>{</p>
+<p>Int year;</p>
+<p>Int month;</p>
+<p>Int day;</p>
+<p>}date,*pdate;</p>
+<p>初始化 date s1&#x3D;{1999,5,9};</p>
+<p>date s2&#x3D;s1;   这是正确的，使用了浅拷贝</p>
+<p>注意：如果我们的结构体里面有指针，我们就不可以使用浅拷贝</p>
+<p>原因：浅拷贝是复制值，我们的结构体里面有指针，指针里面存的是地址，我们浅拷贝的时候，把地址复制过来，那么我们第一个指针和第二个指针里面存的就是同一份地址，指向的是同一份数据，当我们把第一个指针在堆上分配的内存释放掉，那么我们第二个指针里面的地址就变成了野指针</p>
+<p>出现问题</p>
+<p>深拷贝</p>
+<p>如果结构体里面有指针，我们可以用深拷贝</p>
+<p>提前分配一个内存，来存我们第一个内存指向的数据</p>
+<p>如果把第一个内存指向的数据复制到第二个内存里面</p>
+<p>Strcpy(目标位置，大小，字符串);</p>
+<p>浅拷贝和深拷贝的优缺点</p>
+<p>浅拷贝的缺点：野指针问题，修改第二份指针指向的值，那么第一份指针指向的值也发生改变。</p>
+<p>优点：不需要多分配一份内存</p>
+<p>深拷贝的缺点：多分配了一份内存</p>
+<p>优点：不会出现野指针的问题和修改问题</p>
+<p>写时拷贝</p>
+<p>结构体的应用</p>
+<p>1.结构体数组</p>
+<p>相同的数据类型放到数组里面</p>
+<p>不同的数据类型放到结构体中</p>
+<p>相同的结构体类型可以放到数组就是结构体数组</p>
+<p>相同的结构体指针类型可以放到数组就是结构体指针数组</p>
+<p>结构体指针数组里面存放的是每一个结构体的地址</p>
+<p>2.结构体做函数参数</p>
+<p>可以传值 可以传指针  和我们之前学的一样</p>
+<p>但是我们用传指针的方法，因为传值的话，我们要传的结构体一般都很大，要占的内存空间也大</p>
+<p>用sizeof计算结构体的长度</p>
+<p>BOOL 是4个字节，对应的是int类型</p>
+<p>一、结构体的自然对齐  两条规则</p>
+<p>1.存放的数据再内存中的位置必须是自己类型的长度的整数倍</p>
+<p>2.最终的结构体的长度必须是结构体里面字节长度最长的类型的长度的整数倍</p>
+<p>char 一个字节 所以他在内存中那个位置都可以</p>
+<p>Int  四个字节 所以他在内存中 0，4，8，12，16…..</p>
+<p>Short 两个字节 所以他在内存中的存放位置为 0 2 4 6 8…..</p>
+<p>为什么要对齐</p>
+<p>我们的cpu在读取数据的时候，是按照一个时钟周期来读取的</p>
+<p>原因：cpu在一个时钟周期内存取数据，这样效率快</p>
+<p>二、结构体的#pragma pack（n）</p>
+<p>#pragma pack（push）&#x2F;&#x2F;保存对齐状态</p>
+<p>#pragma pack（n）&#x2F;&#x2F;定义结构对齐到n</p>
+<p>定义结构</p>
+<p>#pragma pack（pop）&#x2F;&#x2F;恢复对齐状态</p>
+<p>规则：1.如果我们结构体里面的类型的长度比n小，那么我们按自然对齐来存数据</p>
+<p>如果我们结构体里面的类型的长度比n大，那么我们按照n来存数据</p>
+<p>2.最后算出来的结果，如果结构体里面的那个字节长度最大的类型的字节长度小于n，那么我们按照字节长度最大的类型的字节长度的整数倍来算，如果n小，那么我们按照n的整数倍来算</p>
+<p>如果一个结构体里面有一个结构体类型 的变量，那么那个变量的对齐长度是按照那个结构体里面字节数最长的类型的字节数来对齐的，长度还是那个结构体的长度</p>
+<p>栈空间对齐</p>
+<p>参数入栈的时候，1-4字节长度的数据提升成4字节，其他的还是原来的</p>
+<p>在printf函数的时候，我们在给printf函数传float时，float入栈时会扩充成double类型</p>
+<p>X86平台扩充到4字节</p>
+<p>X64平台扩充到8字节</p>
+<p>X86系统</p>
+<p>我们参数入栈 从左往右 前四个到寄存器，从右往左，剩下的依次入栈，float类型有自己的寄存器，虽然他们进入了寄存器，但是还是会在栈上有空间（float没有）</p>
+<p>##联合体<br>联合体</p>
+<p>关键字是  union</p>
+<p>几个不同类型的变量占用同一块内存，就是联合体</p>
+<p>使用了覆盖技术，几个变量覆盖重叠</p>
+<p>其中一个变量发生了变化，那么剩下的变量也会受到影响</p>
+<p>一次性只能使用他们中的一个成员</p>
+<p>对一个成员赋值，那么另外一个成员的值就被覆盖了</p>
+<p>联合体是共享存储</p>
+<p>结构体是先后存储</p>
+<p>联合体里面的变量的地址是一样的，占用同一块内存，首地址相同</p>
+<p>联合体的计算法则：1.先算出联合体的长度，由最大的那个变量的长度决定</p>
+<p>2.联合体的长度是联合体里面最大的类型的长度的整数倍</p>
+<p>结构体和联合体的区别</p>
+<p>相同点：都是由不同的数据类型成员组成</p>
+<p>在任何同一时刻，共用体只能存放一个被选中的成员，结构体的所以成员都存在</p>
+<p>结构体对一个成员赋值，不影响剩下的成员的值</p>
+<p>联合体对一个成员赋值，影响其他成员的值</p>
+<p>联合体里面可以有结构体，结构体里面可以有联合体</p>
+<p>用指针和联合体都可以判断出来 我们的系统是低位优先还是高位优先</p>
+<h2 id="枚举类型"><a href="#枚举类型" class="headerlink" title="枚举类型"></a>枚举类型</h2><p>枚举类型（enum）</p>
+<p>就是当我们定义的变量是有确定的范围的时候，而且范围我们知道，我们就可以把这个变量定义成枚举类型</p>
+<p>基本数据类型，不可再拆分</p>
+<p>定义枚举类型的时候，大括号里面都是常量，一般来说用大写字母表示，常量不可修改，常量和常量之间用，隔开，最后一个常量后面没有逗号</p>
+<p>枚举类型是我们自己定义出来的</p>
+<p>Switch（整数）</p>
+<p>可以运行成功，那说明了枚举类型也是整数，他的范围是确定的</p>
+<p>{} 里面是枚举常量，枚举常量的本质是整数</p>
+<p>默认从0开始加</p>
+<p>Sizeof（枚举类型，变量，常量）&#x3D;4   无论是x86 还是x64 都是4个字节</p>
+<p>所以推断出来 枚举类型的本质是int类型</p>
+<p>图中 告诉我们如何定义 如何用switch语句  如何算长度</p>
+<h2 id="位运算概述"><a href="#位运算概述" class="headerlink" title="位运算概述"></a>位运算概述</h2><p>位运算</p>
+<h3 id="复习二进制"><a href="#复习二进制" class="headerlink" title="复习二进制"></a>复习二进制</h3><p>8 bit &#x3D; 1 byte</p>
+<p>我们算二进制 一般用表格法</p>
+<p>我们编码用的方法是：补码</p>
+<p>正数的补码就是正数的二进制</p>
+<p>负数的补码是负数的绝对值取反加1</p>
+<p>当我们要把一个数的二进制从1个字节扩充到多个字节，我们用的规则是：用他的符号位去填充，正数用0，负数用1</p>
+<p>例如 1的二进制是 00 00 00 01 一个字节</p>
+<p>从一个字节扩充到两个字节 前面补0   00 00 00 00 00 00 00 01</p>
+<p>-1的二进制是 11 11 11 11 11 一个字节</p>
+<p>从一个字节扩充到两个字节 前面补1   11 11 11 11 11 11 11 11</p>
+<p>现在，说说  位运算</p>
+<p>前提：对整数 只能对整数  浮点数，指针都不可以用</p>
+<p>位运算：直接对我们的整数在内存中存储的二进制来进行按位运算（按位操作）</p>
+<p>他的计算速率快于其他的计算：因为他直接对二进制计算，我们的数字在内存中的存储方式就是二进制</p>
+<p>位运算有那些呢？</p>
+<p>&amp; 按位与 and</p>
+<p>| 按位或 or</p>
+<p>~ 取反 not</p>
+<p>^ 异或 xor</p>
+<p>&lt;&lt; 左移 shl</p>
+<blockquote>
+<blockquote>
+<p>右移 shr sar</p>
+</blockquote>
+</blockquote>
+<p>注意： &amp;&amp;逻辑与 &amp;按位与</p>
+<p>||逻辑或 |按位或</p>
+<p>！非   ~ 取反</p>
+<p>左边是逻辑运算符 结果是 真 假</p>
+<p>右边是按位运算符 结果是一个数</p>
+<p>位运算的优先级计算 ~ &lt;&lt; &gt;&gt; &amp; ^ | 然后是&amp;&#x3D; ^&#x3D; 等等</p>
+<h3 id="按位与（-）运算"><a href="#按位与（-）运算" class="headerlink" title="按位与（&amp;）运算"></a>按位与（&amp;）运算</h3><p>对两个数的二进制进行计算</p>
+<p>1 &amp; 1 &#x3D; 1</p>
+<p>1 &amp; 0 &#x3D; 0</p>
+<p>0 &amp; 1 &#x3D; 0</p>
+<p>0 &amp; 0 &#x3D; 0</p>
+<p>任何一个数&amp;1&#x3D;任何一个数    1&amp;1&#x3D;1   0&amp;1&#x3D;0</p>
+<p>任何一个数&amp;0&#x3D;0   1&amp;0&#x3D;0    0&amp;0&#x3D;0</p>
+<p>我们可以运用这种规则 来掩码</p>
+<p>ip&#x3D;网络号+主机号&#x3D;192.168.1.100      192.168.1 是网络号 100 是主机号</p>
+<p>就可以用掩码来算 0xFFFFFF00    0xFFFFFF00&amp;IP  算出来是网络号</p>
+<p>0x000000FF&amp;ip 算出来是主机号</p>
+<p>子网掩码：255.255.255.0 → 0xFFFFFF00</p>
+<p>网络号 &#x3D; IP &amp; 子网掩码</p>
+<p>主机号 &#x3D; IP &amp;（子网掩码取反）</p>
+<p>注意：掩码会变</p>
+<p>清除整数a二进制中最右边的1</p>
+<p>用 a&amp;（a-1）</p>
+<h3 id="按位或运算（-）"><a href="#按位或运算（-）" class="headerlink" title="按位或运算（|）"></a>按位或运算（|）</h3><p>把数转化成二进制，然后按位操作</p>
+<p>1|1&#x3D;1</p>
+<p>1|0&#x3D;1</p>
+<p>0|1&#x3D;1</p>
+<p>0|0&#x3D;0</p>
+<h3 id="异或运算（-）"><a href="#异或运算（-）" class="headerlink" title="异或运算（^）"></a>异或运算（^）</h3><p>把数转化成二进制，然后按位操作</p>
+<p>相同为0 不同为1</p>
+<p>1^1&#x3D;0</p>
+<p>1^0&#x3D;1</p>
+<p>0^1&#x3D;1</p>
+<p>0^0&#x3D;0</p>
+<p>任何一个数^0&#x3D;任何一个数  a^0&#x3D;a</p>
+<p>自己^自己&#x3D;0   a^a&#x3D;0</p>
+<p>利用这个性质，我们可以进行两个数的交换</p>
+<p>凡是两个运算互为逆运算，那么我们都可以进行两个数的交换</p>
+<p>两个数的交换</p>
+<p>1.临时变量保存一个数的值</p>
+<p>2.a&#x3D;a^b  b&#x3D;a^b  a&#x3D;a^b </p>
+<p>3.a&#x3D;a+b  b&#x3D;a-b  a&#x3D;a-b</p>
+<p>4.a&#x3D;a*b  b&#x3D;a&#x2F;b  a&#x3D;a&#x2F;b</p>
+<p>5.……</p>
+<p>单指针实现双链表</p>
+<p>我认为双链表是既可以从尾节点找到上一个节点，也可以从首节点找到下一个节点</p>
+<p>P-&gt;next&#x3D;pl^pr</p>
+<p>这个意思是链表下一个指向的结果可以通过下一个指向的结果的左节点异或右节点求出来</p>
+<p>根据这个，那么我们就可以根据当前的这个节点和它的左节点求出来右节点，或者根据当前的这个节点和右节点求出来左节点</p>
+<p>这样我们就可以遍历链表，但是前提是我们必须知道首节点和尾节点</p>
+<p>首节点的左节点和尾节点的右节点是NULL</p>
+<h3 id="取反（-）运算"><a href="#取反（-）运算" class="headerlink" title="取反（~）运算"></a>取反（~）运算</h3><p>单目运算符  没有复合运算符~&#x3D;</p>
+<p>对1个字节 2个字节 4个字节 8个字节取反</p>
+<p>1变成0  0变成1</p>
+<p>~1&#x3D;0  ~0&#x3D;1</p>
+<h3 id="移位（-）运算"><a href="#移位（-）运算" class="headerlink" title="移位（&lt;&lt;  &gt;&gt;）运算"></a>移位（&lt;&lt;  &gt;&gt;）运算</h3><h4 id="左移运算符（"><a href="#左移运算符（" class="headerlink" title="左移运算符（&lt;&lt;）"></a>左移运算符（&lt;&lt;）</h4><p>将一个数左移n位  写为 a&lt;&lt;n</p>
+<p>那么这个数的左边去掉n位，右边空出n位，空出来的位置补0</p>
+<p>将一个负数转化成二进制，需要先求出负数的绝对值，然后把绝对值的二进制算出来，然后取反加1</p>
+<p>将一个正数左移n位，相当于把这个数乘2的n次方</p>
+<h4 id="右移运算符（-）"><a href="#右移运算符（-）" class="headerlink" title="右移运算符（&gt;&gt;）"></a>右移运算符（&gt;&gt;）</h4><p>将一个数右移n位 写为a&gt;&gt;n</p>
+<p>那么这个数的右边去掉n位，左边空出n位</p>
+<p>在逻辑右移中，空出来的位置用0填充</p>
+<p>在算数右移中，空出来的位置用符号位来填充</p>
+<p>在c语言中，我们的右移运算符为算术运算符，空出来的位置用符号位来填充</p>
+<p>将一个正数右移n位，相当于这个数除以2的n次方</p>
+<h3 id="位运算的综合运用"><a href="#位运算的综合运用" class="headerlink" title="位运算的综合运用"></a>位运算的综合运用</h3><p>#define BIT(n)  1&lt;&lt;n</p>
+<p>a|&#x3D;BIT(n)   将第n位置1</p>
+<p>a&amp;&#x3D;~BIT(n)  将第n位置0</p>
+<p>a&amp;BIT(n)    判断第n位为1还是0</p>
+<p>对称加密  XOR</p>
+<p>异或性质 A^A&#x3D;&#x3D;0    A^0&#x3D;&#x3D;A</p>
+<p>A为明文 B为密文</p>
+<p>加密 B&#x3D;A^KEY</p>
+<p>解密 A&#x3D;B^KEY</p>
+<h2 id="宏定义"><a href="#宏定义" class="headerlink" title="宏定义"></a>宏定义</h2><p>宏定义</p>
+<p>用一个标志符代表一个字符串，这个标志符就叫做宏名，我们在预处理阶段，会把这个标志符替换成字符串，这个过程叫做宏展开</p>
+<p>宏的定义  （后面没有；）</p>
+<p>#define 宏名 字符串    &#x2F;&#x2F;一般来说定义常量</p>
+<p>例如：#define PI 3.14f  &#x2F;&#x2F;不加；</p>
+<p>#define 宏名（参数表）    字符串         参数表里面不带类型</p>
+<p>宏名是大写</p>
+<p>宏的特点：1.让代码简单 2.容易修改 3.没有类型，不可调试，不占内存，不是变量，无法做类型检查 </p>
+<p>在c++里面有类似宏的结构  const int pi&#x3D;3.14f;  叫做常变量</p>
+<p>特点：1.让代码看着简单 2.容易修改 3.有类型，可做类型检查，是变量，占内存，可调试</p>
+<p>带参数的宏定义</p>
+<p>#define MAX(X,Y) ((X)&gt;(Y)?(X):(Y))  &#x2F;&#x2F;为什么要加括号？</p>
+<p>#define MAX(X,Y)  X&gt;Y?X:Y</p>
+<p>如果是这样的话，会怎么样呢？</p>
+<p>在上面，我们说宏名在预处理阶段会替换成字符串</p>
+<p>如果我们在传参的时候，不是传的单纯一个数字，而是传的表达式，那么宏会先计算吗出来，然后比较吗？</p>
+<p>不会的，宏名预处理阶段的会替换成字符串，参数传进去，表达式按照原来的样子传进去，并不会先计算，表达式里面可能会有各种各样的运算符，干扰我们比较大小，从而导致我们比较大小错误</p>
+<p>所以我们需要加括号，避免这样的问题发生</p>
+<p>同时，让我想到了函数传参，return的时候也是没有加括号，但是比较大小的结果正确，为什么呢？</p>
+<p>我们给函数传参的时候，也可以传表达式，但是并不会发生错误，因为我们在给函数传表达式的时候，表达式会被先计算，然后再传进去，所以结果不会发生错误，不需要加括号</p>
+<p>宏和函数的优缺点</p>
+<p>1.宏：效率高，相当于c++中的内联函数（inline），不需要入栈出栈，栈平衡；宏不可以调试；宏没有类型，不可以做类型的检查；宏在传参的时候只是简单的替换，不会计算</p>
+<p>2.函数：效率低；有类型的检查；可以调试；传参时会先计算，再传到函数中</p>
+<p>函数传参传的是表达式的时候，会先计算，然后传到函数</p>
+<p>宏传参传的是表达式的时候，再预处理阶段直接替换，如果不带括号，那么由于计算时有优先级，从而导致错误，所以我们需要加括号，改变优先级</p>
+<p>例如 #define MAX(X,Y) ((X)&gt;(Y)?(X):(Y))</p>
+<p>#define EXCHANG(x,y) int tmp;\</p>
+<p>tmp&#x3D;a;\</p>
+<p>a&#x3D;b;\</p>
+<p>b&#x3D;tmp;</p>
+<p>#define EXCHANG(x,y) ((x&#x3D;x+y),(y&#x3D;x-y),(x&#x3D;x-y))</p>
+<p>#define EXCHANG(x,y) do{\</p>
+<p>int tmp;\</p>
+<p>tmp &#x3D; x;\</p>
+<p>x &#x3D; y;\</p>
+<p>y &#x3D; tmp;\     \ 放在一行末尾，是宏的续行符。</p>
+<p>}while (0)    while后面没有；</p>
+<p>3种写法</p>
+<p>宏的应用：1.算结构体中的偏移  #define OFFSETOF(S,m)   (size_t)&amp;((S*)0-&gt;m)</p>
+<p>算数组的长度</p>
+<p>abs（）  是一个函数  求绝对值</p>
+<p>比较两个数的最大值  a,b    (a+b+abs(a-b))&#x2F;2  </p>
+<p>宏的注意事项</p>
+<p>1.宏名大写，必须是标识符，不能以数字开头，必须以字母和下划线开头，可以是关键字</p>
+<p>2.宏没有类型</p>
+<p>3.宏不占内存</p>
+<p>4.预处理阶段不做语法检查</p>
+<p>5.宏后面没有；</p>
+<p>6.字符串中不能有宏</p>
+<p>7.宏里面可以嵌套宏</p>
+<p>8.宏提高代码的易读性和通用性，易于修改</p>
+<p>9.宏一般放在开头，对后面的代码起作用</p>
+<p>#define 第一位置 第二位置</p>
+<p>1.字符串中有宏名，不能替换</p>
+<p>2.第一位置 不能以数字开头，必须以字母和下划线开头</p>
+<p>3.第二位置是字符串的时候 “”左引号和右引号要配对</p>
+<p>4.宏名必须完全才能替换，宏名不能类似，例如宏名是NAME，但是main函数里面有NAMELIST，不能替换</p>
+<p>在宏定义中 #   和   ##   的区别</p>
+<p>#define STR(a)  #a   &#x2F;&#x2F;”a”</p>
+<p>有一个#，相当于把a(括号里面的内容)替换成“a”（字符串）   变成了字符串</p>
+<p>#define WIDSTR(a)  L##a      变成宽字节字符串</p>
+<p>#define COMBINE(a,b,c) a##b##c     &#x2F;&#x2F;abc</p>
+<p>有两个##，把两侧的参数合并成了一个符号</p>
+<p>#define POWER(a) ((a)*(a)) </p>
+<p>这个是宏定义，一个数的平方</p>
+<p>必须要加括号</p>
+<p>如果不加括号，会造成宏的二义性</p>
+<p>所以我们在定义宏的时候，必须毫不吝啬的加括号<br>##条件编译<br>只有代码符合某种条件的时候才会被编译到程序里面</p>
+<p>第一种形式</p>
+<p>#define 标识符</p>
+<p>Int mian（）</p>
+<p>{</p>
+<p>#ifdef 标识符</p>
+<p>执行的语句1</p>
+<p>#else</p>
+<p>执行的语句2</p>
+<p>#endif</p>
+<p>}</p>
+<p>解释：如果我们定义了标识符，那么我们就执行语句1，没有就执行语句2</p>
+<p>第二种形式</p>
+<p>#define 标识符</p>
+<p>Int main（）</p>
+<p>{</p>
+<p>#ifndef 标识符</p>
+<p>执行的语句1；</p>
+<p>#else</p>
+<p>执行的语句2；</p>
+<p>#endif</p>
+<p>}</p>
+<p>解释：如果我们定义了这个标识符，我们就执行第二个语句，如果没有定义标识符，我们执行语句1</p>
+<p>第三种形式</p>
+<p>#define 标识符 常量</p>
+<p>Int main</p>
+<p>{</p>
+<p>#if 标识符</p>
+<p>执行的语句1</p>
+<p>#else</p>
+<p>执行的语句2</p>
+<p>#endif</p>
+<p>}</p>
+<p>当常量是1的时候，执行#if；如果常量是0的时候，执行#else</p>
+<p>用处：控制输出</p>
+<p>就是我们在调试的过程中需要输出一些语句，但是最后的时候，不需要把这些语句输出，那么我们就可以用这个，统一控制，只需要改变常量的值即可</p>
+<p>第四种形式</p>
+<p>#if 表达式1</p>
+<p>语句1；</p>
+<p>#elif 表达式2</p>
+<p>语句2；</p>
+<p>#else</p>
+<p>语句3；</p>
+<p>#endif</p>
+<p>注意：defined（宏名）是专门用来检验这个宏有没有被定义的运算符</p>
+<p>#include&lt;stdio.h&gt; </p>
+<p>#define VERSION 1 </p>
+<p>int main() </p>
+<p>{ </p>
+<p>#if VERSION&#x3D;&#x3D;1 	</p>
+<pre><code>printf(&quot;版本1&quot;); 
+</code></pre>
+<p>#elif VERSION&#x3D;&#x3D;2 	</p>
+<pre><code>printf(&quot;版本2&quot;); 
+</code></pre>
+<p>#else 	</p>
+<pre><code>printf(&quot;未知版本&quot;); 
+</code></pre>
+<p>#endif 	</p>
+<p>return 0; </p>
+<p>}</p>
+<p>区分</p>
+<p>#ifdef 宏名：判断宏是否存在</p>
+<p>#ifndef 宏名：判断宏不存在，常用来给默认值</p>
+<p>#if defined(宏名)：多分支判断多个宏是否存在</p>
+<p>#if 宏名：拿宏的数值做判断</p>
+<h2 id="递归"><a href="#递归" class="headerlink" title="递归"></a>递归</h2><p>我们的一个函数直接或者间接的调用自己，这就叫做递归</p>
+<p>递归需要递归出口，递归出口是递归的终止条件，一个递归可以含有多个递归出口</p>
+<p>递归还需要递归表达式，用来把我们的问题划分成子问题，子问题求出来，就知道原问题是多少了，递归表达式可能是需要我们自己推出来</p>
+<p>用递归的时候，我们要想递归式是什么，出口是什么</p>
+<p>递归出口是我们不需要再次调用自己，就可以知道值是多少</p>
+<p>递归：1.比循环慢，因为有入栈出栈的过程</p>
+<p>2.内核不能递归，因为内核中的栈很小</p>
+<p>3.递归和循环可以相互转化</p>
+<p>这个是把字符串逆序，输出 !dlrow olleh</p>
+<p>拆分成子问题，逆序字符串，可以把从第二个字符开始的字符串逆序，然后输出第一个字符，以此类推，递归表达式就出来了</p>
+<h2 id="文件"><a href="#文件" class="headerlink" title="文件"></a>文件</h2><p>文件分类</p>
+<p>1.普通文件</p>
+<p>存储到磁盘等外部设备，在需要的时候由程序将数据读入内存</p>
+<p>2.设备文件</p>
+<p>把外部设备当做一个文件来管理，把输入输出等同与对磁盘文件的读写，例如显示器，打印机，键盘</p>
+<p>3.文件夹：普通文件和子文件夹</p>
+<p>. 当前目录</p>
+<p>.. 父目录（上一级目录）</p>
+<p>文件系统</p>
+<p>文件系统是指操作系统中用于组织和管理磁盘上文件的方法以及数据结构</p>
+<p>文件系统负责为用户建立文件，存入、读出、修改、转储文件，控制文件的存取，当用户不再使用时撤销文件等。</p>
+<p>程序中相关的文件操作，最后都会交给文件系统去替程序完成</p>
+<p>文件系统有FAT  NTFS  Ext2-4  ZFS </p>
+<p>VFS是一个统一的接口</p>
+<p>文本文件</p>
+<p>基于字符编码，基于ASCII文和Unicode编码解码</p>
+<p>存的时候是按照一个一个字符</p>
+<p>二进制文件</p>
+<p>基于值编码的文件</p>
+<p>文本文件使用notepad就可以读取，二进制文件需要别的特定的工具</p>
+<p>存5和‘5’是不一样的</p>
+<p>5是数值，存这个5，是二进制文件</p>
+<p>‘5’是字符，存这个‘5’，是文本文件</p>
+<p>纯文本文件  .c文件 .txt   .html文件</p>
+<p>二进制文件 exe dll ipg rmvb doc ppt</p>
+<p>文件创建、打开、读写</p>
+<p>绝对路径：从盘开始</p>
+<p>相对路径：相对于我们的目录</p>
+<p>fopen(“文件名或者是路径”,”标志”)   &#x2F;&#x2F;可以用这句话来打开或者创建文件</p>
+<p>我们打开文件的时候，如果没有写文件编码方式，那么系统默认的是ANSI（ASCII）</p>
+<p>在文本方式，在windows系统，我们创建文件的时候写的时候，存入’\n’会转化成’\r\n’，读的时候’\r\n’会转化成’\n’；在linux系统没有</p>
+<p>所以当我们windows系统和linux系统去共享一个文件的时候，就会出现问题</p>
+<p>在二进制方式的时候没有</p>
+<p>标志里面我们可以写好几个标志</p>
+<p>W w+ a a+ 都可以用来创建文件</p>
+<p>fopen(“文件名”,”标志”) ，这句话执行完会返回一个指针，类型是：FILE *，如果我们打开成功，那么指针里面存储的是一个具体的地址，失败是NULL，我们可以根据是不是NULL来判断是不是打开成功</p>
+<p>最后记得要关闭  fclose(指针的名字)</p>
+<p>我们的fopen()这个函数不安全，我们现在使用fopen_s()这个函数</p>
+<p>FILE* file&#x3D;NULL;</p>
+<p>Errno_t err&#x3D;fopen_s(&amp;指针，文件路径，标志)</p>
+<p>err&#x3D;&#x3D;0或者 指针不为空 那就说明我们的文件打开成功</p>
+<p>我们存文件的时候，如果用ASCII编码，那么这个文件转化成十六进制的时候什么都不会加</p>
+<p>用unicode编码，前面会多   ff fe</p>
+<p>用unicode-big编码，前面会多 fe ff</p>
+<p>用utf-8 编码，前面多 ef bb bf</p>
+<p>先知道我们的文件是以什么编码的，然后用这个编码打开这个文件，我们读文件的时候才不会乱码</p>
+<p>创建文件我们用到的标志是w w+ a a+</p>
+<p>创建文件夹用到这个函数  _mkdir(const char *dir,char *标志)</p>
+<p>0代表创建成功</p>
+<p>-1代表创建失败 </p>
+<p>这个函数使用的时候用包含这个头文件 #include&lt;direct.h&gt;</p>
+<p>这个是用fopen去创建了一个文件，我们的代码中要有路径，fopen返回式一个指针类型，要有判断，如果没有创建成功，我们要查找错误原因，用DWORD errcode &#x3D; GetLastErrow()来找到错误码，然后知道自己那里错了，我们要用这个这个函数的时候，要包括头文件#include&lt;windows.h&gt;</p>
+<p>上面的代码演示了如何去创建一个文件，打开一个文件，创建一个文件夹</p>
+<p>返回值为0，说明创建成功</p>
+<p>Feof（文件），真说明到达文件末尾，假说明没有到达文件末尾</p>
+<p>int creat_file()</p>
+<p>{</p>
+<pre><code>char* filepath = &quot;C:\\mystudy\\1.txt&quot;;
+
+FILE* file = NULL;
+
+errno_t err = fopen_s(&amp;file, filepath, &quot;w&quot;);
+
+if (err != 0||file==NULL)
+
+&#123;
+
+    return -1;
+
+&#125;
+
+fclose(file);
+
+return 0;
+</code></pre>
+<p>}</p>
+<p>这个是创建一个文件的代码演示</p>
+<p>int open_file()</p>
+<p>{</p>
+<pre><code>char* filepath = &quot;C:\\mystudy\\1.txt&quot;;
+
+FILE* file = NULL;
+
+errno_t err = fopen_s(&amp;file, filepath, &quot;r&quot;);
+
+if (err != 0 || file == NULL)
+
+&#123;
+
+    return -1;
+
+&#125;
+
+fclose(file);
+
+return 0;
+</code></pre>
+<p>}</p>
+<p>这个是打开一个文件的代码演示</p>
+<p>int creat_dirct()</p>
+<p>{</p>
+<pre><code>char* filepath = &quot;C:\\mystudy\\hello&quot;;
+
+int res=_mkdir(filepath);
+
+return res;
+</code></pre>
+<p>}</p>
+<p>这是一个创建文件夹的代码演示</p>
+<p>int binaryio_demo()</p>
+<p>{</p>
+<pre><code>char* filepath = &quot;C:\\mystudy\\2.txt&quot;;
+
+FILE *file = NULL;
+
+errno_t err = fopen_s(&amp;file, filepath, &quot;w&quot;);
+
+if (err != 0 || file == NULL)
+
+&#123;
+
+    return -1;
+
+&#125;
+
+fwrite(&quot;hello world&quot;, strlen(&quot;hello world&quot;) + 1, 1, file);
+
+int data = 100;
+
+fwrite(&amp;data, sizeof(data), 1, file);
+
+fclose(file);
+
+err = fopen_s(&amp;file, filepath, &quot;r&quot;);
+
+if (err != 0 || file == NULL)
+
+&#123;
+
+    return -1;
+
+&#125;
+
+char buf[128] = &#123;0&#125;;
+
+int num = 0;
+
+fread(buf, strlen(&quot;hello world&quot;) + 1, 1, file);
+
+fread(&amp;num, sizeof(num), 1, file);
+
+printf(&quot;%s %d\n&quot;, buf, num);
+
+fclose(file);
+</code></pre>
+<p>}</p>
+<p>这是一个二进制文件读写的代码示例</p>
+<p>我先创建了一个二进制文件，然后写入，然后关闭了文件，然后打开了文件，读取文件中的内容</p>
+<p>int format_io()</p>
+<p>{</p>
+<pre><code>char* filepath = &quot;C:\\mystudy\\3.txt&quot;;
+
+FILE* file = NULL;
+
+errno_t err = fopen_s(&amp;file, filepath, &quot;w&quot;);
+
+if (err != 0 || file == NULL)
+
+&#123;
+
+    return -1;
+
+&#125;
+
+int data = 100;
+
+fprintf(file, &quot;%s %d&quot;, &quot;hello-world&quot;, data);
+
+fclose(file);
+
+err = fopen_s(&amp;file, filepath, &quot;r&quot;);
+
+if (err != 0 || file == NULL)
+
+&#123;
+
+    return -1;
+
+&#125;
+
+char buf[128] = &#123; 0 &#125;;
+
+int num = 0;
+
+fscanf_s(file, &quot;%s%d&quot;, buf,128, &amp;num);
+
+printf(&quot;%s %d\n&quot;, buf, num);
+
+fclose(file);
+</code></pre>
+<p>}</p>
+<p>格式化输入输出文本文件</p>
+<p>int char_io()</p>
+<p>{</p>
+<pre><code>char* str = &quot;hello world&quot;;
+
+char* filepath = &quot;C:\\mystudy\\4.txt&quot;;
+
+FILE* file = NULL;
+
+errno_t err = fopen_s(&amp;file, filepath, &quot;w&quot;);
+
+if (err != 0 || file == NULL)
+
+&#123;
+
+    return -1;
+
+&#125;
+
+while(*str!=&#39;\0&#39;)
+
+&#123; 
+
+    fputc(*str, file);
+
+    str++;
+
+&#125;
+
+fputc(&#39;\0&#39;, file);
+
+fclose(file);
+
+err = fopen_s(&amp;file, filepath, &quot;r&quot;);
+
+if (err != &#39;\0&#39; || file == NULL)
+
+&#123;
+
+    return -1;
+
+&#125;
+
+while (!feof(file))
+
+&#123;
+
+    char ch = fgetc(file);
+
+    printf(&quot;%c&quot;, ch);
+
+&#125;
+
+printf(&quot;\n&quot;);
+
+fclose(file);
+</code></pre>
+<p>}</p>
+<p>以字符输入输出文本文件</p>
+<p>int str_io()</p>
+<p>{</p>
+<pre><code>char* data[4] =
+
+&#123;
+
+    &quot;hello world\n&quot;,
+
+    &quot;hello beijing\n&quot;,
+
+    &quot;hello gsy\n&quot;,
+
+    &quot;hello china\n&quot;
+
+&#125;;
+
+char* filepath = &quot;C:\\mystudy\\5.txt&quot;;
+
+FILE* file = NULL;
+
+errno_t err = fopen_s(&amp;file, filepath, &quot;w&quot;);
+
+if (err != 0 || file == NULL)
+
+&#123;
+
+    return -1;
+
+&#125;
+
+for (int i = 0;i &lt; 4;i++)
+
+&#123;
+
+    fputs(data[i], file);
+
+&#125;
+
+fclose(file);
+
+err = fopen_s(&amp;file, filepath, &quot;r&quot;);
+
+if (err != 0 || file == NULL)
+
+&#123;
+
+    return -1;
+
+&#125;
+
+while (!feof(file))
+
+&#123;
+
+    char buf[128] = &#123; 0 &#125;;
+
+    fgets(buf, 128, file);
+
+    printf(&quot;%s&quot;, buf);
+
+&#125;
+
+fclose(file);
+
+return 0;
+</code></pre>
+<p>}</p>
+<p>以字符串输入输出文本文件</p>
+</div><div class="post-reward"><div class="post-reward-btn" title="赞赏作者"><img src="/assets/images/svg/uc/uc-gift.svg" class="icon noview" alt="Icon"><span></span></div><div class="post-reward-content"><div class="post-reward-text"></div><div class="post-reward-list"><a href="/null" target="_blank">致谢名单</a></div></div></div><div class="post-copyright"><div class="post-copyright-info">本作品由 yy-cfvgbhijnmkj 于 2026-12-29 10:32:54 发布</div><div class="post-copyright-link"><span>作品地址：<a href="https://yy-cfvgbhijnmkj.github.io/2026/12/29/c-study-sum/">c_study_sum</a></span><button class="copy-text" type="button" data-text="https://yy-cfvgbhijnmkj.github.io/2026/12/29/c-study-sum/">复制</button></div><div class="post-copyright-detail">除特别声明外，本站作品均采用 <a href='https://creativecommons.org/licenses/by-nc-sa/4.0/' title='Attribution-NonCommercial-ShareAlike' target='_blank'>CC BY-NC-SA 4.0</a> 许可协议，转载请注明来自 <a href='/'>我的学习博客</a></div><img class="post-copyright-icon noview" src="/assets/images/Hexo-Theme-MEOW.png" alt="Logo"/></div><div class="post-tail-tags"></div><div class="post-nav"><a class="post-nav-prev" nopost=""></a><a class="post-nav-next" href="/2026/12/17/c-study-%E5%AD%97%E7%AC%A6%E4%B8%B2/" title="c_study_字符串">下一篇<span>c_study_字符串</span></a></div></div><aside id="post-sidebar" status="show"><div id="toc-container"><div class="toc-title"><img src="/assets/images/svg/ta/ta-toc.svg" class="icon noview" alt="Icon"><span>目录</span></div><div class="toc-content" id="toc-div"><ol class="toc-list"><li class="toc-list-item toc-list-level-2"><a class="toc-list-link" href="#%E5%87%BD%E6%95%B0"><span class="toc-list-text">函数</span></a><ol class="toc-list-child"><li class="toc-list-item toc-list-level-3"><a class="toc-list-link" href="#%E5%87%BD%E6%95%B0%E7%9A%84%E5%AE%9A%E4%B9%89%E5%BD%A2%E5%BC%8F"><span class="toc-list-text">函数的定义形式</span></a></li><li class="toc-list-item toc-list-level-3"><a class="toc-list-link" href="#%E5%87%BD%E6%95%B0%E5%AE%9A%E4%B9%89%E7%9A%84%E6%B3%A8%E6%84%8F%E4%BA%8B%E9%A1%B9"><span class="toc-list-text">函数定义的注意事项</span></a></li></ol></li><li class="toc-list-item toc-list-level-2"><a class="toc-list-link" href="#%E5%87%BD%E6%95%B0%E4%BC%A0%E5%8F%82"><span class="toc-list-text">函数传参</span></a><ol class="toc-list-child"><li class="toc-list-item toc-list-level-3"><a class="toc-list-link" href="#%E4%BC%A0%E5%80%BC"><span class="toc-list-text">传值</span></a></li><li class="toc-list-item toc-list-level-3"><a class="toc-list-link" href="#%E4%BC%A0%E6%8C%87%E9%92%88"><span class="toc-list-text">传指针</span></a></li><li class="toc-list-item toc-list-level-3"><a class="toc-list-link" href="#stdcall%E8%B0%83%E7%94%A8%E7%BA%A6%E5%AE%9A"><span class="toc-list-text">stdcall调用约定</span></a></li><li class="toc-list-item toc-list-level-3"><a class="toc-list-link" href="#Fastcall%E8%B0%83%E7%94%A8%E7%BA%A6%E5%AE%9A"><span class="toc-list-text">Fastcall调用约定</span></a></li></ol></li><li class="toc-list-item toc-list-level-2"><a class="toc-list-link" href="#inline-%E5%92%8Cstatic%E5%85%B3%E9%94%AE%E5%AD%97"><span class="toc-list-text">inline 和static关键字</span></a><ol class="toc-list-child"><li class="toc-list-item toc-list-level-3"><a class="toc-list-link" href="#1-inline%E5%87%BD%E6%95%B0"><span class="toc-list-text">1.inline函数</span></a></li></ol></li><li class="toc-list-item toc-list-level-2"><a class="toc-list-link" href="#%E6%8C%87%E9%92%88"><span class="toc-list-text">指针</span></a></li><li class="toc-list-item toc-list-level-2"><a class="toc-list-link" href="#%E7%BB%93%E6%9E%84%E4%BD%93"><span class="toc-list-text">结构体</span></a></li><li class="toc-list-item toc-list-level-2"><a class="toc-list-link" href="#%E6%9E%9A%E4%B8%BE%E7%B1%BB%E5%9E%8B"><span class="toc-list-text">枚举类型</span></a></li><li class="toc-list-item toc-list-level-2"><a class="toc-list-link" href="#%E4%BD%8D%E8%BF%90%E7%AE%97%E6%A6%82%E8%BF%B0"><span class="toc-list-text">位运算概述</span></a><ol class="toc-list-child"><li class="toc-list-item toc-list-level-3"><a class="toc-list-link" href="#%E5%A4%8D%E4%B9%A0%E4%BA%8C%E8%BF%9B%E5%88%B6"><span class="toc-list-text">复习二进制</span></a></li><li class="toc-list-item toc-list-level-3"><a class="toc-list-link" href="#%E6%8C%89%E4%BD%8D%E4%B8%8E%EF%BC%88-%EF%BC%89%E8%BF%90%E7%AE%97"><span class="toc-list-text">按位与（&amp;）运算</span></a></li><li class="toc-list-item toc-list-level-3"><a class="toc-list-link" href="#%E6%8C%89%E4%BD%8D%E6%88%96%E8%BF%90%E7%AE%97%EF%BC%88-%EF%BC%89"><span class="toc-list-text">按位或运算（|）</span></a></li><li class="toc-list-item toc-list-level-3"><a class="toc-list-link" href="#%E5%BC%82%E6%88%96%E8%BF%90%E7%AE%97%EF%BC%88-%EF%BC%89"><span class="toc-list-text">异或运算（^）</span></a></li><li class="toc-list-item toc-list-level-3"><a class="toc-list-link" href="#%E5%8F%96%E5%8F%8D%EF%BC%88-%EF%BC%89%E8%BF%90%E7%AE%97"><span class="toc-list-text">取反（~）运算</span></a></li><li class="toc-list-item toc-list-level-3"><a class="toc-list-link" href="#%E7%A7%BB%E4%BD%8D%EF%BC%88-%EF%BC%89%E8%BF%90%E7%AE%97"><span class="toc-list-text">移位（&lt;&lt;  &gt;&gt;）运算</span></a></li><li class="toc-list-item toc-list-level-3"><a class="toc-list-link" href="#%E4%BD%8D%E8%BF%90%E7%AE%97%E7%9A%84%E7%BB%BC%E5%90%88%E8%BF%90%E7%94%A8"><span class="toc-list-text">位运算的综合运用</span></a></li></ol></li><li class="toc-list-item toc-list-level-2"><a class="toc-list-link" href="#%E5%AE%8F%E5%AE%9A%E4%B9%89"><span class="toc-list-text">宏定义</span></a></li><li class="toc-list-item toc-list-level-2"><a class="toc-list-link" href="#%E9%80%92%E5%BD%92"><span class="toc-list-text">递归</span></a></li><li class="toc-list-item toc-list-level-2"><a class="toc-list-link" href="#%E6%96%87%E4%BB%B6"><span class="toc-list-text">文件</span></a></li></ol></div></div></aside></div></div><div id="toolbar" hide=""><div id="toolbar-setting-container" hide=""><div class="toolbar-item"><button id="tool-color-mode" title="深色模式" type="button"><img src="/assets/images/svg/ta/ta-moon.svg" class="icon noview" alt="Icon"></button></div><div class="toolbar-item"><button class="copy-text" id="tool-share" title="分享" type="button" data-text="https://yy-cfvgbhijnmkj.github.io/2026/12/29/c-study-sum/"><img src="/assets/images/svg/ta/ta-share.svg" class="icon noview" alt="Icon"></button></div><div class="toolbar-item"><button id="tool-font-size-plus" title="放大字体" type="button"><img src="/assets/images/svg/ta/ta-text-plus.svg" class="icon noview" alt="Icon"></button></div><div class="toolbar-item"><button id="tool-font-size-minus" title="缩小字体" type="button"><img src="/assets/images/svg/ta/ta-text-minus.svg" class="icon noview" alt="Icon"></button></div></div><div class="toolbar-container"><div class="toolbar-item"><button id="tool-setting" title="设置" type="button"><img src="/assets/images/svg/ta/ta-setting.svg" class="icon noview" alt="Icon"></button></div><div class="toolbar-item"><button id="tool-toc" title="目录" type="button"><img src="/assets/images/svg/ta/ta-toc.svg" class="icon noview" alt="Icon"></button></div><div class="toolbar-item"><button id="tool-gototop" title="返回顶部" type="button"><img src="/assets/images/svg/ta/ta-up.svg" class="icon noview" alt="Icon"></button></div></div></div><div id="music-player"></div></main><footer><div class="footer"><div id="footer-copyright">© 2024 - 2026 <span>💗</span> <a href="/null">yy-cfvgbhijnmkj</a></div><div id="footer-info"><div id="footer-framework">🚀本站由 <a href="https://hexo.io" target="_blank">Hexo</a> & <a href="https://github.com/chanwj/hexo-theme-meow" title="3.3.2" target="_blank">Meow</a> 强力驱动</div><div id="footer-runtime"><span id="runtime" data-startdate="2024-04-02T22:16:20.000Z">🌻已稳定运行.年.月.天</span></div></div></div></footer><div class="scripts"><script>const GLOBALCONFIG = {
+  root: '/',
+  toolbar: true,
+  lazyload_src: '/assets/images/Meow-Loading.webp',
+  friends: false,
+  album: '',
+  codeblock: true,
+  code_copy_text: false,
+  share_text: '🐱Share From Meow',
+  onblur_title: 'Please Come Back～✧(´▽`ʃ♡ƪ)',
+  mouse_click: ture,
+  notify:{
+    enable: false,
+    info: '复制成功～转载请标注本文地址',
+    f12_info: '开发者模式已打开，请遵循本站版权协议'
+  },
+  search: {
+    enable: false,
+    path: '',
+    local: {
+      top_n_per_article: 1,
+      preload: false
+    }
+  },
+  encrypt: false,
+  category: false,
+};
+</script><script>if (!localStorage.getItem('color-mode')) {
+  localStorage.setItem('color-mode', 'light' || 'light');
+}
+document.body.setAttribute('data-mode', localStorage.getItem('color-mode'));
+</script>
+<script src="/js/theme/tools/utils.js"></script>
+
+<script src="/js/plugins/dist/lazyload.min.js"></script>
+
+<script src="/js/plugins/view-image.min.js"></script>
+<script>if (localStorage.getItem('font-size')) {
+  document.querySelector('.post').style.fontSize = localStorage.getItem('font-size') + 'px';
+}
+</script>
+<script src="/js/plugins/dist/APlayer.min.js"></script>
+<script>const initAplayer = (data) => {
+  if (!data.length) return;
+
+  const ap = new APlayer({
+    container: document.getElementById('music-player'),
+    fixed: true,
+    autoplay: false,
+    theme: '#B19CD9',
+    loop: 'all',
+    order: 'list',
+    volume: 0.7,
+    lrcType: 3,
+    audio: data
+  });
+
+  ap.on('play', () => {
+    document.getElementById('music-player').setAttribute("play", "");
+  });
+  ap.on('pause', () => {
+    document.getElementById('music-player').removeAttribute("play");
+  });
+};
+
+const fetchData = () => {
+  fetch('')
+    .then(res => res.json())
+    .then(result => initAplayer(result));
+};
+
+if ('') {
+  document.addEventListener("DOMContentLoaded", fetchData);
+} else {
+  document.addEventListener("DOMContentLoaded", initAplayer());;
+}</script>
+<script src="/js/main.js" type="module"></script>
+</div></body></html>
