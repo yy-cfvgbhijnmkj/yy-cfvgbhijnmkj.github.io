@@ -1,13 +1,13 @@
-<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/><meta name="author" content="yy-cfvgbhijnmkj"/><meta name="copyright" content="yy-cfvgbhijnmkj"/><meta name="theme-color" content="#B19CD9"/><meta name="format-detection" content="telephone=no"/><meta name="keywords" content="reverse"/><meta name="mobile-web-app-capable" content="yes"/><meta name="apple-mobile-web-app-capable" content="yes"/><meta name="apple-touch-fullscreen" content="yes"/><meta name="application-name" content="reverse题 | 我的学习博客"/><meta name="apple-mobile-web-app-title" content="reverse题 | 我的学习博客"/><meta name="apple-mobile-web-app-status-bar-style" content="#B19CD9"/><link rel="canonical" href="https://yy-cfvgbhijnmkj.github.io/2026/12/29/reverse题/"/><meta name="description" content="不一样的flag  reverse2  reverse3  xor  内涵的软件  [BJDCTF2020]JustRE](#justre)  rc4.exe   不一样的flag  不一样的flag 他给的那个 *11110100001010000101111# 把他按照5*5写出来 *是入口 #出口 1是墙 0是通道 然后按照向上是什么数字，向下是什么数字，然后写出来，就是flag r...">
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/><meta name="author" content="yy-cfvgbhijnmkj"/><meta name="copyright" content="yy-cfvgbhijnmkj"/><meta name="theme-color" content="#B19CD9"/><meta name="format-detection" content="telephone=no"/><meta name="keywords" content="reverse"/><meta name="mobile-web-app-capable" content="yes"/><meta name="apple-mobile-web-app-capable" content="yes"/><meta name="apple-touch-fullscreen" content="yes"/><meta name="application-name" content="reverse题 | 我的学习博客"/><meta name="apple-mobile-web-app-title" content="reverse题 | 我的学习博客"/><meta name="apple-mobile-web-app-status-bar-style" content="#B19CD9"/><link rel="canonical" href="https://yy-cfvgbhijnmkj.github.io/2026/12/29/reverse题/"/><meta name="description" content="不一样的flag  reverse2  reverse3  xor  内涵的软件  [BJDCTF2020]JustRE](#justre)  rc4.exe   不一样的flag    不一样的flag 他给的那个 *11110100001010000101111# 把他按照5*5写出来 *是入口 #出口 1是墙 0是通道 然后按照向上是什么数字，向下是什么数字，然后写出来，就是flag...">
 <meta property="og:type" content="article">
 <meta property="og:title" content="reverse题 | 我的学习博客">
 <meta property="og:url" content="https://yy-cfvgbhijnmkj.github.io/2026/12/29/reverse%E9%A2%98/index.html">
 <meta property="og:site_name" content="我的学习博客">
-<meta property="og:description" content="不一样的flag  reverse2  reverse3  xor  内涵的软件  [BJDCTF2020]JustRE](#justre)  rc4.exe   不一样的flag  不一样的flag 他给的那个 *11110100001010000101111# 把他按照5*5写出来 *是入口 #出口 1是墙 0是通道 然后按照向上是什么数字，向下是什么数字，然后写出来，就是flag r...">
+<meta property="og:description" content="不一样的flag  reverse2  reverse3  xor  内涵的软件  [BJDCTF2020]JustRE](#justre)  rc4.exe   不一样的flag    不一样的flag 他给的那个 *11110100001010000101111# 把他按照5*5写出来 *是入口 #出口 1是墙 0是通道 然后按照向上是什么数字，向下是什么数字，然后写出来，就是flag...">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:image" content="https://yy-cfvgbhijnmkj.github.io/2026/12/29/reverse%E9%A2%98/assets/images/Hexo-Theme-MEOW.png">
 <meta property="article:published_time" content="2026-12-29T08:35:03.000Z">
-<meta property="article:modified_time" content="2026-12-29T08:43:35.944Z">
+<meta property="article:modified_time" content="2026-12-30T11:25:53.048Z">
 <meta property="article:author" content="yy-cfvgbhijnmkj">
 <meta property="article:tag" content="reverse">
 <meta name="twitter:card" content="summary_large_image">
@@ -15,7 +15,7 @@
 <link rel="stylesheet" href="/css/style.css">
 
 <link rel="stylesheet" href="/css/third-party/dist/APlayer.min.css">
-<link rel="prefetch" href="/"/><link rel="prefetch" href="/archives"/><link rel="prefetch" href="/tags"/><meta name="generator" content="Hexo 7.3.0"></head><body bg-style="none"><div class="post-progressbar-container"><div class="post-progressbar"></div></div><header><div id="navbar"><div id="nav-info"><a id="site-icon" href="/" title="主页"><img src="/assets/images/Hexo-Theme-MEOW.png" alt="Logo"/></a><a id="site-name" href="/" title="主页"><div>我的学习博客</div><img src="/assets/images/svg/uc/uc-home.svg" class="icon noview" alt="Icon"></a></div><div id="nav-menu"></div><div id="nav-function"><div id="menu-btn"><a href="javascript:void(0);" title="打开菜单"><img src="/assets/images/svg/uc/uc-menu.svg" class="icon noview" alt="Icon"></a></div></div></div></header><div id="menu-aside"><div id="menu-aside-container"><div id="menu-aside-info"><a href="/" title="主页"><img src="/assets/images/Hexo-Theme-MEOW.png" alt="Logo"/></a><a href="/" title="主页">我的学习博客</a></div><hr/></div></div><main><div class="banner"><div class="banner-info"><div class="banner-avatar"><img src="/assets/images/Hexo-Theme-MEOW.png" alt="Avatar"/></div><div class="banner-title">「 MEOW 」</div></div></div><div class="post-container"><div class="post-main"><div class="post-content"><h1 class="post-title">reverse题</h1><div class="post-author"><span>作者: yy-cfvgbhijnmkj</span></div><div class="post-meta"><div class="post-info"><div class="post-date"><div class="post-pubdate"><img src="/assets/images/svg/ta/ta-pubdate.svg" class="icon noview" alt="Icon"><span>发表于2026-12-29</span></div><div class="post-update"><img src="/assets/images/svg/ta/ta-update.svg" class="icon noview" alt="Icon"><span>更新于2026-12-29</span></div></div><div class="post-read"></div></div><div class="post-attribute"><div class="post-tags"><img src="/assets/images/svg/ta/ta-tag.svg" class="icon noview" alt="Icon"><span><a class="post-tags-link" href="/tags/reverse/" rel="tag">reverse</a></span></div></div></div><div class="post markdown" indent="false"><ul>
+<link rel="prefetch" href="/"/><link rel="prefetch" href="/archives"/><link rel="prefetch" href="/tags"/><meta name="generator" content="Hexo 7.3.0"></head><body bg-style="none"><div class="post-progressbar-container"><div class="post-progressbar"></div></div><header><div id="navbar"><div id="nav-info"><a id="site-icon" href="/" title="主页"><img src="/assets/images/Hexo-Theme-MEOW.png" alt="Logo"/></a><a id="site-name" href="/" title="主页"><div>我的学习博客</div><img src="/assets/images/svg/uc/uc-home.svg" class="icon noview" alt="Icon"></a></div><div id="nav-menu"></div><div id="nav-function"><div id="menu-btn"><a href="javascript:void(0);" title="打开菜单"><img src="/assets/images/svg/uc/uc-menu.svg" class="icon noview" alt="Icon"></a></div></div></div></header><div id="menu-aside"><div id="menu-aside-container"><div id="menu-aside-info"><a href="/" title="主页"><img src="/assets/images/Hexo-Theme-MEOW.png" alt="Logo"/></a><a href="/" title="主页">我的学习博客</a></div><hr/></div></div><main><div class="banner"><div class="banner-info"><div class="banner-avatar"><img src="/assets/images/Hexo-Theme-MEOW.png" alt="Avatar"/></div><div class="banner-title">「 MEOW 」</div></div></div><div class="post-container"><div class="post-main"><div class="post-content"><h1 class="post-title">reverse题</h1><div class="post-author"><span>作者: yy-cfvgbhijnmkj</span></div><div class="post-meta"><div class="post-info"><div class="post-date"><div class="post-pubdate"><img src="/assets/images/svg/ta/ta-pubdate.svg" class="icon noview" alt="Icon"><span>发表于2026-12-29</span></div><div class="post-update"><img src="/assets/images/svg/ta/ta-update.svg" class="icon noview" alt="Icon"><span>更新于2026-12-30</span></div></div><div class="post-read"></div></div><div class="post-attribute"><div class="post-tags"><img src="/assets/images/svg/ta/ta-tag.svg" class="icon noview" alt="Icon"><span><a class="post-tags-link" href="/tags/reverse/" rel="tag">reverse</a></span></div></div></div><div class="post markdown" indent="false"><ul>
 <li><p><a href="#flag1">不一样的flag</a></p>
 </li>
 <li><p><a href="#rev2">reverse2</a></p>
@@ -33,6 +33,8 @@
 </ul>
 <h2 id="flag1">不一样的flag</h2>
 
+
+
 <p>不一样的flag</p>
 <p>他给的那个</p>
 <p>*11110100001010000101111#</p>
@@ -43,11 +45,15 @@
 
 
 
+<p>reverse2</p>
 <p>我点进去直接发了一个{}包裹着数据，我就先拿去试试是不是flag，不是</p>
 <p>然后找到main函数，看代码，下面那一行有比较，flag是{hacking_for_fun}，就说明s2也等于{hacking_for_fun}，但是s2进行了变换，i和r变成了1，就说明flag也得变化，所以flag就是{hack1ng_fo1_fun}</p>
 <p>reverse1和上面一样</p>
 <h2 id="rev3">reverse3</h2>
 
+
+
+<p>reverse3</p>
 <p>这道题用到了base64编码</p>
 <p>所以我们要解码  main函数伪代码第24行是base64编码了，把编码完的结果复制到Destination里面，计算了长度，是为了比较的时候用</p>
 <p>str2和destination比较，一样的话返回right flag</p>
@@ -55,86 +61,75 @@
 <p>这个程序用的编码表和base64的一样ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+&#x2F;&#x3D;</p>
 <p>所以一会直接base64解码就可以</p>
 <p>我们拿到了destination的字符串，但是在比较的上一行，进行了Destination[j] +&#x3D; j操作，我们逆向的时候减j</p>
-<p>char a[] &#x3D; “e3nifIH9b_C@n@dH”;</p>
-<pre><code>for (int i = 0;i &lt; strlen(a);i++)
+<div class="code-container" code-lang="Plaintext"><div class="codebox"><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br></pre></td><td class="code"><pre><span class="line"></span><br><span class="line">char a[] = &quot;e3nifIH9b_C@n@dH&quot;;</span><br><span class="line"></span><br><span class="line">	for (int i = 0;i &lt; strlen(a);i++)</span><br><span class="line"></span><br><span class="line">	&#123;</span><br><span class="line"></span><br><span class="line">		a[i] = a[i] - i;</span><br><span class="line"></span><br><span class="line">		printf(&quot;%c&quot;, a[i]);</span><br><span class="line"></span><br><span class="line">	&#125;</span><br><span class="line"></span><br><span class="line">	return 0;</span><br><span class="line"></span><br></pre></td></tr></table></figure><div class="code-fold" title="Fold/Open"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M6 9l6 6l6 -6" /></svg></div><div class="code-copy" title="Copy"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"  stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M7 7m0 2.667a2.667 2.667 0 0 1 2.667 -2.667h8.666a2.667 2.667 0 0 1 2.667 2.667v8.666a2.667 2.667 0 0 1 -2.667 2.667h-8.666a2.667 2.667 0 0 1 -2.667 -2.667z" /><path d="M4.012 16.737a2.005 2.005 0 0 1 -1.012 -1.737v-10c0 -1.1 .9 -2 2 -2h10c.75 0 1.158 .385 1.5 1" /></svg></div></div></div>
 
-&#123;
 
-    a[i] = a[i] - i;
 
-    printf(&quot;%c&quot;, a[i]);
-
-&#125;
-
-return 0;
-</code></pre>
 <p>输出 e2lfbDB2ZV95b3V9</p>
 <p>然后拿到了destination最开始的值进行解码操作</p>
 <p>结果是 {i_l0ve_you}  ，套上flag</p>
 <h2 id="xor">xor</h2>
 
+
+
+<p>xor</p>
 <p>main函数的伪代码里面，我们可以知道__b是我们的输入，我们的输入的字符串的长度是33，然后经过了异或，然后比较，和global一样的话输出正确</p>
 <p>global里面是这个</p>
-<p>unsigned char a[34] &#x3D; {</p>
-<pre><code>0x66, 0x0A, 0x6B, 0x0C, 0x77, 0x26, 0x4F, 0x2E, 0x40, 0x11, 0x78, 0x0D, 0x5A, 0x3B, 0x55, 0x11, 
+<div class="code-container" code-lang="Plaintext"><div class="codebox"><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><span class="line"></span><br><span class="line">unsigned char a[34] = &#123;</span><br><span class="line"></span><br><span class="line">    0x66, 0x0A, 0x6B, 0x0C, 0x77, 0x26, 0x4F, 0x2E, 0x40, 0x11, 0x78, 0x0D, 0x5A, 0x3B, 0x55, 0x11, </span><br><span class="line"></span><br><span class="line">    0x70, 0x19, 0x46, 0x1F, 0x76, 0x22, 0x4D, 0x23, 0x44, 0x0E, 0x67, 0x06, 0x68, 0x0F, 0x47, 0x32, </span><br><span class="line"></span><br><span class="line">    0x4F, 0x00</span><br><span class="line"></span><br><span class="line">&#125;</span><br><span class="line"></span><br></pre></td></tr></table></figure><div class="code-fold" title="Fold/Open"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M6 9l6 6l6 -6" /></svg></div><div class="code-copy" title="Copy"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"  stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M7 7m0 2.667a2.667 2.667 0 0 1 2.667 -2.667h8.666a2.667 2.667 0 0 1 2.667 2.667v8.666a2.667 2.667 0 0 1 -2.667 2.667h-8.666a2.667 2.667 0 0 1 -2.667 -2.667z" /><path d="M4.012 16.737a2.005 2.005 0 0 1 -1.012 -1.737v-10c0 -1.1 .9 -2 2 -2h10c.75 0 1.158 .385 1.5 1" /></svg></div></div></div>
 
-0x70, 0x19, 0x46, 0x1F, 0x76, 0x22, 0x4D, 0x23, 0x44, 0x0E, 0x67, 0x06, 0x68, 0x0F, 0x47, 0x32, 
 
-0x4F, 0x00
-</code></pre>
-<p>};</p>
+
 <p>最终的__b和global相等，比较的上一步是异或</p>
-<p> for ( i &#x3D; 1; i &lt; 33; ++i )</p>
-<pre><code>__b[i] ^= __b[i - 1];
-</code></pre>
+<div class="code-container" code-lang="Plaintext"><div class="codebox"><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line"></span><br><span class="line">for ( i = 1; i &lt; 33; ++i )</span><br><span class="line"></span><br><span class="line">   __b[i] ^= __b[i - 1];</span><br><span class="line"></span><br></pre></td></tr></table></figure><div class="code-fold" title="Fold/Open"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M6 9l6 6l6 -6" /></svg></div><div class="code-copy" title="Copy"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"  stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M7 7m0 2.667a2.667 2.667 0 0 1 2.667 -2.667h8.666a2.667 2.667 0 0 1 2.667 2.667v8.666a2.667 2.667 0 0 1 -2.667 2.667h-8.666a2.667 2.667 0 0 1 -2.667 -2.667z" /><path d="M4.012 16.737a2.005 2.005 0 0 1 -1.012 -1.737v-10c0 -1.1 .9 -2 2 -2h10c.75 0 1.158 .385 1.5 1" /></svg></div></div></div>
+
+
+
 <p>然后我也要再异或得到明文</p>
 <p>数组里面第0个元素永远不变，异或是从下标1开始的，我们就知道了flag[0]&#x3D;&#x3D;a[0];</p>
 <p>然后for循环异或，如果i从1开始的话，我们的每一项要和前面一项异或得到我们这一项，下一项要和前面一项异或得到下一项，但是前面的一项通过异或已经被还原了，这样做的话，我们异或的值就不对了，所以我想，从后面往前面异或，用i–</p>
-<p>unsigned int a[] &#x3D; { 0x66, 0x0A, 0x6B, 0x0C, 0x77, 0x26, 0x4F, 0x2E, 0x40, 0x11, 0x78, 0x0D, 0x5A, 0x3B, 0x55, 0x11, 0x70, 0x19, 0x46, 0x1F, 0x76, 0x22, 0x4D, 0x23, 0x44, 0x0E, 0x67, 0x06, 0x68, 0x0F, 0x47, 0x32, 0x4F};</p>
-<pre><code>char b[33] = &#123; 0 &#125;;
+<div class="code-container" code-lang="Plaintext"><div class="codebox"><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br></pre></td><td class="code"><pre><span class="line"></span><br><span class="line">unsigned int a[] = &#123; 0x66, 0x0A, 0x6B, 0x0C, 0x77, 0x26, 0x4F, 0x2E, 0x40, 0x11, 0x78, 0x0D, 0x5A, 0x3B, 0x55, 0x11, 0x70, 0x19, 0x46, 0x1F, 0x76, 0x22, 0x4D, 0x23, 0x44, 0x0E, 0x67, 0x06, 0x68, 0x0F, 0x47, 0x32, 0x4F&#125;;</span><br><span class="line"></span><br><span class="line">	char b[33] = &#123; 0 &#125;;</span><br><span class="line"></span><br><span class="line">	b[0] = a[0];</span><br><span class="line"></span><br><span class="line">	for (int i = 32;i &gt;0;i--)</span><br><span class="line"></span><br><span class="line">	&#123;</span><br><span class="line"></span><br><span class="line">		b[i] = a[i] ^ a[i - 1];</span><br><span class="line"></span><br><span class="line">	&#125;</span><br><span class="line"></span><br><span class="line">	for (int i = 0;i &lt; 33;i++)</span><br><span class="line"></span><br><span class="line">	&#123;</span><br><span class="line"></span><br><span class="line">		printf(&quot;%c&quot;, b[i]);</span><br><span class="line"></span><br><span class="line">	&#125;</span><br><span class="line"></span><br></pre></td></tr></table></figure><div class="code-fold" title="Fold/Open"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M6 9l6 6l6 -6" /></svg></div><div class="code-copy" title="Copy"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"  stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M7 7m0 2.667a2.667 2.667 0 0 1 2.667 -2.667h8.666a2.667 2.667 0 0 1 2.667 2.667v8.666a2.667 2.667 0 0 1 -2.667 2.667h-8.666a2.667 2.667 0 0 1 -2.667 -2.667z" /><path d="M4.012 16.737a2.005 2.005 0 0 1 -1.012 -1.737v-10c0 -1.1 .9 -2 2 -2h10c.75 0 1.158 .385 1.5 1" /></svg></div></div></div>
 
-b[0] = a[0];
 
-for (int i = 32;i &gt;0;i--)
 
-&#123;
-
-    b[i] = a[i] ^ a[i - 1];
-
-&#125;
-
-for (int i = 0;i &lt; 33;i++)
-
-&#123;
-
-    printf(&quot;%c&quot;, b[i]);
-
-&#125;
-</code></pre>
 <p>注意不要溢出</p>
 <p>flag{QianQiuWanDai_YiTongJiangHu}</p>
 <h2 id="soft">内涵的软件</h2>
 
+
+
+<p>内涵的软件</p>
 <p>DBAPP{49d3c93df25caad81232130f3d2ebfad}</p>
 <p>改成flag{49d3c93df25caad81232130f3d2ebfad}</p>
 <p>我猜的 然后就对了</p>
 <h2 id="justre">[BJDCTF2020]JustRE</h2>
 
-sprintf(String, " BJD{%d%d2069a45792d233ac}", 19999, 0);
+
+
+<p>[BJDCTF2020]JustRE</p>
+<div class="code-container" code-lang="Plaintext"><div class="codebox"><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line"></span><br><span class="line">sprintf(String, &quot; BJD&#123;%d%d2069a45792d233ac&#125;&quot;, 19999, 0);</span><br><span class="line"></span><br></pre></td></tr></table></figure><div class="code-fold" title="Fold/Open"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M6 9l6 6l6 -6" /></svg></div><div class="code-copy" title="Copy"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"  stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M7 7m0 2.667a2.667 2.667 0 0 1 2.667 -2.667h8.666a2.667 2.667 0 0 1 2.667 2.667v8.666a2.667 2.667 0 0 1 -2.667 2.667h-8.666a2.667 2.667 0 0 1 -2.667 -2.667z" /><path d="M4.012 16.737a2.005 2.005 0 0 1 -1.012 -1.737v-10c0 -1.1 .9 -2 2 -2h10c.75 0 1.158 .385 1.5 1" /></svg></div></div></div>
 
 
 
 <p>我在网上找了一下sprintf的用法，和printf的用法类似，把%d的值换成后面的值</p>
 <h2 id="rc4">rc4.exe</h2>
 
+
+
+<p>rc4.exe</p>
 <p>这道题有反调试，就是阻止调试</p>
 <p>我对反调试的那个伪代码的大概理解</p>
 <p>先是一个判断if ( IsDebuggerPresent() )</p>
 <p>是检测是否附加调试器的，如果有就执行，没有就执行else</p>
 <p>下面是一些系统的名字，我理解的是，如果有调试器是这些类型的那么就执行if，没有就执行else</p>
-<p>SetLastError((DWORD)”12345”);</p>
+<div class="code-container" code-lang="Plaintext"><div class="codebox"><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line"></span><br><span class="line">SetLastError((DWORD)&quot;12345&quot;);</span><br><span class="line"></span><br></pre></td></tr></table></figure><div class="code-fold" title="Fold/Open"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M6 9l6 6l6 -6" /></svg></div><div class="code-copy" title="Copy"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"  stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M7 7m0 2.667a2.667 2.667 0 0 1 2.667 -2.667h8.666a2.667 2.667 0 0 1 2.667 2.667v8.666a2.667 2.667 0 0 1 -2.667 2.667h-8.666a2.667 2.667 0 0 1 -2.667 -2.667z" /><path d="M4.012 16.737a2.005 2.005 0 0 1 -1.012 -1.737v-10c0 -1.1 .9 -2 2 -2h10c.75 0 1.158 .385 1.5 1" /></svg></div></div></div>
+
+
+
 <p>设置了一个错误码</p>
-<p>OutputDebugStringW(“Test for debugger!”);</p>
+<div class="code-container" code-lang="Plaintext"><div class="codebox"><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line"></span><br><span class="line">OutputDebugStringW(&quot;Test for debugger!&quot;);</span><br><span class="line"></span><br></pre></td></tr></table></figure><div class="code-fold" title="Fold/Open"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M6 9l6 6l6 -6" /></svg></div><div class="code-copy" title="Copy"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"  stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M7 7m0 2.667a2.667 2.667 0 0 1 2.667 -2.667h8.666a2.667 2.667 0 0 1 2.667 2.667v8.666a2.667 2.667 0 0 1 -2.667 2.667h-8.666a2.667 2.667 0 0 1 -2.667 -2.667z" /><path d="M4.012 16.737a2.005 2.005 0 0 1 -1.012 -1.737v-10c0 -1.1 .9 -2 2 -2h10c.75 0 1.158 .385 1.5 1" /></svg></div></div></div>
+
+
+
 <p>把字符串发给调试器窗口</p>
 <p>如果有调试器的话，错误码不变</p>
 <p>如果没有调试器的话，错误码就会变成别的</p>
